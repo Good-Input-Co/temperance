@@ -30,7 +30,7 @@ Item {
     readonly property int standardSpacing: 12
     readonly property int surfaceSpacing: 24
     readonly property color accentTextColor: (accentColor.r * 0.299 + accentColor.g * 0.587 + accentColor.b * 0.114) > 0.58
-        ? "#102729" : "#FFFFFF"
+        ? "#141414" : "#FFFFFF"
 
     readonly property var presets: Plasmoid.performance.presets
     readonly property string activePreset: Plasmoid.performance.activePreset

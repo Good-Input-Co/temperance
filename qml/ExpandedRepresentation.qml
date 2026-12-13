@@ -479,7 +479,7 @@ Item {
                         text: i18nc("@action:button go to the current month", "Today")
                         contentItem: PlasmaComponents.Label {
                             text: calendarToday.text
-                            font.pixelSize: 13
+                            font.pixelSize: 14
                             font.weight: Font.Medium
                             color: tone.text
                             horizontalAlignment: Text.AlignHCenter
@@ -635,7 +635,7 @@ Item {
                     readonly property bool checked: NotificationManager.Server.inhibited
                     readonly property color ink: checked
                         ? ((root.accentColor.r * 0.299 + root.accentColor.g * 0.587 + root.accentColor.b * 0.114) > 0.58
-                            ? "#102729" : "#FFFFFF")
+                            ? "#141414" : "#FFFFFF")
                         : tone.text
                     function toggle() { root.setDoNotDisturb(!NotificationManager.Server.inhibited) }
                     Layout.preferredWidth: doNotDisturbContent.implicitWidth + 22
@@ -680,7 +680,7 @@ Item {
                         PlasmaComponents.Label {
                             anchors.verticalCenter: parent.verticalCenter
                             text: i18n("Do not disturb")
-                            font.pixelSize: 13
+                            font.pixelSize: 14
                             font.weight: Font.Medium
                             color: doNotDisturbPill.ink
                         }

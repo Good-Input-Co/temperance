@@ -105,7 +105,7 @@ PlasmaCore.ToolTipArea {
     property bool switchFill: false
     readonly property bool filledOn: switchFill && inlineOn
     readonly property color accentInk: (root.accentColor.r * 0.299 + root.accentColor.g * 0.587
-        + root.accentColor.b * 0.114) > 0.58 ? "#102729" : "#FFFFFF"
+        + root.accentColor.b * 0.114) > 0.58 ? "#141414" : "#FFFFFF"
 
     // Keep these in sync with HiddenItems.qml
     readonly property int margins: Kirigami.Units.smallSpacing

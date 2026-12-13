@@ -193,7 +193,7 @@ Item {
             PlasmaComponents.Label {
                 Layout.fillWidth: true
                 text: i18nc("@title the day's calendar events", "Today")
-                font.pixelSize: 13
+                font.pixelSize: 14
                 font.weight: Font.Medium
                 color: tone.secondaryText
             }
@@ -234,7 +234,7 @@ Item {
                                     Layout.maximumWidth: Kirigami.Units.gridUnit * 8
                                     visible: text.length > 0
                                     text: eventCard.modelData.calendar || ""
-                                    font.pixelSize: 13
+                                    font.pixelSize: 14
                                     font.weight: Font.Medium
                                     color: tone.secondaryText
                                     elide: Text.ElideRight
@@ -249,7 +249,7 @@ Item {
                                     Layout.fillWidth: true
                                     text: eventCard.modelData.title
                                     textFormat: Text.PlainText
-                                    font.pixelSize: 15
+                                    font.pixelSize: 16
                                     font.weight: Font.Medium
                                     elide: Text.ElideRight
                                 }
@@ -259,7 +259,7 @@ Item {
                                 Layout.fillWidth: true
                                 text: page.formatTime(eventCard.modelData.start)
                                     + " – " + page.formatTime(eventCard.modelData.end)
-                                font.pixelSize: 13
+                                font.pixelSize: 14
                                 color: tone.secondaryText
                             }
                             Item {
@@ -294,7 +294,7 @@ Item {
                     : page.notificationModel.unreadNotificationsCount > 0
                     ? i18np("%1 unread", "%1 unread", page.notificationModel.unreadNotificationsCount)
                     : i18n("Recent")
-                font.pixelSize: 13
+                font.pixelSize: 14
                 font.weight: Font.Medium
                 color: page.focusArrivals ? tone.text : tone.secondaryText
             }
@@ -318,7 +318,7 @@ Item {
                         : i18nc("@label how many came in during Do Not Disturb, and from when to when", "%1 · %2 to %3",
                             page.focusArrivals.count, from, to);
                 }
-                font.pixelSize: 13
+                font.pixelSize: 14
                 color: tone.secondaryText
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -355,7 +355,7 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: Plasmoid.title
-                        font.pixelSize: 15
+                        font.pixelSize: 16
                         font.weight: Font.Medium
                     }
                     PlasmaComponents.Label {
@@ -365,7 +365,7 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: i18n("The adaptive rail and notification history are working.")
-                        font.pixelSize: 13
+                        font.pixelSize: 14
                         color: tone.secondaryText
                         wrapMode: Text.Wrap
                     }
@@ -523,7 +523,7 @@ Item {
                             topPadding: 8
                             bottomPadding: 12
                             text: i18nc("@title the notifications from before Do Not Disturb", "Earlier")
-                            font.pixelSize: 13
+                            font.pixelSize: 14
                             font.weight: Font.Medium
                             color: tone.secondaryText
                         }
@@ -732,7 +732,7 @@ Item {
                                                 ? Kirigami.Units.gridUnit * 8 : Number.POSITIVE_INFINITY
                                             visible: historyItem.showsApplication
                                             text: historyItem.applicationName
-                                            font.pixelSize: 13
+                                            font.pixelSize: 14
                                             font.weight: Font.Medium
                                             color: tone.secondaryText
                                             elide: Text.ElideRight
@@ -752,7 +752,7 @@ Item {
                                             visible: historyItem.showsSummary
                                             text: historyItem.summary
                                             textFormat: Text.PlainText
-                                            font.pixelSize: 15
+                                            font.pixelSize: 16
                                             font.weight: Font.Medium
                                             wrapMode: Text.Wrap
                                             maximumLineCount: historyItem.detailsExpanded ? 1000 : 1
@@ -769,7 +769,7 @@ Item {
                                         // StyledText supports bounded lines/truncation;
                                         // AutoText may choose RichText, which does not.
                                         textFormat: Text.StyledText
-                                        font.pixelSize: 13
+                                        font.pixelSize: 14
                                         color: tone.secondaryText
                                         wrapMode: Text.Wrap
                                         maximumLineCount: historyItem.detailsExpanded ? 1000 : 2

@@ -94,7 +94,7 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: section.modelData.title
-                        font.pixelSize: 13
+                        font.pixelSize: 14
                         font.weight: Font.Medium
                         color: tone.secondaryText
                     }

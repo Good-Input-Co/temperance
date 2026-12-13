@@ -38,7 +38,7 @@ Item {
     // Slim, so the levels read as readings beside the switches below.
     readonly property int levelHeight: 24
     readonly property color accentTextColor: (accentColor.r * 0.299 + accentColor.g * 0.587 + accentColor.b * 0.114) > 0.58
-        ? "#102729" : "#FFFFFF"
+        ? "#141414" : "#FFFFFF"
 
     implicitWidth: Kirigami.Units.gridUnit * 24
     // Match the Tray page's 12 px upper rhythm and 24 px pill-to-edge floor.
@@ -243,7 +243,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 16
         anchors.verticalCenter: parent.verticalCenter
-        font.pixelSize: 14
+        font.pixelSize: 15
         font.features: { "tnum": 1 }
         color: level.fillWidth >= x ? page.accentTextColor : tone.text
     }
@@ -576,7 +576,7 @@ Item {
                             Layout.fillWidth: true
                             visible: keepAwakeEntry.switchedOn
                             text: keepAwakeEntry.lasts
-                            font.pixelSize: 12
+                            font.pixelSize: 13
                             opacity: 0.72
                             maximumLineCount: 1
                             elide: Text.ElideRight

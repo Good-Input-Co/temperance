@@ -26,11 +26,14 @@ QtObject {
     // White on dark, the theme's text colour on light: the base of every wash.
     readonly property color ink: dark ? "#FFFFFF" : themeInk
     readonly property color text: dark ? "#F8F8FF" : themeInk
-    readonly property color secondaryText: dark ? "#A8FFFFFF" : wash(0.66)
-    readonly property color faintText: dark ? "#88FFFFFF" : wash(0.53)
-    readonly property color errorText: dark ? "#FFB4A9" : (theme ? theme.negativeTextColor : "#DA4453")
+    // On light the steps are stronger (Itasca 2.0: 75 and 62 percent) for
+    // the same contrast as dark's.
+    readonly property color secondaryText: dark ? "#A8FFFFFF" : wash(0.75)
+    readonly property color faintText: dark ? "#88FFFFFF" : wash(0.62)
+    // Itasca 2.0 signals: one red and one yellow, the ground picks the shade.
+    readonly property color errorText: dark ? "#FF6B6B" : "#C21F1F"
     // The edge of what came in during Do Not Disturb, in the history.
-    readonly property color focusMark: dark ? "#F2B544" : "#9A6200"
+    readonly property color focusMark: dark ? "#F5B83D" : "#9A6700"
 
     // The popup's own panel, and the solid controls and lines drawn on it.
     readonly property color surface: dark ? suite("#141414") : ground

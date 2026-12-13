@@ -199,7 +199,7 @@ Rectangle {
                     anchors.centerIn: parent
                     text: bar.unreadText
                     textFormat: Text.PlainText
-                    font.pixelSize: 11
+                    font.pixelSize: 12
                     font.weight: Font.DemiBold
                     font.features: { "tnum": 1 }
                     color: Kirigami.Theme.highlightedTextColor
@@ -356,7 +356,7 @@ Rectangle {
                     text: bar.attentionPages > 0 ? bar.attentionPages : "✓"
                     // Larger than the clock's date, so the count
                     // reads at arm's length under the smaller bell.
-                    font.pixelSize: 13
+                    font.pixelSize: 14
                     font.weight: Font.Medium
                     color: tone.text
                 }

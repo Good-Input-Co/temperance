@@ -55,7 +55,7 @@
     </entry>
     <entry name="accentColor" type="Color">
       <label>Accent color used for active controls and sliders</label>
-      <default>#00F2BA</default>
+      <default>#F8F8FF</default>
     </entry>
     <entry name="controlCenterItems" type="StringList">
       <label>System tray entries promoted to Control Center pills, in their order; temperance.performance places the Performance pill and temperance.keepawake the Keep awake pill, and kadunce-control_kadunce-control is Kadunce's Cards switch. A listed applet is loaded even when the tray would leave it off</label>
