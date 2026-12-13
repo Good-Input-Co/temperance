@@ -100,7 +100,7 @@ This puts the code in a folder called `temperance` in your home folder. Use
 
 ```bash
 cd ~
-git clone https://github.com/carlsonjm/temperance.git
+git clone https://github.com/Good-Input-Co/temperance.git
 cd temperance
 ```
 
@@ -224,7 +224,7 @@ The tray host in `src/`, `libdbusmenuqt/` and `qml/` derives from KDE Plasma Wor
 
 ## Used in Shuffle
 
-Temperance works on any Plasma 6 panel. [Shuffle for Plasma](https://shuffleplasma.com) pairs it with [Kadunce](https://github.com/carlsonjm/kadunce), [Tettegouche](https://github.com/carlsonjm/tettegouche), [Gooseberry](https://github.com/carlsonjm/gooseberry), [Shuffle Keyboard](https://github.com/carlsonjm/shuffle-keyboard) and [Split Rock](https://github.com/carlsonjm/split-rock).
+Temperance works on any Plasma 6 panel. [Shuffle for Plasma](https://shuffleplasma.com) pairs it with [Kadunce](https://github.com/Good-Input-Co/kadunce), [Tettegouche](https://github.com/Good-Input-Co/tettegouche), [Gooseberry](https://github.com/Good-Input-Co/gooseberry), [Shuffle Keyboard](https://github.com/Good-Input-Co/shuffle-keyboard) and [Split Rock](https://github.com/Good-Input-Co/split-rock).
 
 ## License
 

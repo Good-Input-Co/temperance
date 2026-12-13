@@ -16,7 +16,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-shared_repository=https://github.com/carlsonjm/tettegouche.git
+shared_repository=https://github.com/Good-Input-Co/tettegouche.git
 shared_commit=ab9b99a81fe6761a7f347e84001e4c4007810ed9
 
 # sha256 and path, the same in both repositories.
