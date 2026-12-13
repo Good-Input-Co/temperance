@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/hero-dec.jpg" alt="The calendar opened from the clock in the Status Bar" width="100%">
+  <img src="assets/readme/hero-bar.jpg" alt="Control Center open under the Status Bar" width="100%">
 </p>
 
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/name-dark.png"><img src="assets/readme/name-light.png" alt="Temperance" width="404"></picture></h1>
@@ -20,12 +20,12 @@ For KDE Plasma 6, tested on Plasma 6.8.3. Free and open source.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="assets/readme/features/notifications-dec.jpg" alt="Notifications &amp; Events on a real Shuffle desktop"><br><b>Notifications &amp; Events</b><br>Notifications pass through the bar, then wait in a history under today's events.</td>
-    <td width="50%" valign="top"><img src="assets/readme/features/control-dec.jpg" alt="Control Center on a real Shuffle desktop"><br><b>Control Center</b><br>Volume, brightness, connections, Keep awake and, where supported, performance profiles. Sleep, Restart and Shut down sit in its header.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/notifications-bar.jpg" alt="A notification passing through the Status Bar"><br><b>Notifications &amp; Events</b><br>Notifications pass through the bar, then wait in a history under today's events.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/control-bar.jpg" alt="Control Center opened from the Status Bar"><br><b>Control Center</b><br>Volume, brightness, connections, Keep awake and, where supported, performance profiles. Sleep, Restart and Shut down sit in its header.</td>
   </tr>
   <tr>
+    <td width="50%" valign="top"><img src="assets/readme/features/calendar-bar.jpg" alt="The calendar opened from the clock in the Status Bar"><br><b>Clock and calendar</b><br>The time, and the date if you like. Tap for a month with holidays and your calendars.</td>
     <td width="50%" valign="top"><b>System Tray</b><br>App and device icons, each shown in the bar, the popup, or nowhere.</td>
-    <td width="50%" valign="top"><b>Clock and calendar</b><br>The time, and the date if you like. Tap for a month with holidays and your calendars.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><b>Weather</b><br>Current conditions and temperature, off until you turn it on.</td>
