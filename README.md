@@ -1,63 +1,68 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.png">
-    <img src="assets/readme/banner-light.png" alt="Temperance: a quiet Status Bar for KDE Plasma" width="100%">
-  </picture>
+  <img src="assets/readme/hero-dec.jpg" alt="The calendar opened from the clock in the Status Bar" width="100%">
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/KDE_Plasma-6-1d99f3?style=flat" alt="KDE Plasma 6">
-  <img src="https://img.shields.io/badge/input-touch_first-00b894?style=flat" alt="Touch first">
-  <img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue?style=flat" alt="GPL-2.0-or-later">
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/name-dark.png"><img src="assets/readme/name-light.png" alt="Temperance" width="404"></picture></h1>
+
+A Status Bar for KDE Plasma: notifications, weather, battery, common controls,
+the System Tray and the time, in one panel widget.
+
+<p>
+  <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-install-dark.png"><img src="assets/readme/pill-install-light.png" alt="Install" width="88"></picture></a>
+  <a href="#controls"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-controls-dark.png"><img src="assets/readme/pill-controls-light.png" alt="Controls" width="106"></picture></a>
+  <a href="docs/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-docs-dark.png"><img src="assets/readme/pill-docs-light.png" alt="Docs" width="80"></picture></a>
+  <a href="https://shuffleplasma.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-shuffle-dark.png"><img src="assets/readme/pill-shuffle-light.png" alt="Shuffle for Plasma" width="189"></picture></a>
 </p>
 
-<p align="center">
-  <a href="#install">Install</a> · <a href="#controls">Controls</a> · <a href="docs/README.md">Docs</a> · <a href="#used-in-shuffle">Used in Shuffle</a>
-</p>
-
-<p align="center">Temperance is a Status Bar for KDE Plasma 6: notifications, weather, battery, common controls, the System Tray and the time, in one panel widget.</p>
-
-
-<p align="center">
-<b>Temperance is the Status Bar in <a href="https://shuffleplasma.com">Shuffle for Plasma</a></b>, a touch-first desktop for KDE Plasma that comes with every free part already set up to work together.
-</p>
-
-
-
-https://github.com/user-attachments/assets/940503f2-f2d6-489e-9c71-e531ad197180
-
-
+For KDE Plasma 6, tested on Plasma 6.8.3. Free and open source.
 
 ## What you get
 
 <table>
-<tr>
-<td width="33%" valign="top"><b>Notifications &amp; Events</b><br>Notifications pass through the bar, then wait in a history under today's events.</td>
-<td width="33%" valign="top"><b>Control Center</b><br>Volume, brightness, connections, Keep awake and, where supported, performance profiles. Sleep, Restart and Shut down sit in its header.</td>
-<td width="33%" valign="top"><b>System Tray</b><br>App and device icons, each shown in the bar, the popup, or nowhere.</td>
-</tr>
-<tr>
-<td width="33%" valign="top"><b>Clock and calendar</b><br>The time, and the date if you like. Tap for a month with holidays and your calendars.</td>
-<td width="33%" valign="top"><b>Weather</b><br>Current conditions and temperature, off until you turn it on.</td>
-<td width="33%" valign="top"><b>Fits the panel</b><br>Fills the free space, slims for thin panels and stops pages above a bottom dock.</td>
-</tr>
+  <tr>
+    <td width="50%" valign="top"><img src="assets/readme/features/notifications-dec.jpg" alt="Notifications &amp; Events on a real Shuffle desktop"><br><b>Notifications &amp; Events</b><br>Notifications pass through the bar, then wait in a history under today's events.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/control-dec.jpg" alt="Control Center on a real Shuffle desktop"><br><b>Control Center</b><br>Volume, brightness, connections, Keep awake and, where supported, performance profiles. Sleep, Restart and Shut down sit in its header.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b>System Tray</b><br>App and device icons, each shown in the bar, the popup, or nowhere.</td>
+    <td width="50%" valign="top"><b>Clock and calendar</b><br>The time, and the date if you like. Tap for a month with holidays and your calendars.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b>Weather</b><br>Current conditions and temperature, off until you turn it on.</td>
+    <td width="50%" valign="top"><b>Fits the panel</b><br>Fills the free space, slims for thin panels and stops pages above a bottom dock.</td>
+  </tr>
 </table>
 
 It replaces Plasma's System Tray presentation and brings its own clock, which you can turn off.
 
 ## Controls
 
-| Task | Touch | Keyboard |
-| --- | --- | --- |
-| Notifications & Events | Tap the bell | — |
-| Control Center | Tap the network icon | — |
-| System Tray | Tap the tray icon | — |
-| Calendar | Tap the clock | — |
-| Weather | Tap the weather icon | — |
+<table>
+  <tr><th>Task</th><th>Touch</th><th>Keyboard</th></tr>
+  <tr><td><b>Notifications &amp; Events</b></td><td>Tap the bell</td><td>—</td></tr>
+  <tr><td><b>Control Center</b></td><td>Tap the network icon</td><td>—</td></tr>
+  <tr><td><b>System Tray</b></td><td>Tap the tray icon</td><td>—</td></tr>
+  <tr><td><b>Calendar</b></td><td>Tap the clock</td><td>—</td></tr>
+  <tr><td><b>Weather</b></td><td>Tap the weather icon</td><td>—</td></tr>
+</table>
 
 Tap an open page's icon again to close it. Every other input is in [docs/INPUT.md](docs/INPUT.md).
 
 ## Install
+
+**Quick start** for Arch Linux or CachyOS with Plasma 6, in Konsole:
+
+```bash
+sudo pacman -Syu
+git clone https://github.com/Good-Input-Co/temperance.git
+cd temperance && ./packaging/build-release.sh
+cd release/Temperance-*/ && ./install-system.sh
+```
+
+Then put Temperance on the panel (step 4). Every step, explained, is below.
+
+<details>
+<summary>Step by step</summary>
 
 These steps are for Arch Linux or CachyOS running KDE Plasma 6.7 or newer in a
 Wayland session, the default on both. Temperance is built on your computer
@@ -173,6 +178,8 @@ System Tray back in its place, so notifications show again. Put the clock back
 from **Add Widgets…**: **Digital Clock**. To delete the download too, run
 `rm -rf ~/temperance`.
 
+</details>
+
 ## Details
 
 <details>
@@ -222,12 +229,22 @@ cmake --build build
 The tray host in `src/`, `libdbusmenuqt/` and `qml/` derives from KDE Plasma Workspace 6.7.4; `tools/upstream.sh` records it file by file.
 </details>
 
-## Used in Shuffle
+## Part of Shuffle
 
-Temperance works on any Plasma 6 panel. [Shuffle for Plasma](https://shuffleplasma.com) pairs it with [Kadunce](https://github.com/Good-Input-Co/kadunce), [Tettegouche](https://github.com/Good-Input-Co/tettegouche), [Gooseberry](https://github.com/Good-Input-Co/gooseberry), [Shuffle Keyboard](https://github.com/Good-Input-Co/shuffle-keyboard) and [Split Rock](https://github.com/Good-Input-Co/split-rock).
+Temperance works on its own. Shuffle calls it Status.
+[Shuffle for Plasma](https://shuffleplasma.com) is a touch-first desktop with
+the parts already set up to work together.
+
+<p align="center">
+<a href="https://github.com/Good-Input-Co/kadunce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-kadunce-dark.png"><img src="assets/readme/dock-kadunce-light.png" alt="Kadunce" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/tettegouche"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-tettegouche-dark.png"><img src="assets/readme/dock-tettegouche-light.png" alt="Tettegouche" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/temperance"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-temperance-dark.png"><img src="assets/readme/dock-temperance-light.png" alt="Temperance" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/gooseberry"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-gooseberry-dark.png"><img src="assets/readme/dock-gooseberry-light.png" alt="Gooseberry" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/split-rock"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-split-rock-dark.png"><img src="assets/readme/dock-split-rock-light.png" alt="Split Rock" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/shuffle-keyboard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-shuffle-keyboard-dark.png"><img src="assets/readme/dock-shuffle-keyboard-light.png" alt="Shuffle Keyboard" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/output-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-output-dark.png"><img src="assets/readme/dock-output-light.png" alt="Output Browser" width="112"></picture></a>
+</p>
+
+## Help and bugs
+
+Report a bug in this repository's [Issues](../../issues).
 
 ## License
 
 Licensed GPL-2.0-or-later ([LICENSE](LICENSE)); see the SPDX headers, [LICENSES](LICENSES), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for per-file terms and attribution. The project names and marks are not covered by that licence; see [TRADEMARKS.md](TRADEMARKS.md).
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/good-input-white.png"><img src="assets/readme/good-input-ink.png" alt="Good Input" width="140"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/good-input-white.png"><img src="assets/readme/good-input-ink.png" alt="Good Input" width="140"></picture><br><i>Good software starts with good input.</i></p>
