@@ -271,10 +271,20 @@ Item {
                             height: cell.events.length > 0 ? page.markHeight : page.markSize
                             radius: width / 2
                             color: cell.isToday ? page.accentColor
-                                : cell.isSelected ? tone.wash(0.24)
-                                : dayHover.hovered ? tone.wash(0.12) : "transparent"
+                                : cell.isSelected ? "transparent"
+                                : dayHover.hovered ? tone.hoverWash : "transparent"
                             Behavior on color {
                                 ColorAnimation { duration: 120; easing.type: Easing.OutCubic }
+                            }
+                            // The chosen day is the chosen key.
+                            KeyFace {
+                                objectName: "temperance-calendar-chosen"
+                                anchors.fill: parent
+                                visible: cell.isSelected && !cell.isToday
+                                colors: tone
+                                chosen: true
+                                radius: parent.radius
+                                hovered: dayHover.hovered
                             }
                         }
 
@@ -508,7 +518,7 @@ Item {
                         background: Rectangle {
                             radius: height / 2
                             color: smaller.down ? tone.wash(0.18)
-                                : smallerHover.hovered ? tone.wash(0.12) : "transparent"
+                                : smallerHover.hovered ? tone.hoverWash : "transparent"
                             border.width: smaller.visualFocus ? 1 : 0
                             border.color: tone.text
                             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }

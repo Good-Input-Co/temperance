@@ -400,8 +400,9 @@ private Q_SLOTS:
         QVERIFY(actionBackground);
         QTRY_COMPARE(actionBackground->height(), 30.0);
         QVERIFY(actionBackground->height() < accept->height());
-        QCOMPARE(accept->property("visualOutlineWidth").toReal(), 1.0);
-        // The outline is the page's text: the theme's own on a light ground,
+        // A raised key (Itasca 2.0): no outline at rest, a ring only with focus.
+        QCOMPARE(accept->property("visualOutlineWidth").toReal(), 0.0);
+        // The focus ring is the page's text: the theme's own on a light ground,
         // and Ghost White on a dark one whatever the theme's text is.
         auto *tone = item->findChild<QObject *>(QStringLiteral("temperanceStatusColors"), Qt::FindDirectChildrenOnly);
         QVERIFY(tone);
@@ -419,7 +420,8 @@ private Q_SLOTS:
         QCOMPARE(accept->property("visualOutline").value<QColor>(), QColor(QStringLiteral("#102729")));
         tone->setProperty("theme", QVariant::fromValue(darkTheme.data()));
         QCOMPARE(accept->property("visualOutline").value<QColor>(), QColor(QStringLiteral("#F8F8FF")));
-        QCOMPARE(accept->property("visualFill").value<QColor>().alpha(), 0);
+        // At rest the action is the raised key.
+        QCOMPARE(accept->property("visualFill").value<QColor>(), tone->property("keyFill").value<QColor>());
         // A plain dark style draws the suite's greys exactly; a tinted one
         // leans them toward its colour, as far as its ground leans.
         QCOMPARE(tone->property("surface").value<QColor>(), QColor(QStringLiteral("#141414")));
@@ -446,7 +448,8 @@ private Q_SLOTS:
                 QPointF(accept->width() / 2, accept->height() / 2)).toPoint();
             QTest::mouseMove(&window, hoverPoint);
             QTRY_VERIFY(accept->property("hovered").toBool());
-            QTRY_VERIFY(accept->property("visualFill").value<QColor>().alpha() > 0);
+            // Under the pointer it takes the one hover wash.
+            QTRY_VERIFY(accept->property("visualFill").value<QColor>() != tone->property("keyFill").value<QColor>());
         }
         click(accept);
         QTRY_COMPARE(model.actionCalls, 1);

@@ -129,7 +129,7 @@ Item {
 
     component NotificationActionPill: PlasmaComponents.ToolButton {
         id: pill
-        readonly property color visualFill: actionBackground.color
+        readonly property color visualFill: actionFace.fill
         readonly property color visualOutline: actionBackground.border.color
         readonly property real visualOutlineWidth: actionBackground.border.width
         readonly property real visualOpacity: actionBackground.opacity
@@ -159,13 +159,18 @@ Item {
                 width: parent.width
                 height: 30
                 radius: height / 2
-                color: pill.hovered || pill.down
-                    ? tone.wash(pill.down ? 0.20 : 0.12) : "transparent"
-                border.width: 1
+                // A raised key; focus draws a ring of the text colour.
+                color: "transparent"
+                border.width: pill.activeFocus ? 1 : 0
                 border.color: tone.text
-                opacity: pill.activeFocus ? 1 : 0.62
-                Behavior on color { ColorAnimation { duration: 120 } }
-                Behavior on opacity { NumberAnimation { duration: 120 } }
+                KeyFace {
+                    id: actionFace
+                    anchors.fill: parent
+                    z: -1
+                    colors: tone
+                    hovered: pill.hovered
+                    pressed: pill.down
+                }
             }
         }
     }
@@ -596,7 +601,7 @@ Item {
                                         implicitWidth: 30
                                         implicitHeight: 30
                                         radius: height / 2
-                                        color: clearGroupButton.down ? tone.wash(0.20) : clearGroupButton.hovered ? tone.wash(0.12) : "transparent"
+                                        color: clearGroupButton.down ? tone.wash(0.20) : clearGroupButton.hovered ? tone.hoverWash : "transparent"
                                         Behavior on color { ColorAnimation { duration: 120 } }
                                     }
                                     display: PlasmaComponents.AbstractButton.IconOnly
@@ -637,7 +642,7 @@ Item {
                                         implicitWidth: 30
                                         implicitHeight: 30
                                         radius: height / 2
-                                        color: expandGroupButton.down ? tone.wash(0.20) : expandGroupButton.hovered ? tone.wash(0.12) : "transparent"
+                                        color: expandGroupButton.down ? tone.wash(0.20) : expandGroupButton.hovered ? tone.hoverWash : "transparent"
                                         Behavior on color { ColorAnimation { duration: 120 } }
                                     }
                                     display: PlasmaComponents.AbstractButton.IconOnly
@@ -666,8 +671,10 @@ Item {
                             Keys.onReturnPressed: historyItem.openNotification()
                             Keys.onSpacePressed: historyItem.openNotification()
                             MouseArea {
+                                id: notificationCardArea
                                 anchors.fill: parent
                                 enabled: historyItem.canOpen
+                                hoverEnabled: true
                                 onClicked: historyItem.openNotification()
                             }
                             visible: !historyItem.isGroup
@@ -675,7 +682,12 @@ Item {
                             height: notificationCardContent.implicitHeight
                                 + page.cardPaddingV * 2
                             radius: 10
-                            color: tone.wash(historyItem.arrived ? 0.12 : 0.07)
+                            // A card to read, flat; one that opens takes the
+                            // one hover wash under the pointer.
+                            color: notificationCardArea.containsMouse
+                                ? Qt.tint(tone.wash(historyItem.arrived ? 0.12 : 0.07), tone.hoverWash)
+                                : tone.wash(historyItem.arrived ? 0.12 : 0.07)
+                            Behavior on color { ColorAnimation { duration: 120 } }
                             border.width: 0
 
                             // What came in during Do Not Disturb: a 3 px edge that
@@ -793,12 +805,16 @@ Item {
                                             = !historyItem.detailsExpanded
                                         background: Rectangle {
                                             radius: height / 2
-                                            color: detailsButton.hovered || detailsButton.down
-                                                ? tone.wash(0.12)
-                                                : tone.wash(0.07)
+                                            color: "transparent"
                                             border.width: detailsButton.activeFocus ? 1 : 0
                                             border.color: tone.text
-                                            Behavior on color { ColorAnimation { duration: 120 } }
+                                            KeyFace {
+                                                anchors.fill: parent
+                                                z: -1
+                                                colors: tone
+                                                hovered: detailsButton.hovered
+                                                pressed: detailsButton.down
+                                            }
                                         }
                                     }
 

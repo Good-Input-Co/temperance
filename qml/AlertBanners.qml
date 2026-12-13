@@ -55,7 +55,7 @@ PlasmaCore.Dialog {
             height: 28
             radius: height / 2
             color: bannerActionButton.hovered || bannerActionButton.pressed
-                ? tone.wash(0.12) : "transparent"
+                ? tone.hoverWash : "transparent"
             border.width: bannerActionButton.activeFocus ? 1 : 0
             border.color: tone.text
             Behavior on color { ColorAnimation { duration: 120 } }

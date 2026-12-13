@@ -43,6 +43,26 @@ QtObject {
     readonly property color line: dark ? suite("#333333") : over(0.16)
     readonly property color divider: dark ? suite("#5a5a5a") : over(0.32)
 
+    // Itasca 2.0 depth: raised is something to press, sunk takes input,
+    // flat is to read. One flat shade and two hairlines, no shadow.
+    readonly property color keyFill: dark ? suite("#2A2A2A") : "#FFFFFF"
+    readonly property color keyTopLine: dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0)
+    readonly property color keyBottomLine: dark ? Qt.rgba(0, 0, 0, 0.35) : Qt.rgba(0, 0, 0, 0.14)
+    // The chosen key, a step brighter.
+    readonly property color chosenKeyFill: dark ? suite("#3A3A3A") : "#FFFFFF"
+    readonly property color chosenKeyTopLine: dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0)
+    // A sunk well, such as a level's track.
+    readonly property color sunkFill: dark ? suite("#0E0E0E") : over(0.05)
+    readonly property color sunkTopLine: dark ? Qt.rgba(0, 0, 0, 0.5) : Qt.rgba(0, 0, 0, 0.10)
+    readonly property color sunkBottomLine: dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(1, 1, 1, 0.9)
+    // The main button: Ghost White, with only its bottom line.
+    readonly property color mainFill: dark ? "#F8F8FF" : themeInk
+    readonly property color mainText: dark ? "#141414" : ground
+    readonly property color mainBottomLine: Qt.rgba(0, 0, 0, 0.16)
+    readonly property color mainWash: dark ? Qt.rgba(0.08, 0.08, 0.08, 0.10) : Qt.rgba(1, 1, 1, 0.12)
+    // The one hover wash, everywhere.
+    readonly property color hoverWash: dark ? Qt.rgba(1, 1, 1, 0.13) : wash(0.08)
+
     // How far the ground leans from grey: nothing on a plain style, the
     // look's tint on a tinted one, so the suite's dark greys lean with it.
     readonly property var lean: {

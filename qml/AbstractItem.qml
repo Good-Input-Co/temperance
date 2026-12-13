@@ -185,10 +185,18 @@ PlasmaCore.ToolTipArea {
         color: abstractItem.filledOn
             ? (abstractItem.effectivePressed || mouseArea.containsMouse
                 ? Qt.lighter(root.accentColor, 1.12) : root.accentColor)
-            : abstractItem.effectivePressed || mouseArea.containsMouse
-                ? tone.wash(0.12)
-                : (abstractItem.cardBackground ? tone.wash(0.07) : "transparent")
+            : abstractItem.cardBackground ? "transparent"
+            : abstractItem.effectivePressed || mouseArea.containsMouse ? tone.hoverWash : "transparent"
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        // A tile in the Control Center, off: a raised key.
+        KeyFace {
+            anchors.fill: parent
+            visible: abstractItem.cardBackground && !abstractItem.filledOn
+            colors: tone
+            radius: parent.radius
+            hovered: mouseArea.containsMouse
+            pressed: abstractItem.effectivePressed
+        }
     }
 
     ColumnLayout {

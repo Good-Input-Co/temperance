@@ -153,7 +153,13 @@ Item {
         Layout.preferredHeight: Kirigami.Units.gridUnit * 2.75
         clip: true
         radius: height / 2
-        color: actionHover.hovered ? tone.controlHover : tone.control
+        color: "transparent"
+        KeyFace {
+            anchors.fill: parent
+            colors: tone
+            hovered: actionHover.hovered
+            pressed: actionTap.pressed
+        }
         RowLayout {
             anchors.centerIn: parent
             spacing: Kirigami.Units.smallSpacing
@@ -175,7 +181,7 @@ Item {
         Accessible.onPressAction: triggered()
         Keys.onReturnPressed: triggered()
         Keys.onSpacePressed: triggered()
-        TapHandler { onTapped: actionTile.triggered() }
+        TapHandler { id: actionTap; onTapped: actionTile.triggered() }
     }
 
     component AppletTile: Item {
@@ -214,13 +220,19 @@ Item {
         bottomPadding: 0
         implicitHeight: page.levelHeight
         opacity: enabled ? 1 : 0.5
+        // The track is a sunk well, since a level takes input.
         background: Rectangle {
             implicitHeight: page.levelHeight
             radius: height / 2
-            color: accentSlider.pressed || levelHover.hovered ? tone.controlHover : tone.control
+            color: "transparent"
             border.width: accentSlider.visualFocus ? 1 : 0
             border.color: tone.text
-            Behavior on color { ColorAnimation { duration: 120 } }
+            KeyFace {
+                anchors.fill: parent
+                colors: tone
+                kind: "sunk"
+                hovered: accentSlider.pressed || levelHover.hovered
+            }
             Rectangle {
                 width: accentSlider.fillWidth
                 height: parent.height
@@ -258,11 +270,15 @@ Item {
         Accessible.name: text
         background: Rectangle {
             radius: height / 2
-            color: levelIcon.down ? tone.controlPressed
-                : iconHover.hovered ? tone.controlHover : tone.control
-            Behavior on color { ColorAnimation { duration: 120 } }
+            color: "transparent"
             border.width: levelIcon.visualFocus ? 1 : 0
             border.color: tone.text
+            KeyFace {
+                anchors.fill: parent
+                colors: tone
+                hovered: iconHover.hovered
+                pressed: levelIcon.down
+            }
         }
         HoverHandler {
             id: iconHover
@@ -436,8 +452,13 @@ Item {
                 Layout.preferredWidth: 0
                 Layout.preferredHeight: controlGrid.tileHeight
                 radius: height / 2
-                color: performanceTap.pressed ? tone.controlPressed
-                    : performanceHover.hovered ? tone.controlHover : tone.control
+                color: "transparent"
+                KeyFace {
+                    anchors.fill: parent
+                    colors: tone
+                    hovered: performanceHover.hovered
+                    pressed: performanceTap.pressed
+                }
                 RowLayout {
                     anchors.centerIn: parent
                     width: Math.min(implicitWidth, performanceEntry.width - Kirigami.Units.largeSpacing * 2)
@@ -484,7 +505,7 @@ Item {
                     popupType: QQC2.Popup.Window
                     background: Rectangle {
                         color: tone.surface
-                        radius: 18
+                        radius: 12
                         border.width: 1
                         border.color: tone.divider
                     }
@@ -500,15 +521,17 @@ Item {
                             Accessible.checked: current
                             contentItem: PlasmaComponents.Label {
                                 text: profileOption.text
-                                color: profileOption.current ? page.accentTextColor : tone.text
+                                color: tone.text
+                                font.weight: profileOption.current ? Font.DemiBold : Font.Normal
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                                 elide: Text.ElideRight
                             }
                             background: Rectangle {
                                 radius: height / 2
-                                color: profileOption.current ? page.accentColor
-                                    : profileOption.highlighted ? tone.controlHover : "transparent"
+                                // A row: chosen is a wash, under the pointer the one hover wash.
+                                color: profileOption.current ? tone.wash(0.16)
+                                    : profileOption.highlighted ? tone.hoverWash : "transparent"
                             }
                             onTriggered: if (!current) Plasmoid.performance.applyPreset(modelData)
                         }
@@ -540,10 +563,18 @@ Item {
                 color: switchedOn
                     ? (keepAwakeTap.pressed || keepAwakeHover.hovered
                         ? Qt.lighter(page.accentColor, 1.12) : page.accentColor)
-                    : keepAwakeTap.pressed || keepAwakeHover.hovered ? tone.wash(0.12) : tone.wash(0.07)
+                    : "transparent"
                 border.width: activeFocus ? 1 : 0
                 border.color: switchedOn ? page.accentTextColor : tone.text
                 Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                // Off, a raised key like the tiles beside it.
+                KeyFace {
+                    anchors.fill: parent
+                    visible: !keepAwakeEntry.switchedOn
+                    colors: tone
+                    hovered: keepAwakeHover.hovered
+                    pressed: keepAwakeTap.pressed
+                }
 
                 RowLayout {
                     objectName: "temperance-keep-awake-face"
