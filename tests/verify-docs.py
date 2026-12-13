@@ -122,7 +122,8 @@ WORD_BUDGETS = {
 
 def check_word_budgets() -> None:
     for path, budget in WORD_BUDGETS.items():
-        words = len((ROOT / path).read_text().split())
+        # Words people read: HTML markup, such as the README's pictures, is not counted.
+        words = len(re.sub(r"<[^>]+>", " ", (ROOT / path).read_text()).split())
         if words > budget:
             errors.append(f"{path} has {words} words; budget is {budget}")
 

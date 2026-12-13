@@ -31,6 +31,8 @@ typed. `docs/README.md` routes every other document.
 
 ## Git history
 
+Commits and pull requests carry no AI-assistant credit lines or footers.
+
 Work freely on task branches and commit as needed during implementation. Before
 opening or merging a pull request, clean the branch so its history reflects
 meaningful product or engineering changes, not the debugging process.
