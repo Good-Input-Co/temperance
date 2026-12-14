@@ -40,9 +40,10 @@ Item {
     readonly property color accentTextColor: (accentColor.r * 0.299 + accentColor.g * 0.587 + accentColor.b * 0.114) > 0.58
         ? "#141414" : "#FFFFFF"
 
-    implicitWidth: Kirigami.Units.gridUnit * 24
+    implicitWidth: 384
     // Match the Tray page's 12 px upper rhythm and 24 px pill-to-edge floor.
-    implicitHeight: contentLayout.implicitHeight + standardSpacing + surfaceSpacing
+    // The bottom edge matches the top (Itasca 2.0 space).
+    implicitHeight: contentLayout.implicitHeight + standardSpacing * 2
 
     property string displayName: ""
     property bool sessionActionError: false
@@ -150,7 +151,7 @@ Item {
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         Layout.preferredWidth: 0
-        Layout.preferredHeight: Kirigami.Units.gridUnit * 2.75
+        Layout.preferredHeight: 44
         clip: true
         radius: height / 2
         color: "transparent"
@@ -160,16 +161,26 @@ Item {
             hovered: actionHover.hovered
             pressed: actionTap.pressed
         }
+        // Itasca 2.0, inside the pill: from the left, 16 in, an 18 icon,
+        // 12 to the name at 14 Medium.
         RowLayout {
-            anchors.centerIn: parent
-            spacing: Kirigami.Units.smallSpacing
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 16
+            anchors.rightMargin: 16
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 12
             Kirigami.Icon {
                 source: actionTile.tileIcon
-                implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                implicitWidth: 18
                 implicitHeight: implicitWidth
             }
             PlasmaComponents.Label {
+                Layout.fillWidth: true
                 text: actionTile.tileText
+                color: tone.text
+                font.pixelSize: 14
+                font.weight: Font.Medium
                 maximumLineCount: 1
                 elide: Text.ElideRight
             }
@@ -191,7 +202,7 @@ Item {
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         Layout.preferredWidth: 0
-        Layout.preferredHeight: Kirigami.Units.gridUnit * 2.75
+        Layout.preferredHeight: 44
         clip: true
         Repeater {
             id: tileRepeater
@@ -400,7 +411,7 @@ Item {
             readonly property int visibleRows: Math.ceil(
                 (controlRepeater.count + (page.hasPerformanceProfiles ? 1 : 0)
                     + (page.hasKeepAwake ? 1 : 0)) / columns)
-            readonly property real tileHeight: Kirigami.Units.gridUnit * 2.75
+            readonly property real tileHeight: 44
             implicitHeight: visibleRows > 0
                 ? visibleRows * tileHeight + (visibleRows - 1) * rowSpacing : 0
             Layout.fillWidth: true
@@ -460,16 +471,22 @@ Item {
                     pressed: performanceTap.pressed
                 }
                 RowLayout {
-                    anchors.centerIn: parent
-                    width: Math.min(implicitWidth, performanceEntry.width - Kirigami.Units.largeSpacing * 2)
-                    spacing: 8
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.leftMargin: 16
+                    anchors.rightMargin: 16
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 12
                     SuiteIcon {
                         glyph: "gauge"
-                        implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                        implicitWidth: 18
                         implicitHeight: implicitWidth
                     }
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
+                        color: tone.text
+                        font.pixelSize: 14
+                        font.weight: Font.Medium
                         text: page.activePerformancePreset || i18n("Performance")
                         maximumLineCount: 1
                         elide: Text.ElideRight
@@ -560,17 +577,14 @@ Item {
                 Layout.preferredWidth: 0
                 Layout.preferredHeight: controlGrid.tileHeight
                 radius: height / 2
-                color: switchedOn
-                    ? (keepAwakeTap.pressed || keepAwakeHover.hovered
-                        ? Qt.lighter(page.accentColor, 1.12) : page.accentColor)
-                    : "transparent"
+                color: "transparent"
                 border.width: activeFocus ? 1 : 0
-                border.color: switchedOn ? page.accentTextColor : tone.text
-                Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-                // Off, a raised key like the tiles beside it.
+                border.color: tone.text
+                // A raised key like the tiles beside it; on, the chosen key,
+                // with its icon and state line in the Highlight.
                 KeyFace {
                     anchors.fill: parent
-                    visible: !keepAwakeEntry.switchedOn
+                    chosen: keepAwakeEntry.switchedOn
                     colors: tone
                     hovered: keepAwakeHover.hovered
                     pressed: keepAwakeTap.pressed
@@ -578,18 +592,19 @@ Item {
 
                 RowLayout {
                     objectName: "temperance-keep-awake-face"
-                    anchors.centerIn: parent
-                    width: Math.min(implicitWidth, keepAwakeEntry.width - Kirigami.Units.largeSpacing * 2)
-                    spacing: 8
-                    // On the accent the glyph and both lines take its ink.
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.leftMargin: 16
+                    anchors.rightMargin: 16
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 12
+                    // On, the glyph takes the Highlight.
                     Kirigami.Theme.inherit: !keepAwakeEntry.switchedOn
-                    Kirigami.Theme.backgroundColor: keepAwakeEntry.switchedOn
-                        ? page.accentColor : keepAwakeEntry.Kirigami.Theme.backgroundColor
                     Kirigami.Theme.textColor: keepAwakeEntry.switchedOn
-                        ? page.accentTextColor : keepAwakeEntry.Kirigami.Theme.textColor
+                        ? page.accentColor : keepAwakeEntry.Kirigami.Theme.textColor
                     SuiteIcon {
                         glyph: "coffee"
-                        implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                        implicitWidth: 18
                         implicitHeight: implicitWidth
                     }
                     ColumnLayout {
@@ -599,6 +614,9 @@ Item {
                             objectName: "temperance-keep-awake-name"
                             Layout.fillWidth: true
                             text: i18n("Keep awake")
+                            color: tone.text
+                            font.pixelSize: 14
+                            font.weight: Font.Medium
                             maximumLineCount: 1
                             elide: Text.ElideRight
                         }
@@ -607,8 +625,8 @@ Item {
                             Layout.fillWidth: true
                             visible: keepAwakeEntry.switchedOn
                             text: keepAwakeEntry.lasts
-                            font.pixelSize: 13
-                            opacity: 0.72
+                            font.pixelSize: 12
+                            color: page.accentColor
                             maximumLineCount: 1
                             elide: Text.ElideRight
                         }

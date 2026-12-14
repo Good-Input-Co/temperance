@@ -115,7 +115,9 @@ Item {
         return order.slice(0, order.indexOf(id)).filter(other => inSessionMenu(other)).length;
     }
 
-    readonly property real pageWidth: Kirigami.Units.gridUnit * 24
+    // Itasca 2.0: as wide as the longest tile line needs (two 176 tiles), one
+    // width for every page so the pop-up does not jump between them.
+    readonly property real pageWidth: 384
     readonly property real desiredWidth: calendarShown
         ? calendarPage.implicitWidth + contentSafety * 2
         : pageWidth

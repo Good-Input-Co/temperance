@@ -41,7 +41,7 @@ Item {
     readonly property int slowestRate: refreshRates.length > 0 ? refreshRates[0] : 0
     readonly property int fastestRate: refreshRates.length > 0 ? refreshRates[refreshRates.length - 1] : 0
 
-    implicitWidth: Kirigami.Units.gridUnit * 24
+    implicitWidth: 384
     implicitHeight: Math.min(maximumHeight, pageContent.implicitHeight + standardSpacing + surfaceSpacing)
 
     readonly property var profileChoices: [

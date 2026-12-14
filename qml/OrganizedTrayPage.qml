@@ -27,7 +27,7 @@ Item {
     readonly property int marginInset: 12
     readonly property int tileInset: 4
 
-    implicitWidth: Kirigami.Units.gridUnit * 25
+    implicitWidth: 384
     // The popup heading already contributes half of the intended header gap.
     // Keep 12 px here and 24 px below so the visible rhythm is 24 px at both ends.
     implicitHeight: trayContent.implicitHeight + standardSpacing + surfaceSpacing
@@ -110,7 +110,7 @@ Item {
                             anchors.fill: parent
                             readonly property int columns: 2
                             readonly property int rows: Math.ceil(count / columns)
-                            readonly property int tileHeight: Kirigami.Units.gridUnit * 2.4
+                            readonly property int tileHeight: 44
                             readonly property int rowGap: page.compactSpacing
                             implicitHeight: rows * tileHeight + Math.max(0, rows - 1) * rowGap
                             cellWidth: Math.floor(width / columns)
