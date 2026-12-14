@@ -84,6 +84,7 @@ PlasmaCore.ToolTipArea {
     property string presentationIcon: ""
     property string presentationText: ""
     property bool inlinePresentation: false
+    property int nameSize: 14
     property var inlineIcon: presentationIcon
     readonly property string suiteGlyph: typeof inlineIcon === "string" ? StatusGlyphs.applet(inlineIcon) : ""
 
@@ -277,7 +278,8 @@ PlasmaCore.ToolTipArea {
         objectName: "temperance-tile-face"
         visible: abstractItem.inlinePresentation
         // Itasca 2.0, inside the pill: content from the left, 16 in, an 18
-        // icon, 12 to the words; the name 14 Medium, the state line 12.
+        // icon, 12 to the words; the name 14 Medium (13 in the tray), the
+        // state line 12.
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.leftMargin: 16
@@ -312,7 +314,7 @@ PlasmaCore.ToolTipArea {
                 Layout.fillWidth: true
                 text: abstractItem.inlineName
                 color: tone.text
-                font.pixelSize: 14
+                font.pixelSize: abstractItem.nameSize
                 font.weight: Font.Medium
                 // A long name, such as a tray application's, takes a
                 // second line when the tile has no state to show.
