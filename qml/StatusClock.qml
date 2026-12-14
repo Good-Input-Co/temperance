@@ -55,7 +55,7 @@ Item {
         && Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Light
     readonly property color primaryColor: lightGround ? Kirigami.Theme.textColor : "#F8F8FF"
     readonly property color secondaryColor: lightGround
-        ? Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.66)
+        ? Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.75)
         : "#A8FFFFFF"
 
     readonly property string timeText: timeString(dateTime)

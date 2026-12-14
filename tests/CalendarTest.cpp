@@ -132,8 +132,11 @@ int main(int argc, char **argv)
     // Choosing a day fills it and names it beneath the grid.
     page->setProperty("selectedDate", QDateTime(QDate(2026, 9, 7), QTime(0, 0)));
     settle(200);
-    const QColor selected = markOf(dayCell(page, 7))->property("color").value<QColor>();
-    check(std::abs(selected.alphaF() - 0.24) < 0.01, QStringLiteral("a chosen day takes the 24% fill"));
+    // Itasca 2.0: the chosen day is the chosen key, not a wash.
+    QQuickItem *chosenKey = child(dayCell(page, 7), QStringLiteral("temperance-calendar-chosen"));
+    check(chosenKey && chosenKey->isVisible(), QStringLiteral("a chosen day stands on the chosen key"));
+    QQuickItem *restingKey = child(dayCell(page, 8), QStringLiteral("temperance-calendar-chosen"));
+    check(restingKey && !restingKey->isVisible(), QStringLiteral("another day has no key"));
 
     // Holidays come from Plasma's plugin and the region the person set in
     // Plasma; where neither is present the check reports rather than fails.

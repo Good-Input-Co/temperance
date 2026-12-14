@@ -27,10 +27,10 @@ Item {
     readonly property int marginInset: 12
     readonly property int tileInset: 4
 
-    implicitWidth: Kirigami.Units.gridUnit * 25
-    // The popup heading already contributes half of the intended header gap.
-    // Keep 12 px here and 24 px below so the visible rhythm is 24 px at both ends.
-    implicitHeight: trayContent.implicitHeight + standardSpacing + surfaceSpacing
+    implicitWidth: 384
+    // The window fits its tiles: 12 under the popup heading, and below the
+    // last tile the same 12 as the sides, so no spare room is left.
+    implicitHeight: trayContent.implicitHeight + standardSpacing + marginInset
 
     readonly property var sections: [
         {
@@ -58,8 +58,7 @@ Item {
         ColumnLayout {
             id: trayContent
             x: page.marginInset
-            y: Math.max(page.standardSpacing,
-                scrollView.availableHeight - implicitHeight - page.surfaceSpacing)
+            y: page.standardSpacing
             width: scrollView.availableWidth - page.marginInset * 2
             // Layouts ignore invisible children, so this creates hierarchy
             // only between populated sections and fully collapses empty ones.
@@ -94,8 +93,8 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: section.modelData.title
-                        font.pixelSize: 13
-                        font.weight: Font.Medium
+                        font.pixelSize: 12
+                        font.weight: Font.DemiBold
                         color: tone.secondaryText
                     }
 
@@ -110,7 +109,7 @@ Item {
                             anchors.fill: parent
                             readonly property int columns: 2
                             readonly property int rows: Math.ceil(count / columns)
-                            readonly property int tileHeight: Kirigami.Units.gridUnit * 2.4
+                            readonly property int tileHeight: 44
                             readonly property int rowGap: page.compactSpacing
                             implicitHeight: rows * tileHeight + Math.max(0, rows - 1) * rowGap
                             cellWidth: Math.floor(width / columns)
@@ -137,6 +136,7 @@ Item {
                                     presentationStatus: PlasmaCore.Types.PassiveStatus
                                     cardBackground: true
                                     inlinePresentation: true
+                                    nameSize: 13
                                 }
                             }
                         }

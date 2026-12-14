@@ -143,6 +143,7 @@ plasma_add_applet(co.goodinput.temperance
         qml/PlasmoidPopupsContainer.qml
         qml/PulseAnimation.qml
         qml/StatusColors.qml
+        qml/KeyFace.qml
         qml/StatusMagnifier.qml
         qml/StatusClock.qml
         qml/StatusNotifierItem.qml

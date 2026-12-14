@@ -263,7 +263,7 @@ Item {
         readonly property bool shown: strip.selected >= 0 && strip.selected < strip.entries.length
         text: shown ? strip.entries[strip.selected].name : ""
         textFormat: Text.PlainText
-        font.pixelSize: 13
+        font.pixelSize: 14
         font.weight: Font.Medium
         color: tone.text
         height: strip.labelHeight

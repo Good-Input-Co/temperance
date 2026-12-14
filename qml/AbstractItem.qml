@@ -84,6 +84,7 @@ PlasmaCore.ToolTipArea {
     property string presentationIcon: ""
     property string presentationText: ""
     property bool inlinePresentation: false
+    property int nameSize: 14
     property var inlineIcon: presentationIcon
     readonly property string suiteGlyph: typeof inlineIcon === "string" ? StatusGlyphs.applet(inlineIcon) : ""
 
@@ -105,7 +106,7 @@ PlasmaCore.ToolTipArea {
     property bool switchFill: false
     readonly property bool filledOn: switchFill && inlineOn
     readonly property color accentInk: (root.accentColor.r * 0.299 + root.accentColor.g * 0.587
-        + root.accentColor.b * 0.114) > 0.58 ? "#102729" : "#FFFFFF"
+        + root.accentColor.b * 0.114) > 0.58 ? "#141414" : "#FFFFFF"
 
     // Keep these in sync with HiddenItems.qml
     readonly property int margins: Kirigami.Units.smallSpacing
@@ -182,13 +183,21 @@ PlasmaCore.ToolTipArea {
         anchors.margins: abstractItem.cardBackground ? 0 : Kirigami.Units.smallSpacing / 2
         radius: abstractItem.cardBackground ? height / 2 : Kirigami.Units.cornerRadius
         visible: abstractItem.inHiddenLayout
-        color: abstractItem.filledOn
-            ? (abstractItem.effectivePressed || mouseArea.containsMouse
-                ? Qt.lighter(root.accentColor, 1.12) : root.accentColor)
-            : abstractItem.effectivePressed || mouseArea.containsMouse
-                ? tone.wash(0.12)
-                : (abstractItem.cardBackground ? tone.wash(0.07) : "transparent")
+        color: abstractItem.cardBackground ? "transparent"
+            : abstractItem.effectivePressed || mouseArea.containsMouse ? tone.hoverWash : "transparent"
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        // A tile in the Control Center is a raised key; on, the chosen key,
+        // a step brighter, with its icon and state line in the Highlight.
+        KeyFace {
+            objectName: "temperance-tile-key"
+            anchors.fill: parent
+            visible: abstractItem.cardBackground
+            colors: tone
+            chosen: abstractItem.filledOn
+            radius: parent.radius
+            hovered: mouseArea.containsMouse
+            pressed: abstractItem.effectivePressed
+        }
     }
 
     ColumnLayout {
@@ -268,30 +277,33 @@ PlasmaCore.ToolTipArea {
     RowLayout {
         objectName: "temperance-tile-face"
         visible: abstractItem.inlinePresentation
-        anchors.centerIn: parent
-        width: Math.min(implicitWidth, abstractItem.width - Kirigami.Units.largeSpacing * 2)
-        spacing: 8
+        // Itasca 2.0, inside the pill: content from the left, 16 in, an 18
+        // icon, 12 to the words; the name 14 Medium (13 in the tray), the
+        // state line 12.
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: 16
+        anchors.rightMargin: 16
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 12
 
-        // On the accent the tile's own ink follows the fill, for its glyph,
-        // a symbolic icon and both lines alike.
+        // On, the icon takes the Highlight; the name stays the text colour.
         Kirigami.Theme.inherit: !abstractItem.filledOn
-        Kirigami.Theme.backgroundColor: abstractItem.filledOn
-            ? root.accentColor : abstractItem.Kirigami.Theme.backgroundColor
         Kirigami.Theme.textColor: abstractItem.filledOn
-            ? abstractItem.accentInk : abstractItem.Kirigami.Theme.textColor
+            ? root.accentColor : abstractItem.Kirigami.Theme.textColor
 
         // Plasma's own status widgets draw from Temperance's glyphs, whatever
         // the icon theme; an application keeps its own icon.
         Kirigami.Icon {
             visible: abstractItem.suiteGlyph === ""
             source: abstractItem.inlineIcon
-            implicitWidth: Kirigami.Units.iconSizes.smallMedium
+            implicitWidth: 18
             implicitHeight: implicitWidth
         }
         SuiteIcon {
             visible: abstractItem.suiteGlyph !== ""
             glyph: abstractItem.suiteGlyph || "nm-signal-100-symbolic"
-            implicitWidth: Kirigami.Units.iconSizes.smallMedium
+            implicitWidth: 18
             implicitHeight: implicitWidth
         }
         ColumnLayout {
@@ -301,7 +313,13 @@ PlasmaCore.ToolTipArea {
                 objectName: "temperance-tile-name"
                 Layout.fillWidth: true
                 text: abstractItem.inlineName
-                maximumLineCount: 1
+                color: tone.text
+                font.pixelSize: abstractItem.nameSize
+                font.weight: Font.Medium
+                // A long name, such as a tray application's, takes a
+                // second line when the tile has no state to show.
+                maximumLineCount: abstractItem.inlineState === "" ? 2 : 1
+                wrapMode: Text.Wrap
                 elide: Text.ElideRight
             }
             PlasmaComponents3.Label {
@@ -310,7 +328,7 @@ PlasmaCore.ToolTipArea {
                 visible: text !== ""
                 text: abstractItem.inlineState
                 font.pixelSize: 12
-                opacity: 0.72
+                color: abstractItem.filledOn ? root.accentColor : tone.secondaryText
                 maximumLineCount: 1
                 elide: Text.ElideRight
             }

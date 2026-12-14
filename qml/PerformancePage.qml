@@ -30,7 +30,7 @@ Item {
     readonly property int standardSpacing: 12
     readonly property int surfaceSpacing: 24
     readonly property color accentTextColor: (accentColor.r * 0.299 + accentColor.g * 0.587 + accentColor.b * 0.114) > 0.58
-        ? "#102729" : "#FFFFFF"
+        ? "#141414" : "#FFFFFF"
 
     readonly property var presets: Plasmoid.performance.presets
     readonly property string activePreset: Plasmoid.performance.activePreset
@@ -41,7 +41,7 @@ Item {
     readonly property int slowestRate: refreshRates.length > 0 ? refreshRates[0] : 0
     readonly property int fastestRate: refreshRates.length > 0 ? refreshRates[refreshRates.length - 1] : 0
 
-    implicitWidth: Kirigami.Units.gridUnit * 24
+    implicitWidth: 384
     implicitHeight: Math.min(maximumHeight, pageContent.implicitHeight + standardSpacing + surfaceSpacing)
 
     readonly property var profileChoices: [
@@ -307,18 +307,25 @@ Item {
         Layout.preferredHeight: 36
         radius: height / 2
         opacity: enabled ? 1 : 0.5
-        color: selected ? page.accentColor
-            : choiceTap.pressed ? tone.controlPressed
-            : choiceHover.hovered ? tone.controlHover : tone.control
+        // A raised key; the chosen one a step brighter.
+        color: "transparent"
         border.width: activeFocus ? 1 : 0
         border.color: tone.text
-        Behavior on color { ColorAnimation { duration: 120 } }
+        KeyFace {
+            anchors.fill: parent
+            z: -1
+            colors: tone
+            chosen: choice.selected
+            hovered: choiceHover.hovered
+            pressed: choiceTap.pressed
+        }
         PlasmaComponents.Label {
             anchors.fill: parent
             anchors.leftMargin: 10
             anchors.rightMargin: 10
             text: choice.label
-            color: choice.selected ? page.accentTextColor : tone.text
+            color: tone.text
+            font.weight: choice.selected ? Font.DemiBold : Font.Normal
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
@@ -398,14 +405,16 @@ Item {
                     text: modelData
                     contentItem: PlasmaComponents.Label {
                         text: profileOption.text
-                        color: profileOption.current ? page.accentTextColor : tone.text
+                        color: tone.text
+                        font.weight: profileOption.current ? Font.DemiBold : Font.Normal
                         verticalAlignment: Text.AlignVCenter
                         elide: Text.ElideRight
                     }
                     background: Rectangle {
                         radius: height / 2
-                        color: profileOption.current ? page.accentColor
-                            : profileOption.hovered || profileOption.down ? tone.controlHover : "transparent"
+                        // A row: chosen is a wash, under the pointer the one hover wash.
+                        color: profileOption.current ? tone.wash(0.16)
+                            : profileOption.hovered || profileOption.down ? tone.hoverWash : "transparent"
                     }
                     // Each chooser says what is chosen itself. Closing empties
                     // the list and this row with it, so last.
@@ -417,18 +426,23 @@ Item {
             }
             background: Rectangle {
                 color: tone.surface
-                radius: 18
+                radius: 12
                 border.width: 1
                 border.color: tone.divider
             }
         }
         background: Rectangle {
             radius: height / 2
-            color: profileCombo.pressed ? tone.controlPressed
-                : profileCombo.hovered ? tone.controlHover : tone.control
+            color: "transparent"
             border.width: profileCombo.visualFocus ? 1 : 0
             border.color: tone.text
-            Behavior on color { ColorAnimation { duration: 120 } }
+            KeyFace {
+                anchors.fill: parent
+                z: -1
+                colors: tone
+                hovered: profileCombo.hovered
+                pressed: profileCombo.pressed
+            }
         }
     }
 
@@ -446,10 +460,16 @@ Item {
         }
         background: Rectangle {
             radius: height / 2
-            color: textPill.down ? tone.controlPressed : textPill.hovered ? tone.controlHover : tone.control
+            color: "transparent"
             border.width: textPill.visualFocus ? 1 : 0
             border.color: tone.text
-            Behavior on color { ColorAnimation { duration: 120 } }
+            KeyFace {
+                anchors.fill: parent
+                z: -1
+                colors: tone
+                hovered: textPill.hovered
+                pressed: textPill.down
+            }
         }
     }
 
@@ -460,10 +480,11 @@ Item {
             y: accentSlider.topPadding + Math.round((accentSlider.availableHeight - height) / 2)
             width: accentSlider.availableWidth
             height: 4
-            Rectangle {
+            // The track is a sunk well: a slider takes input.
+            KeyFace {
                 anchors.fill: parent
-                radius: height / 2
-                color: tone.wash(0.07)
+                colors: tone
+                kind: "sunk"
             }
             Rectangle {
                 width: Math.max(height, accentSlider.visualPosition * parent.width)
@@ -478,7 +499,14 @@ Item {
             implicitWidth: 16
             implicitHeight: 16
             radius: width / 2
-            color: accentSlider.pressed ? Qt.lighter(page.accentColor, 1.18) : page.accentColor
+            // The knob is a raised key, something to press and drag.
+            color: "transparent"
+            KeyFace {
+                anchors.fill: parent
+                colors: tone
+                chosen: true
+                pressed: accentSlider.pressed
+            }
         }
     }
 
@@ -761,11 +789,18 @@ Item {
                     enabled: !page.saving
                     color: tone.text
                     placeholderTextColor: tone.faintText
+                    // A field is a sunk well.
                     background: Rectangle {
                         radius: height / 2
-                        color: tone.control
+                        color: "transparent"
                         border.width: newNameField.activeFocus ? 1 : 0
                         border.color: tone.text
+                        KeyFace {
+                            anchors.fill: parent
+                            z: -1
+                            colors: tone
+                            kind: "sunk"
+                        }
                     }
                     Accessible.name: i18n("New profile name")
                     onTextEdited: page.newName = text
@@ -1061,17 +1096,23 @@ Item {
                     Layout.preferredHeight: 44
                     radius: height / 2
                     opacity: ready || page.saving ? 1 : 0.45
-                    color: !ready ? tone.control
-                        : saveTap.pressed ? Qt.darker(page.accentColor, 1.08) : page.accentColor
+                    // The page's main button: Ghost White; not ready, a raised key.
+                    color: "transparent"
                     border.width: activeFocus ? 1 : 0
                     border.color: tone.text
-                    Behavior on color { ColorAnimation { duration: 120 } }
+                    KeyFace {
+                        anchors.fill: parent
+                        z: -1
+                        colors: tone
+                        kind: saveButton.ready ? "main" : "raised"
+                        pressed: saveTap.pressed
+                    }
                     PlasmaComponents.Label {
                         anchors.fill: parent
                         anchors.leftMargin: 18
                         anchors.rightMargin: 18
                         text: saveButton.words
-                        color: saveButton.ready ? page.accentTextColor : tone.text
+                        color: saveButton.ready ? tone.mainText : tone.text
                         font.weight: Font.Medium
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter

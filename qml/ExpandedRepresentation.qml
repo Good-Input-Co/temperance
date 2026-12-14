@@ -115,7 +115,9 @@ Item {
         return order.slice(0, order.indexOf(id)).filter(other => inSessionMenu(other)).length;
     }
 
-    readonly property real pageWidth: Kirigami.Units.gridUnit * 24
+    // Itasca 2.0: as wide as the longest tile line needs (two 176 tiles), one
+    // width for every page so the pop-up does not jump between them.
+    readonly property real pageWidth: 384
     readonly property real desiredWidth: calendarShown
         ? calendarPage.implicitWidth + contentSafety * 2
         : pageWidth
@@ -282,7 +284,7 @@ Item {
         background: Rectangle {
             radius: height / 2
             color: arrow.down ? tone.wash(0.18)
-                : arrowHover.hovered ? tone.wash(0.12) : "transparent"
+                : arrowHover.hovered ? tone.hoverWash : "transparent"
             border.width: arrow.visualFocus ? 1 : 0
             border.color: tone.text
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -319,11 +321,17 @@ Item {
         }
         background: Rectangle {
             radius: height / 2
-            color: powerPill.down || powerPill.checked ? tone.controlPressed
-                : pillHover.hovered ? tone.controlHover : tone.control
+            color: "transparent"
             border.width: powerPill.visualFocus ? 1 : 0
             border.color: tone.text
-            Behavior on color { ColorAnimation { duration: 120 } }
+            KeyFace {
+                anchors.fill: parent
+                z: -1
+                colors: tone
+                chosen: powerPill.checked
+                hovered: pillHover.hovered
+                pressed: powerPill.down
+            }
         }
         PointerHover { id: pillHover }
         HeaderToolTip { text: powerPill.text }
@@ -351,11 +359,17 @@ Item {
         }
         background: Rectangle {
             radius: height / 2
-            color: headerCircle.down || headerCircle.held ? tone.controlPressed
-                : circleHover.hovered ? tone.controlHover : tone.control
+            color: "transparent"
             border.width: headerCircle.visualFocus ? 1 : 0
             border.color: tone.text
-            Behavior on color { ColorAnimation { duration: 120 } }
+            KeyFace {
+                anchors.fill: parent
+                z: -1
+                colors: tone
+                chosen: headerCircle.held
+                hovered: circleHover.hovered
+                pressed: headerCircle.down
+            }
         }
         PointerHover { id: circleHover }
         HeaderToolTip { text: headerCircle.text }
@@ -391,7 +405,7 @@ Item {
         }
         background: Rectangle {
             radius: height / 2
-            color: sessionOption.highlighted ? tone.wash(0.12) : "transparent"
+            color: sessionOption.highlighted ? tone.hoverWash : "transparent"
         }
         Keys.onReturnPressed: clicked()
         Keys.onEnterPressed: clicked()
@@ -479,7 +493,7 @@ Item {
                         text: i18nc("@action:button go to the current month", "Today")
                         contentItem: PlasmaComponents.Label {
                             text: calendarToday.text
-                            font.pixelSize: 13
+                            font.pixelSize: 14
                             font.weight: Font.Medium
                             color: tone.text
                             horizontalAlignment: Text.AlignHCenter
@@ -488,7 +502,7 @@ Item {
                         background: Rectangle {
                             radius: height / 2
                             color: calendarToday.down ? tone.wash(0.18)
-                                : todayHover.hovered ? tone.wash(0.12) : "transparent"
+                                : todayHover.hovered ? tone.hoverWash : "transparent"
                             border.width: 1
                             border.color: calendarToday.visualFocus ? tone.text : tone.divider
                             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -599,11 +613,16 @@ Item {
                             width: parent.width
                             height: 30
                             radius: height / 2
-                            color: addBluetoothDevice.down ? tone.controlPressed
-                                : addBluetoothHover.hovered ? tone.controlHover : tone.control
+                            color: "transparent"
                             border.width: addBluetoothDevice.visualFocus ? 1 : 0
                             border.color: tone.text
-                            Behavior on color { ColorAnimation { duration: 120 } }
+                            KeyFace {
+                                anchors.fill: parent
+                                z: -1
+                                colors: tone
+                                hovered: addBluetoothHover.hovered
+                                pressed: addBluetoothDevice.down
+                            }
                         }
                     }
                     onClicked: {
@@ -635,7 +654,7 @@ Item {
                     readonly property bool checked: NotificationManager.Server.inhibited
                     readonly property color ink: checked
                         ? ((root.accentColor.r * 0.299 + root.accentColor.g * 0.587 + root.accentColor.b * 0.114) > 0.58
-                            ? "#102729" : "#FFFFFF")
+                            ? "#141414" : "#FFFFFF")
                         : tone.text
                     function toggle() { root.setDoNotDisturb(!NotificationManager.Server.inhibited) }
                     Layout.preferredWidth: doNotDisturbContent.implicitWidth + 22
@@ -647,10 +666,18 @@ Item {
                     clip: true
                     color: checked
                         ? (dndTap.pressed || dndHover.hovered ? Qt.lighter(root.accentColor, 1.12) : root.accentColor)
-                        : dndTap.pressed ? tone.controlPressed : dndHover.hovered ? tone.controlHover : tone.control
+                        : "transparent"
                     border.width: activeFocus ? 1 : 0
                     border.color: tone.text
                     Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                    // Off, a raised key.
+                    KeyFace {
+                        anchors.fill: parent
+                        visible: !parent.checked
+                        colors: tone
+                        hovered: dndHover.hovered
+                        pressed: dndTap.pressed
+                    }
 
                     activeFocusOnTab: true
                     Accessible.role: Accessible.Button
@@ -680,7 +707,7 @@ Item {
                         PlasmaComponents.Label {
                             anchors.verticalCenter: parent.verticalCenter
                             text: i18n("Do not disturb")
-                            font.pixelSize: 13
+                            font.pixelSize: 14
                             font.weight: Font.Medium
                             color: doNotDisturbPill.ink
                         }

@@ -129,7 +129,7 @@ Item {
 
     component NotificationActionPill: PlasmaComponents.ToolButton {
         id: pill
-        readonly property color visualFill: actionBackground.color
+        readonly property color visualFill: actionFace.fill
         readonly property color visualOutline: actionBackground.border.color
         readonly property real visualOutlineWidth: actionBackground.border.width
         readonly property real visualOpacity: actionBackground.opacity
@@ -159,13 +159,18 @@ Item {
                 width: parent.width
                 height: 30
                 radius: height / 2
-                color: pill.hovered || pill.down
-                    ? tone.wash(pill.down ? 0.20 : 0.12) : "transparent"
-                border.width: 1
+                // A raised key; focus draws a ring of the text colour.
+                color: "transparent"
+                border.width: pill.activeFocus ? 1 : 0
                 border.color: tone.text
-                opacity: pill.activeFocus ? 1 : 0.62
-                Behavior on color { ColorAnimation { duration: 120 } }
-                Behavior on opacity { NumberAnimation { duration: 120 } }
+                KeyFace {
+                    id: actionFace
+                    anchors.fill: parent
+                    z: -1
+                    colors: tone
+                    hovered: pill.hovered
+                    pressed: pill.down
+                }
             }
         }
     }
@@ -193,7 +198,7 @@ Item {
             PlasmaComponents.Label {
                 Layout.fillWidth: true
                 text: i18nc("@title the day's calendar events", "Today")
-                font.pixelSize: 13
+                font.pixelSize: 14
                 font.weight: Font.Medium
                 color: tone.secondaryText
             }
@@ -234,7 +239,7 @@ Item {
                                     Layout.maximumWidth: Kirigami.Units.gridUnit * 8
                                     visible: text.length > 0
                                     text: eventCard.modelData.calendar || ""
-                                    font.pixelSize: 13
+                                    font.pixelSize: 14
                                     font.weight: Font.Medium
                                     color: tone.secondaryText
                                     elide: Text.ElideRight
@@ -249,7 +254,7 @@ Item {
                                     Layout.fillWidth: true
                                     text: eventCard.modelData.title
                                     textFormat: Text.PlainText
-                                    font.pixelSize: 15
+                                    font.pixelSize: 16
                                     font.weight: Font.Medium
                                     elide: Text.ElideRight
                                 }
@@ -259,7 +264,7 @@ Item {
                                 Layout.fillWidth: true
                                 text: page.formatTime(eventCard.modelData.start)
                                     + " – " + page.formatTime(eventCard.modelData.end)
-                                font.pixelSize: 13
+                                font.pixelSize: 14
                                 color: tone.secondaryText
                             }
                             Item {
@@ -294,7 +299,7 @@ Item {
                     : page.notificationModel.unreadNotificationsCount > 0
                     ? i18np("%1 unread", "%1 unread", page.notificationModel.unreadNotificationsCount)
                     : i18n("Recent")
-                font.pixelSize: 13
+                font.pixelSize: 14
                 font.weight: Font.Medium
                 color: page.focusArrivals ? tone.text : tone.secondaryText
             }
@@ -318,7 +323,7 @@ Item {
                         : i18nc("@label how many came in during Do Not Disturb, and from when to when", "%1 · %2 to %3",
                             page.focusArrivals.count, from, to);
                 }
-                font.pixelSize: 13
+                font.pixelSize: 14
                 color: tone.secondaryText
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -355,7 +360,7 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: Plasmoid.title
-                        font.pixelSize: 15
+                        font.pixelSize: 16
                         font.weight: Font.Medium
                     }
                     PlasmaComponents.Label {
@@ -365,7 +370,7 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: i18n("The adaptive rail and notification history are working.")
-                        font.pixelSize: 13
+                        font.pixelSize: 14
                         color: tone.secondaryText
                         wrapMode: Text.Wrap
                     }
@@ -523,7 +528,7 @@ Item {
                             topPadding: 8
                             bottomPadding: 12
                             text: i18nc("@title the notifications from before Do Not Disturb", "Earlier")
-                            font.pixelSize: 13
+                            font.pixelSize: 14
                             font.weight: Font.Medium
                             color: tone.secondaryText
                         }
@@ -596,7 +601,7 @@ Item {
                                         implicitWidth: 30
                                         implicitHeight: 30
                                         radius: height / 2
-                                        color: clearGroupButton.down ? tone.wash(0.20) : clearGroupButton.hovered ? tone.wash(0.12) : "transparent"
+                                        color: clearGroupButton.down ? tone.wash(0.20) : clearGroupButton.hovered ? tone.hoverWash : "transparent"
                                         Behavior on color { ColorAnimation { duration: 120 } }
                                     }
                                     display: PlasmaComponents.AbstractButton.IconOnly
@@ -637,7 +642,7 @@ Item {
                                         implicitWidth: 30
                                         implicitHeight: 30
                                         radius: height / 2
-                                        color: expandGroupButton.down ? tone.wash(0.20) : expandGroupButton.hovered ? tone.wash(0.12) : "transparent"
+                                        color: expandGroupButton.down ? tone.wash(0.20) : expandGroupButton.hovered ? tone.hoverWash : "transparent"
                                         Behavior on color { ColorAnimation { duration: 120 } }
                                     }
                                     display: PlasmaComponents.AbstractButton.IconOnly
@@ -666,8 +671,10 @@ Item {
                             Keys.onReturnPressed: historyItem.openNotification()
                             Keys.onSpacePressed: historyItem.openNotification()
                             MouseArea {
+                                id: notificationCardArea
                                 anchors.fill: parent
                                 enabled: historyItem.canOpen
+                                hoverEnabled: true
                                 onClicked: historyItem.openNotification()
                             }
                             visible: !historyItem.isGroup
@@ -675,7 +682,12 @@ Item {
                             height: notificationCardContent.implicitHeight
                                 + page.cardPaddingV * 2
                             radius: 10
-                            color: tone.wash(historyItem.arrived ? 0.12 : 0.07)
+                            // A card to read, flat; one that opens takes the
+                            // one hover wash under the pointer.
+                            color: notificationCardArea.containsMouse
+                                ? Qt.tint(tone.wash(historyItem.arrived ? 0.12 : 0.07), tone.hoverWash)
+                                : tone.wash(historyItem.arrived ? 0.12 : 0.07)
+                            Behavior on color { ColorAnimation { duration: 120 } }
                             border.width: 0
 
                             // What came in during Do Not Disturb: a 3 px edge that
@@ -732,7 +744,7 @@ Item {
                                                 ? Kirigami.Units.gridUnit * 8 : Number.POSITIVE_INFINITY
                                             visible: historyItem.showsApplication
                                             text: historyItem.applicationName
-                                            font.pixelSize: 13
+                                            font.pixelSize: 14
                                             font.weight: Font.Medium
                                             color: tone.secondaryText
                                             elide: Text.ElideRight
@@ -752,7 +764,7 @@ Item {
                                             visible: historyItem.showsSummary
                                             text: historyItem.summary
                                             textFormat: Text.PlainText
-                                            font.pixelSize: 15
+                                            font.pixelSize: 16
                                             font.weight: Font.Medium
                                             wrapMode: Text.Wrap
                                             maximumLineCount: historyItem.detailsExpanded ? 1000 : 1
@@ -769,7 +781,7 @@ Item {
                                         // StyledText supports bounded lines/truncation;
                                         // AutoText may choose RichText, which does not.
                                         textFormat: Text.StyledText
-                                        font.pixelSize: 13
+                                        font.pixelSize: 14
                                         color: tone.secondaryText
                                         wrapMode: Text.Wrap
                                         maximumLineCount: historyItem.detailsExpanded ? 1000 : 2
@@ -793,12 +805,16 @@ Item {
                                             = !historyItem.detailsExpanded
                                         background: Rectangle {
                                             radius: height / 2
-                                            color: detailsButton.hovered || detailsButton.down
-                                                ? tone.wash(0.12)
-                                                : tone.wash(0.07)
+                                            color: "transparent"
                                             border.width: detailsButton.activeFocus ? 1 : 0
                                             border.color: tone.text
-                                            Behavior on color { ColorAnimation { duration: 120 } }
+                                            KeyFace {
+                                                anchors.fill: parent
+                                                z: -1
+                                                colors: tone
+                                                hovered: detailsButton.hovered
+                                                pressed: detailsButton.down
+                                            }
                                         }
                                     }
 

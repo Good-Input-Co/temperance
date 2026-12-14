@@ -119,7 +119,7 @@ ContainmentItem {
     // the calendar match the rest of the desktop; a color of its own only
     // when the person turned that off.
     readonly property color accentColor: Plasmoid.configuration.accentFromTheme
-        ? Kirigami.Theme.highlightColor : (Plasmoid.configuration.accentColor || "#00F2BA")
+        ? Kirigami.Theme.highlightColor : (Plasmoid.configuration.accentColor || "#F8F8FF")
     readonly property bool motionEnabled: Kirigami.Units.longDuration > 0
     property bool demoNotificationVisible: false
     property int demoNotificationIndex: 0
