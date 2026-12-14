@@ -53,7 +53,7 @@ ContainmentItem {
     // and those checked off but not yet read in the history. Do not disturb
     // shows the slashed bell instead, whatever waits.
     readonly property real bellDrop: slim ? 1 : bellSize * 0.1
-    readonly property int unreadCount: attentionPages + checkedNotifications.count
+    readonly property int unreadCount: bellPages + checkedNotifications.count
     // Set to show the bell alone, it keeps its clapper and wears no mark or
     // chip; its name still says the count, to a screen reader.
     readonly property bool bellCounts: Plasmoid.configuration.waitingShows !== "bell"
@@ -220,12 +220,20 @@ ContainmentItem {
     ]
     // The bell wears a mark below its rim, in place of its clapper: the lines
     // waiting, or ✓ once all are checked off and the history is still unread.
-    readonly property bool bellMarked: bellCounts && (hasAttention || checkedNotifications.count > 0)
+    readonly property bool bellMarked: bellCounts
+        && ((notificationsEnabled && bellPages > 0) || checkedNotifications.count > 0)
     readonly property bool hasAttention: notificationsEnabled
         && (railNotifications.count > 0 || demoNotificationVisible || tickerEvent !== null)
     readonly property int notificationPages: railNotifications.count > 0 ? railNotifications.count
         : demoNotificationVisible ? demoNotificationTexts.length : 0
     readonly property int attentionPages: notificationPages + (tickerEvent !== null ? 1 : 0)
+    // What the bell counts: the lines waiting that the history will list.
+    // An application kept out of the history (Plasma's "@other" senders
+    // among them) still plays on the ticker, but the bell never promises
+    // a line the history page cannot show.
+    readonly property int bellPages: (railNotifications.count > 0 ? keptRailNotifications.count
+        : demoNotificationVisible ? demoNotificationTexts.length : 0)
+        + (tickerEvent !== null ? 1 : 0)
 
     // Today's events from the linked calendars (TodayEvents.qml).
     TodayEvents {
@@ -329,6 +337,7 @@ ContainmentItem {
         minimizedPriorityNotifications = minimized;
         priorityNotifications.invalidateFilter();
         railNotifications.invalidateFilter();
+        keptRailNotifications.invalidateFilter();
     }
 
     implicitWidth: needsUpdate ? needsUpdateWidth : adaptiveWidth ? responsiveMeasuredWidth : compactWidth
@@ -668,6 +677,7 @@ ContainmentItem {
                 const row = Math.min(notificationRail.liveNotificationView.currentIndex, railNotifications.count - 1);
                 notificationHistory.expire(railNotifications.mapToSource(railNotifications.index(row, 0)));
                 railNotifications.invalidateFilter();
+                keptRailNotifications.invalidateFilter();
                 checkedNotifications.invalidateFilter();
                 notificationRail.liveNotificationView.currentIndex = Math.max(0, Math.min(row, railNotifications.count - 1));
             } else if (demoNotificationVisible) {
@@ -1210,6 +1220,7 @@ ContainmentItem {
         onSettingsChanged: {
             priorityNotifications.invalidateFilter();
             railNotifications.invalidateFilter();
+            keptRailNotifications.invalidateFilter();
             checkedNotifications.invalidateFilter();
         }
     }
@@ -1335,6 +1346,17 @@ ContainmentItem {
         Component.onCompleted: sourceModel = notificationHistory
     }
 
+    // The ticker's lines the history lists, for the bell's count.
+    KItemModels.KSortFilterProxyModel {
+        id: keptRailNotifications
+        objectName: "temperance-kept-rail-notifications"
+        filterRowCallback: (sourceRow, sourceParent) => {
+            const idx = sourceModel.index(sourceRow, 0, sourceParent);
+            return root.applicationKept(sourceModel, idx);
+        }
+        Component.onCompleted: sourceModel = railNotifications
+    }
+
     // Lines checked off the ticker that the history has not shown yet: the bell
     // keeps a ✓ for them until the history is opened. A transfer's end, filed
     // without crossing the ticker, was never checked and raises none. What
@@ -1367,11 +1389,13 @@ ContainmentItem {
         target: notificationHistory
         function onLastReadChanged() {
             railNotifications.invalidateFilter();
+            keptRailNotifications.invalidateFilter();
             checkedNotifications.invalidateFilter();
         }
     }
     onDoNotDisturbChanged: {
         railNotifications.invalidateFilter();
+        keptRailNotifications.invalidateFilter();
         checkedNotifications.invalidateFilter();
         if (doNotDisturb) {
             doNotDisturbSince = new Date();
@@ -1525,6 +1549,7 @@ ContainmentItem {
         onTriggered: {
             priorityNotifications.invalidateFilter();
             railNotifications.invalidateFilter();
+            keptRailNotifications.invalidateFilter();
         }
     }
 
@@ -1606,6 +1631,7 @@ ContainmentItem {
         function onPriorityAlertDurationChanged() {
             priorityNotifications.invalidateFilter();
             railNotifications.invalidateFilter();
+            keptRailNotifications.invalidateFilter();
         }
     }
 
