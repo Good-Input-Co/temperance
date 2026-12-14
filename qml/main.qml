@@ -281,10 +281,12 @@ ContainmentItem {
     // not disturb, and whether they stay in the history. An application is
     // named by its desktop entry, a service by its notifyrc name.
     function notifierListed(model, modelIndex, applications, services) {
-        const application = String(model.data(modelIndex,
-            NotificationManager.Notifications.DesktopEntryRole) || "");
         const service = String(model.data(modelIndex,
             NotificationManager.Notifications.NotifyRcNameRole) || "");
+        // A sender with neither name is the one Plasma's settings call
+        // "@other" (Other Applications), and its rules are kept under that.
+        const application = String(model.data(modelIndex,
+            NotificationManager.Notifications.DesktopEntryRole) || "") || (service.length > 0 ? "" : "@other");
         return (application.length > 0 && applications.indexOf(application) >= 0)
             || (service.length > 0 && services.indexOf(service) >= 0);
     }
