@@ -31,6 +31,10 @@ Item {
 
     required property date today
     property color accentColor: Kirigami.Theme.highlightColor
+    // Today's number and dot on the accent: dark ink on a light accent,
+    // Ghost White on a dark one (Light's accent is near-black).
+    readonly property color onAccent: Kirigami.ColorUtils.brightnessForColor(accentColor) === Kirigami.ColorUtils.Dark
+        ? "#F8F8FF" : "#141414"
     // The linked calendars (CalendarFeeds), or null where there are none.
     property var feeds: null
     // How an event's start is written; the clock passes its own.
@@ -300,7 +304,7 @@ Item {
                             font.pixelSize: 16
                             font.weight: cell.isToday ? Font.Medium : Font.Normal
                             font.features: { "tnum": 1 }
-                            color: cell.isToday ? "#141414" : tone.text
+                            color: cell.isToday ? page.onAccent : tone.text
                         }
 
                         // A day with anything on it carries a dot beneath its number.
@@ -312,7 +316,7 @@ Item {
                             radius: 2
                             anchors.horizontalCenter: mark.horizontalCenter
                             y: mark.y + mark.height - 10
-                            color: cell.isToday ? "#141414" : tone.secondaryText
+                            color: cell.isToday ? page.onAccent : tone.secondaryText
                         }
 
                         HoverHandler { id: dayHover; enabled: cell.inMonth }

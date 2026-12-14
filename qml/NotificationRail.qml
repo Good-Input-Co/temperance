@@ -188,7 +188,13 @@ Rectangle {
                 height: 16
                 width: Math.max(height, unreadLabel.implicitWidth + 8)
                 radius: height / 2
-                color: Kirigami.Theme.highlightColor
+                // The accent, unless it is as dark or as light as the bar
+                // behind it (Light's near-black accent on the black bar):
+                // then the bar's own text colour, which always shows on it.
+                readonly property bool textIsLight: Kirigami.ColorUtils.brightnessForColor(tone.text) === Kirigami.ColorUtils.Light
+                readonly property bool accentShows: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.highlightColor)
+                    === Kirigami.ColorUtils.brightnessForColor(tone.text)
+                color: accentShows ? Kirigami.Theme.highlightColor : tone.text
                 opacity: bar.bellShowsCount ? 1 : 0
                 visible: opacity > 0
                 Behavior on opacity {
@@ -202,7 +208,8 @@ Rectangle {
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
                     font.features: { "tnum": 1 }
-                    color: Kirigami.Theme.highlightedTextColor
+                    color: unreadChip.accentShows ? Kirigami.Theme.highlightedTextColor
+                        : unreadChip.textIsLight ? "#141414" : "#F8F8FF"
                 }
             }
         }
