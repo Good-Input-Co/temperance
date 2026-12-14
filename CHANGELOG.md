@@ -4,6 +4,12 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- In Light, today's number in the calendar shows on its circle; it was black
+  on black. The slim bar's unread count shows its circle too.
+- The bell counts only what the notification history lists. A sender Plasma
+  keeps out of the history (one it cannot name, shown as "@other") still
+  plays on the ticker, but no longer leaves the bell saying 2 over a history
+  that says "All caught up".
 - With a Status Bar on each display, Core's island opens the notifications
   only on the display it was tapped on, not on every display.
 - The history opens out each app's group that holds something that came in

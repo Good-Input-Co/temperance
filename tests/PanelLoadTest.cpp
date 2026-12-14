@@ -151,7 +151,7 @@ int main(int argc, char **argv)
             const applicationRules = {
                 popupBlacklistedApplications: ['game'], popupBlacklistedServices: ['noisyrc'],
                 doNotDisturbPopupWhitelistedApplications: ['mail'], doNotDisturbPopupWhitelistedServices: [],
-                historyBlacklistedApplications: ['chat'], historyBlacklistedServices: [] };
+                historyBlacklistedApplications: ['chat', '@other'], historyBlacklistedServices: [] };
             const Plasmoid = { configuration: { notificationSoundApplications: ['mail'] } };
             let doNotDisturb = false;
             function model(fields) { return { data: (index, role) => fields[role] }; }
@@ -159,6 +159,8 @@ int main(int argc, char **argv)
             if (!arrivesInView(model({1: 'mail'}), 0) || !arrivesInView(model({}), 0)) throw 'shows by default';
             if (arrivesInView(model({1: 'game'}), 0) || arrivesInView(model({2: 'noisyrc'}), 0)) throw 'told not to show';
             if (!applicationKept(model({1: 'mail'}), 0) || applicationKept(model({1: 'chat'}), 0)) throw 'kept';
+            // A sender with no desktop entry and no notifyrc follows "@other".
+            if (applicationKept(model({}), 0) || !applicationKept(model({2: 'noisyrc'}), 0)) throw 'other kept';
             if (!applicationSounds(model({1: 'mail'}), 0) || applicationSounds(model({1: 'chat'}), 0)
                 || applicationSounds(model({}), 0)) throw 'sound';
             if (arrivesInView(model({1: 'chat', 3: true}), 0)) throw 'arrived during quiet';
