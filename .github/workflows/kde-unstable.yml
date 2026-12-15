@@ -74,4 +74,4 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           mkdir -p -m 0700 "$XDG_RUNTIME_DIR"
-          ./verify.sh
+          tests/verify.sh

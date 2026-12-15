@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 build_dir="$(mktemp -d "${TMPDIR:-/tmp}/temperance-verify.XXXXXX")"
 trap 'rm -rf -- "${build_dir}"' EXIT
 
