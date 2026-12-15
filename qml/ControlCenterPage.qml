@@ -271,10 +271,8 @@ Item {
         color: level.fillWidth >= x ? page.accentTextColor : tone.text
     }
     // The level's own settings, as a round button of the header's grey
-    // beside its pill, so the pill is only the level. The key is drawn a
-    // step smaller than the level's height, with a 12 glyph, so it sits
-    // with the readings' type; the whole level-height square still takes
-    // the press.
+    // beside its pill, so the pill is only the level. The key is the
+    // level's height; its glyph is 12, so it sits with the readings' type.
     component LevelIconButton: PlasmaComponents.ToolButton {
         id: levelIcon
         Layout.preferredWidth: page.levelHeight
@@ -283,9 +281,6 @@ Item {
         display: PlasmaComponents.AbstractButton.IconOnly
         Accessible.name: text
         background: Rectangle {
-            anchors.centerIn: parent
-            width: 20
-            height: 20
             radius: height / 2
             color: "transparent"
             border.width: levelIcon.visualFocus ? 1 : 0
