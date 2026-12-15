@@ -4,6 +4,8 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- Temperance's icon is the status bar's pills on the Good Input tile, in place
+  of the river photograph.
 - The tray window keeps its Apps section after the panel starts. An app whose
   details arrived a moment late was filed under System and then moved to
   Apps, which left Apps hidden and an empty System heading.
