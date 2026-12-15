@@ -410,6 +410,19 @@ int main(int argc, char **argv)
             qCritical() << "SuiteIcon is recoloured on a dark style:" << glyph;
             return 17;
         }
+        // A tile that is on tints its glyph with the Highlight on a dark
+        // style too, as a theme icon beside it is.
+        item->setProperty("tint", QColor(QStringLiteral("#FCB2A1")));
+        if (!layer->property("enabled").toBool()
+            || item->property("ink").value<QColor>() != QColor(QStringLiteral("#FCB2A1"))) {
+            qCritical() << "SuiteIcon does not take its tint on a dark style:" << glyph;
+            return 17;
+        }
+        item->setProperty("tint", QColor(Qt::transparent));
+        if (layer->property("enabled").toBool()) {
+            qCritical() << "SuiteIcon keeps a tint after it is taken away:" << glyph;
+            return 17;
+        }
         QElapsedTimer loadTimer;
         loadTimer.start();
         while (imageItem && imageItem->property("status").toInt() != 1

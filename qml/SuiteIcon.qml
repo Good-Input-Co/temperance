@@ -11,8 +11,11 @@ Item {
     required property string glyph
     property real glyphInset: 0
     // The glyphs are drawn in Ghost White and shown as drawn on a dark ground;
-    // on a light one they are recoloured to the theme's text.
-    readonly property color ink: tone.text
+    // on a light one they are recoloured to the theme's text. A tint, such as
+    // the Highlight on a tile that is on, recolours them on either ground.
+    property color tint: "transparent"
+    readonly property bool tinted: tint.a > 0
+    readonly property color ink: tinted ? tint : tone.text
     objectName: "suiteIcon-" + glyph
     implicitWidth: 20
     implicitHeight: 20
@@ -33,7 +36,7 @@ Item {
         sourceSize.height: Math.max(1, Math.ceil(height))
         fillMode: Image.PreserveAspectFit
         smooth: true
-        layer.enabled: !tone.dark
+        layer.enabled: !tone.dark || suiteIcon.tinted
         layer.effect: MultiEffect {
             colorization: 1.0
             colorizationColor: suiteIcon.ink
