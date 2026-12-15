@@ -14,9 +14,9 @@ from this table, so add any new one here in the same change.
 | `docs/PANELS.md` | Panel thickness, edges and host interfaces |
 | `docs/AMBIENT-BOUNDARY.md` | The split with Tettegouche's Ambient |
 | `docs/README.md` | This table |
-| `CHANGELOG.md` | User-visible changes by release |
+| `docs/CHANGELOG.md` | User-visible changes by release |
 | `packaging/README.md` | Installing and removing a release |
-| `THIRD_PARTY_NOTICES.md` | Runtime service and derived-work notices |
-| `TRADEMARKS.md` | The project names and marks |
+| `docs/THIRD_PARTY_NOTICES.md` | Runtime service and derived-work notices |
+| `docs/TRADEMARKS.md` | The project names and marks |
 | `assets/icons/THIRD_PARTY.md` | Icon sources and rendering |
 | `LICENSES/`, `assets/icons/lucide/LICENSE` | Licence texts shipped with the code |

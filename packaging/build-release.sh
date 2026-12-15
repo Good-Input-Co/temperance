@@ -31,8 +31,8 @@ install -m755 -s "${build_dir}/bin/plasma/applets/co.goodinput.temperance.so" \
 install -m644 "${repo_dir}/assets/co.goodinput.temperance.png" "${package_dir}/"
 install -m755 "${repo_dir}/packaging/install-system.sh" \
     "${repo_dir}/packaging/uninstall-system.sh" "${package_dir}/"
-install -m644 "${repo_dir}/packaging/README.md" "${repo_dir}/CHANGELOG.md" \
-    "${repo_dir}/THIRD_PARTY_NOTICES.md" "${package_dir}/"
+install -m644 "${repo_dir}/packaging/README.md" "${repo_dir}/docs/CHANGELOG.md" \
+    "${repo_dir}/docs/THIRD_PARTY_NOTICES.md" "${package_dir}/"
 cmake -E copy_directory "${repo_dir}/LICENSES" "${package_dir}/LICENSES"
 
 release_epoch="${SOURCE_DATE_EPOCH:-$(git -C "${repo_dir}" log -1 --format=%ct)}"

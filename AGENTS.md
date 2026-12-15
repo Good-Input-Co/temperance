@@ -54,5 +54,5 @@ Keep assignments compact: repository and roadmap item; required
 outcome; task-relevant contracts; acceptance checks; stop conditions; permissions
 already granted. Omit history and unrelated reading.
 
-Run `./verify.sh` before treating any change as complete. It builds and runs
+Run `tests/verify.sh` before treating any change as complete. It builds and runs
 CTest, so it needs the Qt and KDE development stack.
