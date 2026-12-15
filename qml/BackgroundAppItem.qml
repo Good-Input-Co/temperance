@@ -22,7 +22,9 @@ AbstractItem {
     mainText: inVisibleLayout ? model.name : ""
     subText: model.message
     textFormat: Text.AutoText
-    active: inVisibleLayout || (pointerMoved && (text != mainText || subText.length > 0))
+    // A tip only with words in it: an app may give no title and an empty
+    // subtitle (Claude's tray icon does), which left an empty box.
+    active: inVisibleLayout || (pointerMoved && (mainText.length > 0 || subText.length > 0))
     inlineIcon: presentationIcon || model.icon
 
     Kirigami.Icon {

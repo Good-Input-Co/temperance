@@ -4,6 +4,11 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- The tray window keeps its Apps section after the panel starts. An app whose
+  details arrived a moment late was filed under System and then moved to
+  Apps, which left Apps hidden and an empty System heading.
+- An app's tray tile shows no empty tooltip box when the app gives no words
+  for one.
 - In Light, today's number in the calendar shows on its circle; it was black
   on black. The slim bar's unread count shows its circle too.
 - The bell counts only what the notification history lists. A sender Plasma

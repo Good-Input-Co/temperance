@@ -72,7 +72,11 @@ Item {
                     required property int index
                     required property var modelData
                     Layout.fillWidth: true
-                    visible: categoryModel.count > 0
+                    // The grid's own count, not the filter's: an entry can
+                    // change section once its details arrive (at every panel
+                    // start an app is filed under System, then moves to
+                    // Apps), and the filter's count doesn't announce that.
+                    visible: categoryGrid.count > 0
                     // A label sits nearer its tiles than one section sits
                     // to the next.
                     spacing: page.compactSpacing
