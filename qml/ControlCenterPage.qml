@@ -271,15 +271,21 @@ Item {
         color: level.fillWidth >= x ? page.accentTextColor : tone.text
     }
     // The level's own settings, as a round button of the header's grey
-    // beside its pill, so the pill is only the level.
+    // beside its pill, so the pill is only the level. The key is drawn a
+    // step smaller than the level's height, with a 12 glyph, so it sits
+    // with the readings' type; the whole level-height square still takes
+    // the press.
     component LevelIconButton: PlasmaComponents.ToolButton {
         id: levelIcon
         Layout.preferredWidth: page.levelHeight
         Layout.preferredHeight: page.levelHeight
-        padding: 4
+        padding: 6
         display: PlasmaComponents.AbstractButton.IconOnly
         Accessible.name: text
         background: Rectangle {
+            anchors.centerIn: parent
+            width: 20
+            height: 20
             radius: height / 2
             color: "transparent"
             border.width: levelIcon.visualFocus ? 1 : 0
@@ -340,7 +346,7 @@ Item {
                 onClicked: page.activateAppletById("org.kde.plasma.volume")
                 contentItem: SuiteIcon {
                     glyph: Plasmoid.audio.muted ? "volume-x" : "volume-2"
-                    implicitWidth: 16; implicitHeight: 16
+                    implicitWidth: 12; implicitHeight: 12
                 }
             }
             Item {
@@ -376,7 +382,7 @@ Item {
                 onClicked: page.activateAppletById("org.kde.plasma.brightness")
                 contentItem: SuiteIcon {
                     glyph: "sun"
-                    implicitWidth: 16; implicitHeight: 16
+                    implicitWidth: 12; implicitHeight: 12
                 }
             }
             Item {

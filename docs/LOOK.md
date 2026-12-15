@@ -22,8 +22,9 @@ sunk and main faces as one flat shade and two hairlines.
   lines. The window fits its tiles.
 - Levels (volume, brightness) are a sunk track with a raised knob and a
   Highlight fill; the reading at the right end is 12 with even-width
-  figures. A switch is the same: sunk track, raised knob, Highlight
-  when on.
+  figures. Each level's settings button beside it is a raised 20 px circle
+  with a 12 px glyph, centred in the level's height. A switch is the same:
+  sunk track, raised knob, Highlight when on.
 
 ## Rail and calendar
 
