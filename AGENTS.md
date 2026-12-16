@@ -31,7 +31,8 @@ typed. `docs/README.md` routes every other document.
 
 ## Git history
 
-Commits and pull requests carry no AI-assistant credit lines or footers.
+Commits carry no AI-assistant author, committer or credit lines; the
+`Commit credit` check enforces it.
 
 Work freely on task branches and commit as needed during implementation. Before
 opening or merging a pull request, clean the branch so its history reflects
