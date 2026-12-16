@@ -1,7 +1,5 @@
 # Agent instructions
 
-Applies to the whole repository.
-
 ## Startup
 
 Read, in order:
@@ -12,13 +10,15 @@ Read, in order:
    say so.
 
 Then read the task's source, and `docs/INPUT.md` for anything touched, clicked or
-typed. `docs/README.md` routes every other document.
+typed, and Itasca, the suite's look, in
+`../kadunce/docs/ITASCA-VISUAL-LANGUAGE.md`, for anything a person sees.
+`docs/README.md` routes every other document.
 
 ## Rules
 
 - Behavior and visual direction are approved before implementation
   begins.
-- Preserve behavior unless the task explicitly changes it. Reproduce a defect and
+- Preserve behavior unless the task changes it. Reproduce a defect and
   measure the property controlling it before changing it.
 - One implementation owner; a second worker is read-only review or a disjoint file
   set.
@@ -31,8 +31,7 @@ typed. `docs/README.md` routes every other document.
 
 ## Git history
 
-Commits carry no AI-assistant author, committer or credit lines; the
-`Commit credit` check enforces it.
+Commits credit no AI assistant; the `Commit credit` check enforces it.
 
 Work freely on task branches and commit as needed during implementation. Before
 opening or merging a pull request, clean the branch so its history reflects
@@ -53,7 +52,7 @@ meaningful product or engineering changes, not the debugging process.
 
 Keep assignments compact: repository and roadmap item; required
 outcome; task-relevant contracts; acceptance checks; stop conditions; permissions
-already granted. Omit history and unrelated reading.
+already granted.
 
 Run `tests/verify.sh` before treating any change as complete. It builds and runs
 CTest, so it needs the Qt and KDE development stack.
