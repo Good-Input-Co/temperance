@@ -18,7 +18,7 @@ Loader {
     property string presentationText: ""
     property bool inlinePresentation: false
     // The tile name's size: 14 in Control Center, 13 among the tray's groups.
-    property int nameSize: 14
+    property int nameSize: 13
     // A Control Center pill: filled with the accent while what it switches is on.
     property bool switchFill: false
 

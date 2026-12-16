@@ -4,6 +4,13 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- Control Center and the tray read lighter: tile names are a step smaller,
+  the line under a name (a network's name, On) and the volume and brightness
+  readings smaller again, while the heading and every tile and level keep
+  their size. The round sound and brightness buttons beside the levels keep
+  their size and carry smaller icons.
+- A Bluetooth or Wi-Fi tile that is on lights its icon in the Highlight, as
+  the other tiles do; its icon stayed white.
 - Temperance's icon is the status bar's pills on the Good Input tile, in place
   of the river photograph.
 - The tray window keeps its Apps section after the panel starts. An app whose

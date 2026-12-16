@@ -140,7 +140,7 @@ Item {
                                     presentationStatus: PlasmaCore.Types.PassiveStatus
                                     cardBackground: true
                                     inlinePresentation: true
-                                    nameSize: 13
+                                    nameSize: 12
                                 }
                             }
                         }

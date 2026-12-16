@@ -13,16 +13,18 @@ sunk and main faces as one flat shade and two hairlines.
   its bottom padding equal to its sides.
 - Control Center tiles are pills 44 px tall, laid flat on the pop-up with no
   tray behind them. Content is left-aligned, 16 px in: an 18 px icon, 12 px
-  gap, the name in 14 Medium Ghost and a state line in 12 Regular.
+  gap, the name in 13 Medium Ghost and a state line in 10 Regular.
 - A tile that is on is a chosen key: its icon and state line take the
   Highlight, its name stays Ghost. Off, the state line is Secondary; a tile
   with no state shows no line.
 - The tray's groups are headed in 12 DemiBold Secondary, 8 px above their
-  tiles and 24 px between groups; tile names are 13 and may wrap to two
+  tiles and 24 px between groups; tile names are 12 and may wrap to two
   lines. The window fits its tiles.
 - Levels (volume, brightness) are a sunk track with a raised knob and a
-  Highlight fill. A switch is the same: sunk track, raised knob, Highlight
-  when on.
+  Highlight fill; the reading at the right end is 12 with even-width
+  figures. Each level's settings button beside it is a raised circle as tall
+  as the level, with a 12 px glyph. A switch is the same: sunk track, raised
+  knob, Highlight when on.
 
 ## Rail and calendar
 

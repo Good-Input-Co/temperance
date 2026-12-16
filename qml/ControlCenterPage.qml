@@ -162,7 +162,7 @@ Item {
             pressed: actionTap.pressed
         }
         // Itasca 2.0, inside the pill: from the left, 16 in, an 18 icon,
-        // 12 to the name at 14 Medium.
+        // 12 to the name at 13 Medium.
         RowLayout {
             anchors.left: parent.left
             anchors.right: parent.right
@@ -179,7 +179,7 @@ Item {
                 Layout.fillWidth: true
                 text: actionTile.tileText
                 color: tone.text
-                font.pixelSize: 14
+                font.pixelSize: 13
                 font.weight: Font.Medium
                 maximumLineCount: 1
                 elide: Text.ElideRight
@@ -266,17 +266,18 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 16
         anchors.verticalCenter: parent.verticalCenter
-        font.pixelSize: 15
+        font.pixelSize: 12
         font.features: { "tnum": 1 }
         color: level.fillWidth >= x ? page.accentTextColor : tone.text
     }
     // The level's own settings, as a round button of the header's grey
-    // beside its pill, so the pill is only the level.
+    // beside its pill, so the pill is only the level. The key is the
+    // level's height; its glyph is 12, so it sits with the readings' type.
     component LevelIconButton: PlasmaComponents.ToolButton {
         id: levelIcon
         Layout.preferredWidth: page.levelHeight
         Layout.preferredHeight: page.levelHeight
-        padding: 4
+        padding: 6
         display: PlasmaComponents.AbstractButton.IconOnly
         Accessible.name: text
         background: Rectangle {
@@ -340,7 +341,7 @@ Item {
                 onClicked: page.activateAppletById("org.kde.plasma.volume")
                 contentItem: SuiteIcon {
                     glyph: Plasmoid.audio.muted ? "volume-x" : "volume-2"
-                    implicitWidth: 16; implicitHeight: 16
+                    implicitWidth: 12; implicitHeight: 12
                 }
             }
             Item {
@@ -376,7 +377,7 @@ Item {
                 onClicked: page.activateAppletById("org.kde.plasma.brightness")
                 contentItem: SuiteIcon {
                     glyph: "sun"
-                    implicitWidth: 16; implicitHeight: 16
+                    implicitWidth: 12; implicitHeight: 12
                 }
             }
             Item {
@@ -485,7 +486,7 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         color: tone.text
-                        font.pixelSize: 14
+                        font.pixelSize: 13
                         font.weight: Font.Medium
                         text: page.activePerformancePreset || i18n("Performance")
                         maximumLineCount: 1
@@ -604,6 +605,7 @@ Item {
                         ? page.accentColor : keepAwakeEntry.Kirigami.Theme.textColor
                     SuiteIcon {
                         glyph: "coffee"
+                        tint: keepAwakeEntry.switchedOn ? page.accentColor : "transparent"
                         implicitWidth: 18
                         implicitHeight: implicitWidth
                     }
@@ -615,7 +617,7 @@ Item {
                             Layout.fillWidth: true
                             text: i18n("Keep awake")
                             color: tone.text
-                            font.pixelSize: 14
+                            font.pixelSize: 13
                             font.weight: Font.Medium
                             maximumLineCount: 1
                             elide: Text.ElideRight
@@ -625,7 +627,7 @@ Item {
                             Layout.fillWidth: true
                             visible: keepAwakeEntry.switchedOn
                             text: keepAwakeEntry.lasts
-                            font.pixelSize: 12
+                            font.pixelSize: 10
                             color: page.accentColor
                             maximumLineCount: 1
                             elide: Text.ElideRight
