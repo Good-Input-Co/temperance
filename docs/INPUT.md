@@ -19,7 +19,7 @@ documents cite this one.
 | Tap or click above or below an icon | Counts as that icon. |
 | Your finger on an icon | It lifts until you let go. |
 | Pointer over the weather, network, tray or battery icon | It grows a little and shows its name. |
-| On a thin bar, tap the icons, or pull down from them | A tap opens or closes the nearest icon's page. Pulled, they grow finger-sized below it: slide to one, which is marked and named, and let go to open it, or in the bar or past an end to cancel. |
+| On a thin bar, tap the icons, or pull down from them | A tap opens or closes the nearest icon's page. Pulled, they grow finger-sized below it: slide to one, marked and named, and let go to open it, or in the bar or past an end to cancel. |
 | Escape, with a page open | Closes the page. |
 | Tap or click the pin in a page's header | Keeps the page open when focus leaves; shown only when turned on in settings. |
 
@@ -46,7 +46,7 @@ documents cite this one.
 | --- | --- |
 | Pointer resting on the bell | The bell takes the highlight color and the ticker shows its latest line again. |
 | Tap or click the ticker's line | Opens Notifications & Events. |
-| Flick or drag the ticker's line sideways | Checks it off: a notification waits unread in the history, today's event is marked seen, and the next line comes up. The bell counts lines still waiting, then shows ✓ until the history opens. Let go early and it springs back. |
+| Flick or drag the ticker's line sideways | Checks it off: a notification waits unread in the history, today's event is marked seen, and the next line comes up. The bell counts lines still waiting, then shows ✓ until the history opens. Let go early: it springs back. |
 | Flick sideways over the ticker with no line showing | Brings up the latest line, setting nothing aside; after a touch it stays a few seconds. |
 
 ### Important banners
@@ -80,7 +80,7 @@ documents cite this one.
 | --- | --- |
 | Choose a profile under Profile | Applies it at once. |
 | Drag the charge limit | Sets where charging stops, 40 to 100% in fives, on release; the profile in use keeps it. |
-| Turn the refresh-rate switch on or off | Sets the built-in screen to its fastest or slowest rate; away from the profile's rate it reads Manual until the profile changes. |
+| Turn the refresh-rate switch on or off | Sets the built-in screen to its fastest or slowest rate; off the profile's rate it reads Manual until the profile changes. |
 | Turn Switch when plugged in or unplugged on or off | Starts or stops changing profile with the power source. |
 | Choose the Plugged in or On battery profile | Sets that power source's profile, while switching is on. |
 | Tap or click Edit a profile | Opens or folds the editor. |
@@ -108,13 +108,13 @@ documents cite this one.
 | Input | What happens |
 | --- | --- |
 | Tap or click the tray icon | Opens the System Tray. |
-| Tap or click an entry | Opens its page, or acts as its application says and closes the popup, except Kadunce's Cards switch, which keeps it open. |
+| Tap or click an entry | Opens its page (Display Configuration: Settings' Screens), or acts as its app says and closes the popup; the Cards switch keeps it open. |
 | Right-click or press and hold an entry | Opens the entry's own menu. |
 | Middle-click an entry | Runs its secondary action, as in Plasma's tray. |
-| Wheel over an entry | Passes the scroll to the entry, such as the volume. |
+| Wheel over an entry | Scrolls the entry, such as the volume. |
 | Enter or Space on a focused entry | Same as tapping it. |
 | Menu key on a focused entry | Opens the entry's own menu. |
-| Tap or click Open system settings | Opens System Settings. |
+| Tap or click Open system settings | Opens Shuffle Settings, else System Settings. |
 | Tap or click Configure system tray icons | Opens Temperance's settings. |
 
 ## Calendar

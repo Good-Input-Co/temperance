@@ -38,6 +38,7 @@
 #include "systemtraysettings.h"
 
 #include <QCoreApplication>
+#include <QHash>
 #include <QGuiApplication>
 #include <QMenu>
 #include <QMetaMethod>
@@ -64,7 +65,9 @@
 #include <KActionCollection>
 #include <KApplicationTrader>
 #include <KIO/ApplicationLauncherJob>
+#include <KIO/CommandLauncherJob>
 #include <KService>
+#include <KShell>
 #include <KSharedConfig>
 #include <KWaylandExtras>
 #include <KWindowSystem>
@@ -924,6 +927,28 @@ bool SystemTray::isSystemTrayApplet(const QString &appletId)
         return m_plasmoidRegistry->isSystemTrayApplet(appletId);
     }
     return false;
+}
+
+bool SystemTray::openSuiteSettings(const QString &page) const
+{
+    const KService::Ptr settings = KService::serviceByDesktopName(QStringLiteral("co.goodinput.Shuffle.Settings"));
+    const QString program = settings ? KShell::splitArgs(settings->exec()).value(0) : QString();
+    if (program.isEmpty()) {
+        return false;
+    }
+    auto *job = new KIO::CommandLauncherJob(program, page.isEmpty() ? QStringList() : QStringList{page});
+    job->setDesktopName(settings->desktopEntryName());
+    job->start();
+    return true;
+}
+
+bool SystemTray::openSuiteSettingsFor(const QString &appletId) const
+{
+    static const QHash<QString, QString> pages{
+        {QStringLiteral("org.kde.kscreen"), QStringLiteral("screens")},
+    };
+    const auto page = pages.constFind(appletId);
+    return page != pages.constEnd() && openSuiteSettings(*page);
 }
 
 SystemTrayModel *SystemTray::systemTrayModel()
