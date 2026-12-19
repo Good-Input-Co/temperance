@@ -52,6 +52,10 @@ int main(int argc, char **argv)
             "the Weather widget's full view is no longer FullRepresentation");
     require(full.contains(QStringLiteral("property var lastObservation")), "FullRepresentation no longer has lastObservation");
     require(full.contains(QStringLiteral("property var station")), "FullRepresentation no longer has station");
+    // Whether it has a forecast to show, which decides when Status covers
+    // its no-forecast page with its own words (qml/ExpandedRepresentation.qml).
+    // Plasma 6.8 has days only; later Plasmas add futureHours, read when there.
+    require(full.contains(QStringLiteral("property var futureDays")), "FullRepresentation no longer has futureDays");
     require(main.contains(QStringLiteral("toolTipSubText")) && main.contains(QStringLiteral("toolTipMainText")),
             "the Weather widget no longer sets its tooltip");
     if (failures == 0) std::printf("PASS: the Weather widget still offers what the weather icon reads\n");

@@ -149,6 +149,15 @@ public:
 
     Q_INVOKABLE bool isSystemTrayApplet(const QString &appletId);
 
+    // Where Shuffle Settings is installed, opens it at a page ("" for its
+    // Home) and says so; where it isn't, false, and the caller opens KDE's
+    // own page as always.
+    Q_INVOKABLE bool openSuiteSettings(const QString &page) const;
+    // A tray widget whose page Shuffle Settings has: KDE's Display
+    // Configuration is Settings' Screens. True when Settings opened there
+    // instead of the widget's own page.
+    Q_INVOKABLE bool openSuiteSettingsFor(const QString &appletId) const;
+
     /**
      * Needed to preserve keyboard navigation
      */

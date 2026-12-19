@@ -106,8 +106,7 @@ AbstractItem {
     // Plasmoid. Not all plasmoids are supposed to expand and not all plasmoids
     // do anything with onActivated.
     onActivated: pos => {
-        if (applet) {
-            systemTrayState.setActiveApplet(applet)
+        if (applet && !systemTrayState.setActiveApplet(applet)) {
             applet.Plasmoid.activated()
         }
     }
@@ -121,8 +120,8 @@ AbstractItem {
         const mouseArea = findMouseArea(appletItem)
 
         if (mouseArea && mouse.button !== Qt.RightButton) {
-            if (mouse.button === Qt.LeftButton) {
-                systemTrayState.setActiveApplet(applet)
+            if (mouse.button === Qt.LeftButton && systemTrayState.setActiveApplet(applet)) {
+                return
             }
             mouseArea.clicked(mouse)
         } else if (mouse.button === Qt.LeftButton) {//fallback

@@ -45,6 +45,13 @@ QtObject {
     }
 
     function setActiveApplet(applet, visualIndex) {
+        // A widget whose page Shuffle Settings has opens there instead; true
+        // then, so the tap goes no further into the widget.
+        if (applet && applet !== activeApplet && Plasmoid.openSuiteSettingsFor(applet.Plasmoid.pluginName)) {
+            applet.expanded = false;
+            expanded = false;
+            return true;
+        }
 
         // Applets which prefer to always show their full
         // representation will always be expanded, there's

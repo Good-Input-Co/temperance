@@ -570,9 +570,12 @@ Item {
                     glyph: "settings"
                     icon.source: "qrc:/qt/qml/plasma/applet/co/goodinput/temperance/settings.svg"
                     text: i18n("Open system settings")
+                    // Shuffle Settings where it is installed; KDE's own
+                    // otherwise.
                     onClicked: {
                         systemTrayState.expanded = false;
-                        KCM.KCMLauncher.openSystemSettings("kcm_landingpage");
+                        if (!Plasmoid.openSuiteSettings(""))
+                            KCM.KCMLauncher.openSystemSettings("kcm_landingpage");
                     }
                 }
 
@@ -817,6 +820,59 @@ Item {
             Layout.leftMargin: popup.nativePagePadding
             Layout.rightMargin: popup.nativePagePadding
             Layout.bottomMargin: popup.nativePagePadding
+
+            // Plasma's Weather page, when it has no forecast to show, asks
+            // for a bug report. Status says what is going on in its own
+            // words instead, over that page, until the forecast arrives.
+            // The forecast's days (and, from later Plasmas, hours) are the
+            // page's own internals,
+            // which a Plasma release may rename; then this stays hidden and
+            // Plasma's page shows as before.
+            Rectangle {
+                id: weatherWaiting
+                objectName: "temperance-weather-waiting"
+                readonly property var applet: systemTrayState.activeApplet
+                readonly property var page: applet ? applet.fullRepresentationItem : null
+                readonly property bool weather: !!applet && applet.Plasmoid.pluginName === "org.kde.plasma.weather"
+                readonly property bool hasForecast: !!page
+                    && ((!!page.futureDays && page.futureDays.daysNumber > 0)
+                        || (!!page.futureHours && page.futureHours.hoursNumber > 0))
+                visible: weather && !!page && page.futureDays !== undefined
+                    && !hasForecast && !applet.Plasmoid.busy && !applet.Plasmoid.configurationRequired
+                anchors.fill: parent
+                z: 10
+                color: tone.surface
+                // The page under it takes no taps while this covers it.
+                MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }
+                Column {
+                    anchors.centerIn: parent
+                    width: Math.min(parent.width - 48, 320)
+                    spacing: 10
+                    SuiteIcon {
+                        glyph: "cloud-sun"
+                        width: 32; height: 32
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        opacity: 0.6
+                    }
+                    Text {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.Wrap
+                        text: i18n("No weather right now")
+                        color: tone.text
+                        font.pixelSize: 16
+                        font.weight: Font.DemiBold
+                    }
+                    Text {
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.Wrap
+                        text: i18n("Weather comes back once you're online and the forecast service answers. Nothing for you to do.")
+                        color: tone.secondaryText
+                        font.pixelSize: 14
+                    }
+                }
+            }
         }
 
         // Inherited item delegates use this cursor for hover bookkeeping. The
