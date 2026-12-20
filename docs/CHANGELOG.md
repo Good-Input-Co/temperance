@@ -4,6 +4,11 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- Where Shuffle Settings is installed, the tray's Open system settings opens
+  it, and Display Configuration opens it at Screens, rather than KDE's pages.
+- The weather page with no forecast says so in Status's own words, that the
+  weather comes back once the computer is online, in place of Plasma's
+  request for a bug report.
 - Control Center and the tray read lighter: tile names are a step smaller,
   the line under a name (a network's name, On) and the volume and brightness
   readings smaller again, while the heading and every tile and level keep
