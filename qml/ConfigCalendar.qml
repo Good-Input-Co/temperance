@@ -93,11 +93,13 @@ KCMUtils.SimpleKCM {
                         spacing: 0
                         QQC2.Label {
                             Layout.fillWidth: true
+                            textFormat: Text.PlainText
                             text: linkRow.feed?.name || new URL(linkRow.modelData).hostname
                             elide: Text.ElideRight
                         }
                         QQC2.Label {
                             Layout.fillWidth: true
+                            textFormat: Text.PlainText
                             text: {
                                 page.feeds.feeds;
                                 return page.statusText(linkRow.modelData);
@@ -160,6 +162,7 @@ KCMUtils.SimpleKCM {
             wrapMode: Text.Wrap
             font: Kirigami.Theme.smallFont
             opacity: 0.66
+            textFormat: Text.PlainText
             text: i18n("Google Calendar gives this address as the secret address in iCal format, "
                 + "iCloud when a calendar is shared publicly, and Outlook when a calendar is published. "
                 + "Temperance only reads the calendar and checks it every 10 minutes. "

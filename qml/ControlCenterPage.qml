@@ -177,6 +177,7 @@ Item {
             }
             PlasmaComponents.Label {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: actionTile.tileText
                 color: tone.text
                 font.pixelSize: 13
@@ -262,6 +263,7 @@ Item {
     // A level pill's reading, at its right, in the accent's ink while the
     // fill lies under it.
     component LevelReadingLabel: PlasmaComponents.Label {
+        textFormat: Text.PlainText
         required property var level
         anchors.right: parent.right
         anchors.rightMargin: 16
@@ -488,6 +490,7 @@ Item {
                         color: tone.text
                         font.pixelSize: 13
                         font.weight: Font.Medium
+                        textFormat: Text.PlainText
                         text: page.activePerformancePreset || i18n("Performance")
                         maximumLineCount: 1
                         elide: Text.ElideRight
@@ -538,6 +541,7 @@ Item {
                             Accessible.checkable: true
                             Accessible.checked: current
                             contentItem: PlasmaComponents.Label {
+                                textFormat: Text.PlainText
                                 text: profileOption.text
                                 color: tone.text
                                 font.weight: profileOption.current ? Font.DemiBold : Font.Normal
@@ -626,6 +630,7 @@ Item {
                             objectName: "temperance-keep-awake-state"
                             Layout.fillWidth: true
                             visible: keepAwakeEntry.switchedOn
+                            textFormat: Text.PlainText
                             text: keepAwakeEntry.lasts
                             font.pixelSize: 10
                             color: page.accentColor

@@ -238,6 +238,7 @@ Item {
                                 PlasmaComponents.Label {
                                     Layout.maximumWidth: Kirigami.Units.gridUnit * 8
                                     visible: text.length > 0
+                                    textFormat: Text.PlainText
                                     text: eventCard.modelData.calendar || ""
                                     font.pixelSize: 14
                                     font.weight: Font.Medium
@@ -262,6 +263,7 @@ Item {
                             PlasmaComponents.Label {
                                 id: eventTimes
                                 Layout.fillWidth: true
+                                textFormat: Text.PlainText
                                 text: page.formatTime(eventCard.modelData.start)
                                     + " – " + page.formatTime(eventCard.modelData.end)
                                 font.pixelSize: 14
@@ -295,6 +297,7 @@ Item {
             PlasmaComponents.Label {
                 objectName: "notificationGroupLabel"
                 Layout.fillWidth: !page.focusArrivals
+                textFormat: Text.PlainText
                 text: page.focusArrivals ? (page.focusArrivals.sharing ? i18n("While you were sharing") : i18n("While you were focused"))
                     : page.notificationModel.unreadNotificationsCount > 0
                     ? i18np("%1 unread", "%1 unread", page.notificationModel.unreadNotificationsCount)
@@ -313,6 +316,7 @@ Item {
                 Layout.minimumWidth: 0
                 visible: !!page.focusArrivals
                 horizontalAlignment: Text.AlignRight
+                textFormat: Text.PlainText
                 text: {
                     if (!page.focusArrivals) return "";
                     const from = page.formatTime(page.focusArrivals.from);
@@ -359,6 +363,7 @@ Item {
                     spacing: 2
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
+                        textFormat: Text.PlainText
                         text: Plasmoid.title
                         font.pixelSize: 16
                         font.weight: Font.Medium
@@ -561,12 +566,14 @@ Item {
 
                                 Kirigami.Heading {
                                     Layout.fillWidth: true
+                                    textFormat: Text.PlainText
                                     text: historyItem.applicationName || i18n("Notifications")
                                     level: 3
                                     elide: Text.ElideRight
                                 }
 
                                 PlasmaComponents.Label {
+                                    textFormat: Text.PlainText
                                     text: historyItem.groupChildrenCount
                                     opacity: 0.58
                                     horizontalAlignment: Text.AlignHCenter
@@ -743,6 +750,7 @@ Item {
                                             Layout.maximumWidth: historyItem.showsSummary
                                                 ? Kirigami.Units.gridUnit * 8 : Number.POSITIVE_INFINITY
                                             visible: historyItem.showsApplication
+                                            textFormat: Text.PlainText
                                             text: historyItem.applicationName
                                             font.pixelSize: 14
                                             font.weight: Font.Medium
@@ -886,6 +894,7 @@ Item {
                 PlasmaComponents.Label {
                     objectName: "notificationEmptyTitle"
                     Layout.fillWidth: true
+                    textFormat: Text.PlainText
                     text: page.serviceAvailable ? i18n("All caught up")
                         : i18n("Notifications aren't available")
                     horizontalAlignment: Text.AlignHCenter
@@ -897,6 +906,7 @@ Item {
                     objectName: "notificationEmptyDetail"
                     Layout.fillWidth: true
                     visible: !page.serviceAvailable
+                    textFormat: Text.PlainText
                     text: page.serviceOwner
                         ? i18nc("@info %1 is a program's vendor and name", "%1 is showing notifications instead.", page.serviceOwner)
                         : i18n("Another program is showing notifications instead.")

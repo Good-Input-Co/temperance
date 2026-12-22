@@ -96,6 +96,7 @@ Item {
                     // told apart by the space between them.
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
+                        textFormat: Text.PlainText
                         text: section.modelData.title
                         font.pixelSize: 12
                         font.weight: Font.DemiBold

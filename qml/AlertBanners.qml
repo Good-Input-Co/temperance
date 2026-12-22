@@ -247,6 +247,7 @@ PlasmaCore.Dialog {
 
                         PlasmaComponents.Label {
                             Layout.fillWidth: true
+                            textFormat: Text.PlainText
                             text: criticalCard.applicationName || i18n("System alert")
                             opacity: 0.62
                             elide: Text.ElideRight

@@ -1685,6 +1685,7 @@ ContainmentItem {
         objectName: "temperance-needs-update"
         visible: root.needsUpdate
         anchors.centerIn: parent
+        textFormat: Text.PlainText
         text: i18nc("@info:status %1 is the widget's name", "%1 needs an update", Plasmoid.title)
     }
 
@@ -1774,6 +1775,7 @@ ContainmentItem {
                         PlasmaComponents.Label {
                             id: weatherTemperatureLabel
                             anchors.centerIn: parent
+                            textFormat: Text.PlainText
                             text: weatherReading.text
                             font.pixelSize: root.slim ? root.statusTextPixelSize : 10
                             font.weight: Font.Medium
@@ -1899,6 +1901,7 @@ ContainmentItem {
                         visible: !root.batteryOnAC
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.verticalCenter: parent.verticalCenter
+                        textFormat: Text.PlainText
                         text: root.batteryLabel() || "—"
                         font.pixelSize: root.statusTextPixelSize
                         // The clock's weight: a status is not louder than the time.

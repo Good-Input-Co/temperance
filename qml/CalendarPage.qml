@@ -200,6 +200,7 @@ Item {
                     required property int index
                     width: page.cellSize
                     horizontalAlignment: Text.AlignHCenter
+                    textFormat: Text.PlainText
                     text: Qt.locale().dayName((page.firstWeekday + index) % 7, Locale.NarrowFormat)
                     font.family: Kirigami.Theme.defaultFont.family
                     font.pixelSize: 12
@@ -299,6 +300,7 @@ Item {
                             // Centred in the circle, or on the pill's upper part, above the dot.
                             anchors.verticalCenter: mark.top
                             anchors.verticalCenterOffset: page.markSize / 2 - (cell.events.length > 0 ? 2 : 0)
+                            textFormat: Text.PlainText
                             text: cell.modelData
                             font.family: Kirigami.Theme.defaultFont.family
                             font.pixelSize: 16
@@ -381,6 +383,7 @@ Item {
 
             Text {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: page.selectedDate.toLocaleDateString(Qt.locale(), "dddd, MMMM d")
                 font.family: Kirigami.Theme.defaultFont.family
                 font.pixelSize: 14
@@ -417,6 +420,7 @@ Item {
                         id: startText
                         Layout.preferredWidth: Math.ceil(Math.max(widestStart.advanceWidth, allDayWidth.advanceWidth))
                         Layout.alignment: Qt.AlignBaseline
+                        textFormat: Text.PlainText
                         text: eventRow.modelData.allDay ? allDayWidth.text : page.formatTime(eventRow.modelData.start)
                         font: widestStart.font
                         color: tone.secondaryText
@@ -426,6 +430,7 @@ Item {
                         objectName: "temperance-calendar-event-title"
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignBaseline
+                        textFormat: Text.PlainText
                         text: eventRow.modelData.title
                         font.family: Kirigami.Theme.defaultFont.family
                         font.pixelSize: 16
@@ -438,6 +443,7 @@ Item {
             Text {
                 objectName: "temperance-calendar-more"
                 visible: page.selectedEvents.length > page.shownEventLimit
+                textFormat: Text.PlainText
                 text: i18ncp("@info events not listed", "%1 more", "%1 more",
                              page.selectedEvents.length - page.shownEventLimit + 1)
                 font: widestStart.font
@@ -447,6 +453,7 @@ Item {
             Text {
                 objectName: "temperance-calendar-empty"
                 visible: page.selectedEvents.length === 0
+                textFormat: Text.PlainText
                 text: page.hasLinks ? i18n("Nothing scheduled") : i18n("No holidays")
                 font.family: Kirigami.Theme.defaultFont.family
                 font.pixelSize: 16
@@ -499,6 +506,7 @@ Item {
                         objectName: "temperance-calendar-day-heading"
                         Layout.fillWidth: true
                         level: 1
+                        textFormat: Text.PlainText
                         text: dayGroup.modelData.date.toLocaleDateString(Qt.locale(), "dddd, MMMM d")
                         maximumLineCount: 1
                         elide: Text.ElideRight
@@ -539,6 +547,7 @@ Item {
                 Text {
                     visible: dayGroup.index > 0
                     Layout.fillWidth: true
+                    textFormat: Text.PlainText
                     text: dayGroup.modelData.date.toLocaleDateString(Qt.locale(), "dddd, MMMM d")
                     font.family: Kirigami.Theme.defaultFont.family
                     font.pixelSize: 14
@@ -563,6 +572,7 @@ Item {
                             id: dayEventStart
                             Layout.preferredWidth: Math.ceil(Math.max(widestStart.advanceWidth, allDayWidth.advanceWidth))
                             Layout.alignment: Qt.AlignBaseline
+                            textFormat: Text.PlainText
                             text: dayEvent.modelData.allDay ? allDayWidth.text : page.formatTime(dayEvent.modelData.start)
                             font: widestStart.font
                             color: tone.secondaryText
@@ -580,6 +590,7 @@ Item {
                             objectName: "temperance-calendar-day-event-title"
                             Layout.fillWidth: true
                             Layout.alignment: Qt.AlignBaseline
+                            textFormat: Text.PlainText
                             text: dayEvent.modelData.tentative
                                 ? i18nc("@info an event answered maybe; %1 is its title", "%1 (maybe)", dayEvent.modelData.title)
                                 : dayEvent.modelData.title
@@ -593,6 +604,7 @@ Item {
 
                 Text {
                     visible: dayGroup.events.length > dayGroup.limit
+                    textFormat: Text.PlainText
                     text: i18ncp("@info events not listed", "%1 more", "%1 more",
                                  dayGroup.events.length - dayGroup.limit + 1)
                     font: widestStart.font

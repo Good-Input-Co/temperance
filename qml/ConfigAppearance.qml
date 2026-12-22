@@ -245,6 +245,7 @@ KCMUtils.ScrollViewKCM {
             spacing: Kirigami.Units.smallSpacing
 
             QQC2.Label {
+                textFormat: Text.PlainText
                 text: page.typefaceName(page.cfg_clockFontFamily)
                 font.family: page.cfg_clockFontFamily.length > 0
                     ? page.cfg_clockFontFamily : Kirigami.Theme.defaultFont.family
@@ -322,10 +323,12 @@ KCMUtils.ScrollViewKCM {
                 spacing: Kirigami.Units.largeSpacing
                 QQC2.Label {
                     Layout.fillWidth: true
+                    textFormat: Text.PlainText
                     text: page.typefaceName(typefaceRow.modelData)
                     elide: Text.ElideRight
                 }
                 QQC2.Label {
+                    textFormat: Text.PlainText
                     text: typefaceChooser.sample
                     font.family: typefaceRow.modelData.length > 0
                         ? typefaceRow.modelData : Kirigami.Theme.defaultFont.family

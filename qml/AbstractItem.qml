@@ -313,6 +313,7 @@ PlasmaCore.ToolTipArea {
             PlasmaComponents3.Label {
                 objectName: "temperance-tile-name"
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: abstractItem.inlineName
                 color: tone.text
                 font.pixelSize: abstractItem.nameSize
@@ -327,6 +328,7 @@ PlasmaCore.ToolTipArea {
                 objectName: "temperance-tile-state"
                 Layout.fillWidth: true
                 visible: text !== ""
+                textFormat: Text.PlainText
                 text: abstractItem.inlineState
                 font.pixelSize: 10
                 color: abstractItem.filledOn ? root.accentColor : tone.secondaryText
