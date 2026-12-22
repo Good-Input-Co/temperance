@@ -31,6 +31,10 @@ constexpr qint64 maximumFeedSize = 16 * 1024 * 1024;
 // One event in the local folder is a few kilobytes; a file past this is skipped.
 constexpr qint64 maximumLocalFileSize = 1024 * 1024;
 constexpr int localSettleInterval = 250;
+// One event fills a day at most this often, which an hourly one does. A feed
+// decides what its events say, and one repeating every minute, or daily with
+// an end years away, would otherwise hold the panel still to list thousands.
+constexpr int timesADay = 24;
 
 // Most feeds name themselves; the address's host stands in for one that
 // does not.
@@ -518,15 +522,18 @@ QVariantMap CalendarFeeds::computeMonth(int year, int month) const
             }
 
             const qint64 length = event->dtStart().secsTo(event->dtEnd());
+            QHash<QDate, int> onDay;
             for (const QDateTime &occurrence : std::as_const(occurrences)) {
                 const QDateTime local = allDay ? occurrence : occurrence.toTimeZone(zone);
                 const QDate startDay = local.date();
                 const QString key = event->uid() + QLatin1Char('|')
                     + occurrence.toUTC().toString(Qt::ISODate);
-                for (qint64 offset = 0; offset <= span; ++offset) {
+                const qint64 until = std::min<qint64>(span, startDay.daysTo(last));
+                for (qint64 offset = std::max<qint64>(0, startDay.daysTo(first)); offset <= until; ++offset) {
                     const QDate day = startDay.addDays(offset);
-                    if (day < first || day > last)
+                    if (onDay.value(day) >= timesADay)
                         continue;
+                    ++onDay[day];
                     // On the days after the first, a timed event is under way
                     // rather than starting, and the calendar shows it like an
                     // all-day one. It keeps its real times, so the ticker can
