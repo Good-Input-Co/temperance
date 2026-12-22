@@ -360,6 +360,7 @@ Rectangle {
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: -baselineOffset - countInk.tightBoundingRect.y
                     objectName: "temperance-notification-count"
+                    textFormat: Text.PlainText
                     text: bar.bellPages > 0 ? bar.bellPages : "✓"
                     // Larger than the clock's date, so the count
                     // reads at arm's length under the smaller bell.

@@ -219,6 +219,25 @@ int main(int argc, char **argv)
     check(waitFor([&] { return titles(local.eventsForMonth(2026, 11), 3) == QStringList{QStringLiteral("Review")}; }),
           QStringLiteral("a removed local event goes"));
 
+    // A repeat no calendar means, each minute or daily with an end years away,
+    // is listed without holding the panel still, and beside it an hourly one
+    // still shows every time.
+    for (const char *rule : {"DTSTART:20200103T150000Z\r\nDTEND:20200103T150000Z\r\nRRULE:FREQ=MINUTELY\r\n",
+                             "DTSTART:20000103T150000Z\r\nDTEND:20261103T160000Z\r\nRRULE:FREQ=DAILY\r\n",
+                             "DTSTART:20261101T000000Z\r\nDTEND:20261101T003000Z\r\nRRULE:FREQ=HOURLY\r\n"}) {
+        writeFile(home.path() + QStringLiteral("/repeat.ics"),
+                  QByteArray("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nBEGIN:VEVENT\r\nUID:r\r\nDTSTAMP:20261001T000000Z\r\nSUMMARY:Repeat\r\n")
+                      + rule + "END:VEVENT\r\nEND:VCALENDAR\r\n");
+        CalendarFeeds repeating;
+        repeating.setLinks({QUrl::fromLocalFile(home.path() + QStringLiteral("/repeat.ics")).toString()});
+        check(waitFor([&] { return feedAt(repeating, 0).value(QStringLiteral("state")) == QStringLiteral("ready"); }), QStringLiteral("a repeating event is read"));
+        QElapsedTimer listing;
+        listing.start();
+        const QVariantMap month = repeating.eventsForMonth(2026, 11);
+        check(listing.elapsed() < 2000, QStringLiteral("a month of %1 is listed at once, not after %2 ms").arg(QString::fromLatin1(rule)).arg(listing.elapsed()));
+        check(!titles(month, 3).isEmpty() && titles(month, 3).size() <= 24, QStringLiteral("a day of it holds up to 24"));
+    }
+
     if (failures == 0) qInfo().noquote() << "PASS: calendar feeds";
     return failures == 0 ? 0 : 1;
 }

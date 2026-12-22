@@ -399,6 +399,7 @@ Item {
         property bool pointedAt: false
         readonly property bool highlighted: pointedAt || visualFocus
         contentItem: PlasmaComponents.Label {
+            textFormat: Text.PlainText
             text: sessionOption.text
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -474,6 +475,7 @@ Item {
                     Layout.fillWidth: true
                     leftPadding: Kirigami.Units.largeSpacing
                     level: 1
+                    textFormat: Text.PlainText
                     text: popup.pageTitle()
                     maximumLineCount: 1
                     elide: Text.ElideRight
@@ -492,6 +494,7 @@ Item {
                         rightPadding: 12
                         text: i18nc("@action:button go to the current month", "Today")
                         contentItem: PlasmaComponents.Label {
+                            textFormat: Text.PlainText
                             text: calendarToday.text
                             font.pixelSize: 14
                             font.weight: Font.Medium
@@ -602,6 +605,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                         }
                         PlasmaComponents.Label {
+                            textFormat: Text.PlainText
                             text: addBluetoothDevice.text
                             anchors.verticalCenter: parent.verticalCenter
                         }

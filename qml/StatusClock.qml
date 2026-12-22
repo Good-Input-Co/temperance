@@ -334,6 +334,7 @@ Item {
 
                 Text {
                     id: outgoing
+                    textFormat: Text.PlainText
                     objectName: "temperance-clock-outgoing"
                     x: token.digit ? (token.width - implicitWidth) / 2 : 0
                     opacity: 0
@@ -344,6 +345,7 @@ Item {
                     id: glyph
                     objectName: "temperance-clock-glyph"
                     x: token.digit ? (token.width - implicitWidth) / 2 : 0
+                    textFormat: Text.PlainText
                     text: token.shown
                     font: token.tokenFont
                     color: line.lineColor
@@ -453,12 +455,14 @@ Item {
             Text {
                 objectName: "temperance-clock-block-weekday"
                 width: weekdayAtSize.advanceWidth
+                textFormat: Text.PlainText
                 text: clock.blockWeekday
                 font: clock.blockWeekdayFont
                 color: clock.primaryColor
             }
             Text {
                 width: dateAtSize.advanceWidth
+                textFormat: Text.PlainText
                 text: clock.blockDate
                 font: clock.blockDateFont
                 color: clock.secondaryColor

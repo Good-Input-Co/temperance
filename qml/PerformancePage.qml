@@ -287,6 +287,7 @@ Item {
     }
 
     component DetailLabel: PlasmaComponents.Label {
+        textFormat: Text.PlainText
         Layout.fillWidth: true
         opacity: 0.65
         font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -323,6 +324,7 @@ Item {
             anchors.fill: parent
             anchors.leftMargin: 10
             anchors.rightMargin: 10
+            textFormat: Text.PlainText
             text: choice.label
             color: tone.text
             font.weight: choice.selected ? Font.DemiBold : Font.Normal
@@ -354,6 +356,7 @@ Item {
         leftPadding: 16
         rightPadding: 16 + Kirigami.Units.iconSizes.small + 6
         contentItem: PlasmaComponents.Label {
+            textFormat: Text.PlainText
             text: profileCombo.displayText
             color: tone.text
             verticalAlignment: Text.AlignVCenter
@@ -404,6 +407,7 @@ Item {
                     rightPadding: 10
                     text: modelData
                     contentItem: PlasmaComponents.Label {
+                        textFormat: Text.PlainText
                         text: profileOption.text
                         color: tone.text
                         font.weight: profileOption.current ? Font.DemiBold : Font.Normal
@@ -453,6 +457,7 @@ Item {
         leftPadding: 12
         rightPadding: 12
         contentItem: PlasmaComponents.Label {
+            textFormat: Text.PlainText
             text: textPill.text
             color: tone.text
             horizontalAlignment: Text.AlignHCenter
@@ -521,10 +526,12 @@ Item {
             Layout.fillWidth: true
             PlasmaComponents.Label {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: limitRow.label
                 elide: Text.ElideRight
             }
             PlasmaComponents.Label {
+                textFormat: Text.PlainText
                 text: i18n("%1 W", page.limitAt(limitRow.limitIndex))
                 font.features: { "tnum": 1 }
             }
@@ -604,6 +611,7 @@ Item {
                 }
                 PlasmaComponents.Label {
                     readonly property int percent: Math.round(chargeSlider.value)
+                    textFormat: Text.PlainText
                     text: percent === 100 ? i18n("%1% · Standard", percent)
                         : percent === 80 ? i18n("%1% · Balanced", percent)
                         : percent === 60 ? i18n("%1% · Max life", percent)
@@ -652,6 +660,7 @@ Item {
                 visible: page.refreshRates.length > 1
                 PlasmaComponents.Label {
                     Layout.fillWidth: true
+                    textFormat: Text.PlainText
                     text: i18n("%1 Hz refresh rate", page.fastestRate)
                     font.weight: Font.Medium
                     wrapMode: Text.Wrap
@@ -701,6 +710,7 @@ Item {
                     enabled: Plasmoid.performance.autoSwitch && !page.busy
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
+                        textFormat: Text.PlainText
                         text: sourceRow.modelData.label
                     }
                     ProfileCombo {
@@ -732,6 +742,7 @@ Item {
                         spacing: page.compactSpacing
                         PlasmaComponents.Label {
                             Layout.fillWidth: true
+                            textFormat: Text.PlainText
                             text: page.creating ? i18n("New profile") : i18n("Edit a profile")
                             font.weight: Font.Medium
                         }
@@ -868,6 +879,7 @@ Item {
                     Layout.topMargin: page.compactSpacing
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
+                        textFormat: Text.PlainText
                         text: page.limitsDefault ? i18n("Power limits · the profile's own") : i18n("Power limits")
                         opacity: 0.8
                         elide: Text.ElideRight
@@ -892,6 +904,7 @@ Item {
                     Layout.topMargin: page.compactSpacing
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
+                        textFormat: Text.PlainText
                         text: page.fanAuto ? i18n("Fan curve · automatic") : i18n("Fan curve")
                         opacity: 0.8
                         elide: Text.ElideRight
@@ -1079,6 +1092,7 @@ Item {
                     visible: page.saveError !== ""
                     Layout.fillWidth: true
                     Layout.topMargin: page.compactSpacing
+                    textFormat: Text.PlainText
                     text: page.saveError
                     color: tone.errorText
                     wrapMode: Text.Wrap
@@ -1111,6 +1125,7 @@ Item {
                         anchors.fill: parent
                         anchors.leftMargin: 18
                         anchors.rightMargin: 18
+                        textFormat: Text.PlainText
                         text: saveButton.words
                         color: saveButton.ready ? tone.mainText : tone.text
                         font.weight: Font.Medium
