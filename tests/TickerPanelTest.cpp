@@ -722,6 +722,14 @@ private Q_SLOTS:
       qInfo() << "T1_MOVED_HOVER" << tileText << tile->property("active");
       if (tile->property("active").toBool())
         QTRY_VERIFY_WITH_TIMEOUT(!shown.isEmpty() && shown.last().first().toBool(), 3000);
+      // Its words stand in the suite's tooltip size: 24 px for the first line
+      // and 16 for each more.
+      if (auto *words = tile->property("tipWords").value<QQuickItem *>()) {
+        const int lines = words->property("nameLines").toInt() + words->property("detailLines").toInt();
+        QCOMPARE(words->implicitHeight(), 8.0 + 16 * lines);
+      } else {
+        QFAIL("a tile has no words for its tooltip");
+      }
       QTest::mouseMove(popupWindow, {2, 2});
     }
     backReturns(QStringLiteral("org.kde.plasma.volume"), QStringLiteral("tray"));

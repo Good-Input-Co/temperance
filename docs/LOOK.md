@@ -26,6 +26,13 @@ sunk and main faces as one flat shade and two hairlines.
   as the level, with a 12 px glyph. A switch is the same: sunk track, raised
   knob, Highlight when on.
 
+## Tooltips
+
+Every name shown over a control is the core sheet's one tooltip
+(`qml/StatusToolTip.qml`, `qml/ToolTipWords.qml`), above the bar and inside the
+pop-up alike. A tile with a name and a detail puts the detail under the name in
+Regular Secondary. A widget that brings a tooltip of its own keeps it.
+
 ## Rail and calendar
 
 - The rail's icons sit close as one group, set 34 px apart (28 on a slim panel), and take the full

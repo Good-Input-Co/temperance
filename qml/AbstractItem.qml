@@ -37,6 +37,14 @@ PlasmaCore.ToolTipArea {
     required mainText
     required subText
     required textFormat
+    // Its own words in the suite's tooltip size, where Plasma's would stand
+    // 16 px clear of them on every side.
+    readonly property Item tipWords: ToolTipWords {
+        mainText: abstractItem.mainText
+        subText: abstractItem.subText
+        textFormat: abstractItem.textFormat
+    }
+    mainItem: tipWords
 
     readonly property alias iconContainer: iconContainer
     readonly property bool inHiddenLayout: effectiveStatus === PlasmaCore.Types.PassiveStatus

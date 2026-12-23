@@ -37,6 +37,8 @@ QtObject {
 
     // The popup's own panel, and the solid controls and lines drawn on it.
     readonly property color surface: dark ? suite("#141414") : ground
+    // A tooltip's ground, one step above the page it stands on.
+    readonly property color tip: dark ? suite("#1C1C1C") : over(0.05)
     readonly property color control: dark ? suite("#242424") : over(0.07)
     readonly property color controlHover: dark ? suite("#333333") : over(0.12)
     readonly property color controlPressed: dark ? suite("#4A4A4A") : over(0.22)

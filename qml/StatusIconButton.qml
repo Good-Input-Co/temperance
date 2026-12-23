@@ -55,5 +55,5 @@ Item {
     }
     HoverHandler { id: statusIconButtonHover }
     TapHandler { id: statusIconButtonTap; onTapped: statusIconButton.activate() }
-    PlasmaComponents.ToolTip { text: statusIconButton.accessibleName }
+    StatusToolTip { text: statusIconButton.accessibleName }
 }

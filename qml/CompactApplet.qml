@@ -25,7 +25,14 @@ PlasmaCore.ToolTipArea {
     }
     active: plasmoidItem ? !plasmoidItem.expanded : false
     textFormat: plasmoidItem?.toolTipTextFormat ?? Text.AutoText
-    mainItem: plasmoidItem?.toolTipItem ?? null
+    mainItem: plasmoidItem?.toolTipItem ?? tipWords
+    // Its own words in the suite's tooltip size, where Plasma's would stand
+    // 16 px clear of them on every side.
+    readonly property Item tipWords: ToolTipWords {
+        mainText: appletRoot.mainText
+        subText: appletRoot.subText
+        textFormat: appletRoot.textFormat
+    }
 
     property Item fullRepresentation
     property Item compactRepresentation

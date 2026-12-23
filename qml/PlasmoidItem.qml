@@ -24,7 +24,7 @@ AbstractItem {
     itemId: applet?.Plasmoid.pluginName ?? ""
     mainText: applet && (inVisibleLayout || (applet.toolTipMainText && applet.toolTipMainText != text)) ? applet.toolTipMainText : ""
     subText: applet?.toolTipSubText ?? ""
-    mainItem: applet?.toolTipItem ?? null
+    mainItem: applet?.toolTipItem ?? tipWords
     textFormat: applet?.toolTipTextFormat ?? 0 /* Text.AutoText, the default value */
     active: inVisibleLayout || (pointerMoved && systemTrayState.activeApplet !== applet && (text != mainText || subText.length > 0))
     inlineIcon: presentationIcon || applet?.Plasmoid.icon || "application-x-executable"

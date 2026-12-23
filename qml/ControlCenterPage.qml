@@ -298,7 +298,7 @@ Item {
             id: iconHover
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         }
-        PlasmaComponents.ToolTip { text: levelIcon.text }
+        StatusToolTip { text: levelIcon.text }
     }
 
     Brightness.ScreenBrightnessControl { id: screenBrightness; isSilent: true }
