@@ -113,6 +113,10 @@
       <label>What the bell shows while notifications wait: count for the number waiting, or bell for the bell alone</label>
       <default>count</default>
     </entry>
+    <entry name="unreadInHighlight" type="Bool">
+      <label>Whether the slim row's count of what is unread is drawn in the highlight colour rather than in neutral grey</label>
+      <default>false</default>
+    </entry>
     <entry name="showWeather" type="Bool">
       <label>Whether current weather is shown in the status area</label>
       <default>false</default>

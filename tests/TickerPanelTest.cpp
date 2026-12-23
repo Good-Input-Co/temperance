@@ -999,7 +999,17 @@ private Q_SLOTS:
     QVERIFY(qAbs(labelCentre - thickness / 2) <= 1.5);
     QTRY_VERIFY(showsChip(QStringLiteral("1")));
     qInfo() << "T1_SLIM_CHIP" << chip->mapRectToItem(row, chip->boundingRect());
-    QVERIFY(chip->height() <= 16);
+    QCOMPARE(chip->height(), 18.0);
+    QCOMPARE(chip->width(), 18.0);
+    // Neutral until asked to wear the highlight.
+    const QColor neutral = chip->property("color").value<QColor>();
+    QCOMPARE(neutral, rightFace->property("unreadChipColor").value<QColor>());
+    QVERIFY(!rightFace->property("unreadHighlighted").toBool());
+    hint(rightFace, "plasmoid.configuration.unreadInHighlight", true);
+    if (rightFace->property("unreadHighlighted").toBool())
+      QTRY_VERIFY(chip->property("color").value<QColor>() != neutral);
+    hint(rightFace, "plasmoid.configuration.unreadInHighlight", false);
+    QTRY_COMPARE(chip->property("color").value<QColor>(), neutral);
     QVERIFY(insideRow(chip));
     QVERIFY(count->parentItem()->opacity() < 0.01);
     QVERIFY(bellButton->property("text").toString().contains(QStringLiteral("Notifications")));

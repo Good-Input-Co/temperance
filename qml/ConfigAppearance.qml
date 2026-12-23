@@ -30,6 +30,7 @@ KCMUtils.ScrollViewKCM {
     property bool cfg_showNotifications
     property bool cfg_showTicker
     property string cfg_waitingShows
+    property bool cfg_unreadInHighlight
     property bool cfg_showWeather
     property bool cfg_showTime
     property bool cfg_showDate
@@ -181,6 +182,13 @@ KCMUtils.ScrollViewKCM {
             Component.onCompleted: currentIndex = Math.max(0,
                 indexOfValue(page.cfg_waitingShows))
             onActivated: page.cfg_waitingShows = currentValue
+        }
+
+        QQC2.CheckBox {
+            text: i18n("Color a thin bar's count with the highlight")
+            checked: page.cfg_unreadInHighlight
+            enabled: page.cfg_showNotifications && page.cfg_waitingShows !== "bell"
+            onToggled: page.cfg_unreadInHighlight = checked
         }
 
         QQC2.CheckBox {
