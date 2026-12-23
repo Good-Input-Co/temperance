@@ -985,6 +985,14 @@ private Q_SLOTS:
     };
     QTRY_VERIFY(showsBell());
     QVERIFY(!bell->property("slashed").toBool());
+    // Under a pointer the bell grows as its neighbours do, and keeps their ink.
+    const QColor bellInk = bell->property("glyphColor").value<QColor>();
+    QTest::mouseMove(&window, bell->mapToScene(QPointF(bell->width() / 2, bell->height() / 2)).toPoint());
+    QTRY_VERIFY(bellButton->property("hovered").toBool());
+    QTRY_VERIFY(bell->parentItem()->scale() > 1.05);
+    QCOMPARE(bell->property("glyphColor").value<QColor>(), bellInk);
+    QTest::mouseMove(&window, QPoint(1, window.height() - 1));
+    QTRY_VERIFY(!bellButton->property("hovered").toBool());
     QVERIFY(notify(QStringLiteral("Slim fixture"), 1));
     QTRY_COMPARE(rail->property("count").toInt(), 1);
     QTRY_VERIFY_WITH_TIMEOUT(rightFace->property("notificationCopyActive").toBool(), 5000);

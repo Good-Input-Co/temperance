@@ -152,16 +152,14 @@ Rectangle {
 
     component RailControlButton: PlasmaComponents.ToolButton {
         id: railControlButton
-        property color glyphColor: railControlButton.pressed ? Qt.lighter(bar.accentColor, 1.18)
-            : railControlButton.hovered ? bar.accentColor : tone.text
         implicitWidth: bar.statusPitch
         implicitHeight: Math.min(32, bar.rowHeight)
         display: PlasmaComponents.AbstractButton.IconOnly
-        Behavior on glyphColor { ColorAnimation { duration: 120 } }
         background: null
         function activate() { clicked(); }
         contentItem: StatusFace {
             touched: railControlButton.pressed || bar.reachedControl === railControlButton
+            hovered: railControlButton.hovered
             BellGlyph {
                 objectName: "temperance-bell-glyph"
                 width: bar.bellSize
@@ -170,7 +168,7 @@ Rectangle {
                 // Keep the same optical baseline when the clapper returns.
                 anchors.verticalCenterOffset: bar.bellDrop
                 strokeWidth: bar.bellStroke
-                glyphColor: railControlButton.glyphColor
+                glyphColor: tone.text
                 clapperProgress: bar.bellMarked && !bar.slim ? 0 : 1
                 slashed: bar.slim && bar.doNotDisturb
                 opacity: bar.bellShowsCount ? 0 : 1
