@@ -116,6 +116,7 @@ target_link_libraries(temperance_core PUBLIC
 plasma_add_applet(co.goodinput.temperance
     CPP_SOURCES src/systemtray.cpp src/audiostatus.cpp src/calendarfeeds.cpp src/clockextent.cpp
         src/performancecontroller.cpp src/screenrefresh.cpp src/sessionactions.cpp src/keepawake.cpp src/corefocus.cpp
+        src/controlcenterdoor.cpp
         src/sharingquiet.cpp src/timedquiet.h
     QML_SOURCES
         qml/AbstractItem.qml
@@ -343,6 +344,11 @@ if(BUILD_TESTING)
     target_include_directories(temperance-timed-quiet-test PRIVATE src)
     target_link_libraries(temperance-timed-quiet-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME temperance_timed_quiet COMMAND temperance-timed-quiet-test)
+    add_executable(temperance-control-center-door-test tests/ControlCenterDoorTest.cpp src/controlcenterdoor.cpp)
+    target_include_directories(temperance-control-center-door-test PRIVATE src)
+    target_link_libraries(temperance-control-center-door-test PRIVATE Qt6::DBus Qt6::Test)
+    add_test(NAME temperance_control_center_door COMMAND dbus-run-session -- $<TARGET_FILE:temperance-control-center-door-test>)
+    set_tests_properties(temperance_control_center_door PROPERTIES TIMEOUT 30)
     add_executable(temperance-keep-awake-test tests/KeepAwakeTest.cpp src/keepawake.cpp)
     target_include_directories(temperance-keep-awake-test PRIVATE src)
     target_link_libraries(temperance-keep-awake-test PRIVATE Qt6::DBus Qt6::Gui Qt6::Test KF6::I18n)

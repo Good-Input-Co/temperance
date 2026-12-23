@@ -21,6 +21,7 @@
 #include "calendarfeeds.h"
 #include "clockextent.h"
 #include "performancecontroller.h"
+#include "controlcenterdoor.h"
 #include "corefocus.h"
 #include "keepawake.h"
 #include "sessionactions.h"
@@ -435,6 +436,36 @@ static QList<SystemTray *> &statusBars()
 static QDateTime s_notificationsReadUntil;
 static QList<SystemTray *> s_controlCentersOpen;
 
+// The one door to Control Center, opened by the first bar that runs. An ask
+// goes to the bar on the display named, or the first bar.
+static ControlCenterDoor *controlCenterDoor()
+{
+    static QPointer<ControlCenterDoor> door;
+    if (!door) {
+        door = new ControlCenterDoor(QCoreApplication::instance());
+        QObject::connect(door, &ControlCenterDoor::asked, door, [](const QString &output) {
+            if (output.isEmpty()) {
+                if (!statusBars().isEmpty())
+                    Q_EMIT statusBars().constFirst()->controlCenterAsked(output);
+                return;
+            }
+            for (SystemTray *bar : std::as_const(statusBars()))
+                Q_EMIT bar->controlCenterAsked(output);
+        });
+        if (!door->open())
+            qCWarning(SYSTEM_TRAY) << "Control Center could not be offered on the session bus";
+    }
+    return door;
+}
+
+static void sayControlCenterOpen()
+{
+    for (SystemTray *bar : std::as_const(statusBars())) {
+        Q_EMIT bar->controlCenterOpenAnywhereChanged();
+    }
+    controlCenterDoor()->setShown(!s_controlCentersOpen.isEmpty());
+}
+
 SystemTray::SystemTray(QObject *parent, const KPluginMetaData &data, const QVariantList &args)
     : Plasma::Containment(parent, data, args)
 {
@@ -462,6 +493,7 @@ SystemTray::SystemTray(QObject *parent, const KPluginMetaData &data, const QVari
     }
     m_session->start();
     sharedKeepAwake(true);
+    controlCenterDoor();
     m_coreFocus->start();
     setHasConfigurationInterface(true);
 }
@@ -473,11 +505,8 @@ static const QString plasmaNotificationsId = u"org.kde.plasma.notifications"_s;
 SystemTray::~SystemTray()
 {
     statusBars().removeAll(this);
-    if (s_controlCentersOpen.removeAll(this) > 0 && s_controlCentersOpen.isEmpty()) {
-        for (SystemTray *bar : std::as_const(statusBars())) {
-            Q_EMIT bar->controlCenterOpenAnywhereChanged();
-        }
-    }
+    if (s_controlCentersOpen.removeAll(this) > 0 && s_controlCentersOpen.isEmpty())
+        sayControlCenterOpen();
     // When the applet is about to be deleted, delete now to avoid calling loadConfig()
     delete m_settings;
     // The applets outlive this part of the object; none may call back into it.
@@ -1065,11 +1094,13 @@ void SystemTray::setControlCenterOpen(bool open)
     } else if (!open) {
         s_controlCentersOpen.removeAll(this);
     }
-    if (before != !s_controlCentersOpen.isEmpty()) {
-        for (SystemTray *bar : std::as_const(statusBars())) {
-            Q_EMIT bar->controlCenterOpenAnywhereChanged();
-        }
-    }
+    if (before != !s_controlCentersOpen.isEmpty())
+        sayControlCenterOpen();
+}
+
+void SystemTray::sayVolumePlace(const QRectF &place)
+{
+    controlCenterDoor()->setVolumePlace(place.toRect());
 }
 
 // Both read the same notifications from the one server in this process, so

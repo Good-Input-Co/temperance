@@ -1165,6 +1165,10 @@ ContainmentItem {
         target: Plasmoid
         enabled: !root.needsUpdate
         function onActivated() { root.openSurface("control"); }
+        function onControlCenterAsked(output) {
+            if (output.length === 0 || output === root.outputName)
+                root.openSurface("control");
+        }
     }
 
     DBus.Properties {
