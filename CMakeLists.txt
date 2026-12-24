@@ -148,7 +148,9 @@ plasma_add_applet(co.goodinput.temperance
         qml/StatusMagnifier.qml
         qml/StatusClock.qml
         qml/StatusNotifierItem.qml
+        qml/StatusToolTip.qml
         qml/SuiteIcon.qml
+        qml/ToolTipWords.qml
         qml/SystemTrayState.qml
         qml/TodayEvents.qml
         qml/TrayGlyph.qml

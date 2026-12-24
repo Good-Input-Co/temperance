@@ -1804,7 +1804,7 @@ ContainmentItem {
                 }
                 HoverHandler { id: weatherStatusHover }
                 TapHandler { id: weatherStatusTap; onTapped: weatherStatusButton.activate() }
-                PlasmaComponents.ToolTip { text: i18n("Weather") }
+                StatusToolTip { text: i18n("Weather") }
             }
 
             LevelReading {
@@ -1888,7 +1888,7 @@ ContainmentItem {
                 }
                 HoverHandler { id: trayHover }
                 TapHandler { id: trayTap; onTapped: trayButton.activate() }
-                PlasmaComponents.ToolTip { text: i18n("System Tray") }
+                StatusToolTip { text: i18n("System Tray") }
             }
 
             Item {
@@ -1937,7 +1937,7 @@ ContainmentItem {
                 }
                 HoverHandler { id: batteryStatusHover }
                 TapHandler { id: batteryStatusTap; onTapped: batteryStatusButton.activate() }
-                PlasmaComponents.ToolTip {
+                StatusToolTip {
                     text: root.batteryOnAC ? i18n("AC power · %1", root.batteryLabel())
                         : i18n("Battery and Control Center")
                 }

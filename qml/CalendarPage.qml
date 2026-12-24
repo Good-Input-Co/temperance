@@ -540,7 +540,7 @@ Item {
                             id: smallerHover
                             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                         }
-                        PlasmaComponents.ToolTip { text: smaller.text }
+                        StatusToolTip { text: smaller.text }
                     }
                 }
 

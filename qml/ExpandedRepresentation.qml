@@ -250,7 +250,7 @@ Item {
         return i18n("Control Center");
     }
 
-    component HeaderToolTip: PlasmaComponents.ToolTip {
+    component HeaderToolTip: StatusToolTip {
         // Header controls sit at the window edge: keep labels inside the surface.
         readonly property real anchorX: parent ? parent.mapToItem(popup, 0, 0).x : 0
         y: parent ? parent.height + 4 : 0
@@ -637,7 +637,6 @@ Item {
                         systemTrayState.expanded = false;
                     }
                     PointerHover { id: addBluetoothHover }
-                    HeaderToolTip { text: parent.text }
                 }
 
                 HeaderPill {

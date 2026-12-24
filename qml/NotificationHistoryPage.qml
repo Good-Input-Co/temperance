@@ -614,7 +614,7 @@ Item {
                                     display: PlasmaComponents.AbstractButton.IconOnly
                                     onClicked: page.notificationModel.close(
                                         page.notificationModel.index(historyItem.index, 0))
-                                    PlasmaComponents.ToolTip {
+                                    StatusToolTip {
                                         text: i18n("Clear notifications from %1",
                                             historyItem.applicationName || i18n("this app"))
                                     }
@@ -659,7 +659,7 @@ Item {
                                         page.notificationModel.index(historyItem.index, 0),
                                         !historyItem.isGroupExpanded,
                                         NotificationManager.Notifications.IsGroupExpandedRole)
-                                    PlasmaComponents.ToolTip { text: expandGroupButton.text }
+                                    StatusToolTip { text: expandGroupButton.text }
                                 }
                             }
                         }
