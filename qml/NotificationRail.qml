@@ -152,16 +152,14 @@ Rectangle {
 
     component RailControlButton: PlasmaComponents.ToolButton {
         id: railControlButton
-        property color glyphColor: railControlButton.pressed ? Qt.lighter(bar.accentColor, 1.18)
-            : railControlButton.hovered ? bar.accentColor : tone.text
         implicitWidth: bar.statusPitch
         implicitHeight: Math.min(32, bar.rowHeight)
         display: PlasmaComponents.AbstractButton.IconOnly
-        Behavior on glyphColor { ColorAnimation { duration: 120 } }
         background: null
         function activate() { clicked(); }
         contentItem: StatusFace {
             touched: railControlButton.pressed || bar.reachedControl === railControlButton
+            hovered: railControlButton.hovered
             BellGlyph {
                 objectName: "temperance-bell-glyph"
                 width: bar.bellSize
@@ -170,7 +168,7 @@ Rectangle {
                 // Keep the same optical baseline when the clapper returns.
                 anchors.verticalCenterOffset: bar.bellDrop
                 strokeWidth: bar.bellStroke
-                glyphColor: railControlButton.glyphColor
+                glyphColor: tone.text
                 clapperProgress: bar.bellMarked && !bar.slim ? 0 : 1
                 slashed: bar.slim && bar.doNotDisturb
                 opacity: bar.bellShowsCount ? 0 : 1
@@ -179,37 +177,26 @@ Rectangle {
                     NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.InOutQuad }
                 }
             }
-            // The slim row's count, in the bell's place: a chip one 16 px
-            // circle for a digit, longer for more.
+            // The slim row's count, in the bell's place.
             Rectangle {
-                id: unreadChip
                 objectName: "temperance-unread-chip"
                 anchors.centerIn: parent
-                height: 16
-                width: Math.max(height, unreadLabel.implicitWidth + 8)
+                height: bar.unreadChipHeight
+                width: bar.unreadChipWidth
                 radius: height / 2
-                // The accent, unless it is as dark or as light as the bar
-                // behind it (Light's near-black accent on the black bar):
-                // then the bar's own text colour, which always shows on it.
-                readonly property bool textIsLight: Kirigami.ColorUtils.brightnessForColor(tone.text) === Kirigami.ColorUtils.Light
-                readonly property bool accentShows: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.highlightColor)
-                    === Kirigami.ColorUtils.brightnessForColor(tone.text)
-                color: accentShows ? Kirigami.Theme.highlightColor : tone.text
+                color: bar.unreadChipColor
                 opacity: bar.bellShowsCount ? 1 : 0
                 visible: opacity > 0
                 Behavior on opacity {
                     NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.InOutQuad }
                 }
                 PlasmaComponents.Label {
-                    id: unreadLabel
                     anchors.centerIn: parent
                     text: bar.unreadText
                     textFormat: Text.PlainText
-                    font.pixelSize: 12
-                    font.weight: Font.DemiBold
-                    font.features: { "tnum": 1 }
-                    color: unreadChip.accentShows ? Kirigami.Theme.highlightedTextColor
-                        : unreadChip.textIsLight ? "#141414" : "#F8F8FF"
+                    font.pixelSize: bar.unreadChipPixelSize
+                    font.weight: Font.Bold
+                    color: bar.unreadChipTextColor
                 }
             }
         }

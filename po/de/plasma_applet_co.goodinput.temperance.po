@@ -995,9 +995,9 @@ msgid "%1 needs an update"
 msgstr "%1 braucht ein Update"
 
 #: qml/main.qml
-msgctxt "@info:status more than nine unread"
-msgid "9+"
-msgstr "9+"
+msgctxt "@info:status more than ninety-nine unread"
+msgid "99+"
+msgstr "99+"
 
 #: qml/main.qml
 msgid "AC power · %1"

@@ -985,6 +985,14 @@ private Q_SLOTS:
     };
     QTRY_VERIFY(showsBell());
     QVERIFY(!bell->property("slashed").toBool());
+    // Under a pointer the bell grows as its neighbours do, and keeps their ink.
+    const QColor bellInk = bell->property("glyphColor").value<QColor>();
+    QTest::mouseMove(&window, bell->mapToScene(QPointF(bell->width() / 2, bell->height() / 2)).toPoint());
+    QTRY_VERIFY(bellButton->property("hovered").toBool());
+    QTRY_VERIFY(bell->parentItem()->scale() > 1.05);
+    QCOMPARE(bell->property("glyphColor").value<QColor>(), bellInk);
+    QTest::mouseMove(&window, QPoint(1, window.height() - 1));
+    QTRY_VERIFY(!bellButton->property("hovered").toBool());
     QVERIFY(notify(QStringLiteral("Slim fixture"), 1));
     QTRY_COMPARE(rail->property("count").toInt(), 1);
     QTRY_VERIFY_WITH_TIMEOUT(rightFace->property("notificationCopyActive").toBool(), 5000);
@@ -999,7 +1007,17 @@ private Q_SLOTS:
     QVERIFY(qAbs(labelCentre - thickness / 2) <= 1.5);
     QTRY_VERIFY(showsChip(QStringLiteral("1")));
     qInfo() << "T1_SLIM_CHIP" << chip->mapRectToItem(row, chip->boundingRect());
-    QVERIFY(chip->height() <= 16);
+    QCOMPARE(chip->height(), 18.0);
+    QCOMPARE(chip->width(), 18.0);
+    // Neutral until asked to wear the highlight.
+    const QColor neutral = chip->property("color").value<QColor>();
+    QCOMPARE(neutral, rightFace->property("unreadChipColor").value<QColor>());
+    QVERIFY(!rightFace->property("unreadHighlighted").toBool());
+    hint(rightFace, "plasmoid.configuration.unreadInHighlight", true);
+    if (rightFace->property("unreadHighlighted").toBool())
+      QTRY_VERIFY(chip->property("color").value<QColor>() != neutral);
+    hint(rightFace, "plasmoid.configuration.unreadInHighlight", false);
+    QTRY_COMPARE(chip->property("color").value<QColor>(), neutral);
     QVERIFY(insideRow(chip));
     QVERIFY(count->parentItem()->opacity() < 0.01);
     QVERIFY(bellButton->property("text").toString().contains(QStringLiteral("Notifications")));

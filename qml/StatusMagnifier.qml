@@ -43,6 +43,8 @@ Item {
     readonly property int labelHeight: 18
     // The size the bar draws its marks at, which the strip grows from.
     readonly property int barIconSize: 16
+    // The bell's chip, twice the bar's.
+    readonly property int chipScale: 2
 
     readonly property real eased: 1 - Math.pow(1 - Math.max(0, Math.min(1, growth)), 2)
 
@@ -153,6 +155,7 @@ Item {
             readonly property bool chosen: strip.selected === index
             // The bar draws text a little larger than its marks.
             readonly property real barScale: key === "calendar" ? 13 / 22
+                : key === "notifications" && strip.status.bellShowsCount ? 1 / strip.chipScale
                 : key === "battery" && !strip.status.batteryOnAC ? 12 / 22
                 : strip.barIconSize / strip.iconSize
             objectName: "temperance-magnifier-" + key
@@ -177,19 +180,17 @@ Item {
             Rectangle {
                 visible: face.key === "notifications" && strip.status.bellShowsCount
                 anchors.centerIn: parent
-                height: 36
-                width: Math.max(height, chipLabel.implicitWidth + 18)
+                height: strip.status.unreadChipHeight * strip.chipScale
+                width: strip.status.unreadChipWidth * strip.chipScale
                 radius: height / 2
-                color: Kirigami.Theme.highlightColor
+                color: strip.status.unreadChipColor
                 PlasmaComponents.Label {
-                    id: chipLabel
                     anchors.centerIn: parent
                     text: strip.status.unreadText
                     textFormat: Text.PlainText
-                    font.pixelSize: 22
-                    font.weight: Font.DemiBold
-                    font.features: { "tnum": 1 }
-                    color: Kirigami.Theme.highlightedTextColor
+                    font.pixelSize: strip.status.unreadChipPixelSize * strip.chipScale
+                    font.weight: Font.Bold
+                    color: strip.status.unreadChipTextColor
                 }
             }
 
