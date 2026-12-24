@@ -137,6 +137,17 @@ there shows under the switch's name ("Until 5:00 PM"), and a tap on the
 switch turns it off as always. Search's quick action uses the door; nothing
 needs it to be there (`src/keepawake.h`).
 
+### Control Center's door
+
+Other programs open Control Center as they reach Keep awake: at
+`/ControlCenter`, interface `co.goodinput.Temperance.ControlCenter`.
+`Shown() → b` says whether any bar's Control Center is open;
+`Toggle(s output)` does what a tap on the icons at the end of that display's
+bar does, an empty name being the first bar; `VolumePlace() → as` is the volume
+level's x, y, width and height on the desktop, empty while closed; and
+`Changed(b shown)` follows every open and close. Shuffle's tour uses it; nothing needs it to be there
+(`src/controlcenterdoor.h`).
+
 ### Split Rock's Core
 
 When Do Not Disturb ends, Temperance counts the notifications the server marked

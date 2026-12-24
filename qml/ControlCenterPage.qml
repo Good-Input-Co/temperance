@@ -359,6 +359,16 @@ Item {
                     enabled: Plasmoid.audio.available
                     Accessible.name: i18n("Volume")
                     onMoved: Plasmoid.audio.setPercent(Math.round(value))
+                    // Said once the page has settled where it opens, for the
+                    // tour's ring (docs/PANELS.md § Control Center's door).
+                    Timer {
+                        running: volumeSlider.visible && !!volumeSlider.Window.window && volumeSlider.Window.window.visible
+                        interval: 300
+                        onTriggered: {
+                            const at = volumeSlider.mapToGlobal(0, 0);
+                            Plasmoid.sayVolumePlace(Qt.rect(at.x, at.y, volumeSlider.width, volumeSlider.height));
+                        }
+                    }
                 }
                 Binding { target: volumeSlider; property: "value"; value: Plasmoid.audio.percent; when: !volumeSlider.pressed }
                 LevelReadingLabel {

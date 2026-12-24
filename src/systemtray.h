@@ -135,6 +135,7 @@ public:
     QDateTime notificationsReadUntil() const;
     void setNotificationsReadUntil(const QDateTime &until);
     bool controlCenterOpenAnywhere() const;
+    Q_INVOKABLE void sayVolumePlace(const QRectF &place);
     // This bar's Control Center opened or closed.
     Q_INVOKABLE void setControlCenterOpen(bool open);
 
@@ -193,6 +194,8 @@ Q_SIGNALS:
     void popupRoomChanged();
     void notificationsReadUntilChanged();
     void controlCenterOpenAnywhereChanged();
+    // Another program asked for Control Center; an empty name is this bar.
+    void controlCenterAsked(const QString &output);
 
 private Q_SLOTS:
     // synchronizes with configuration and deletes not allowed applets
