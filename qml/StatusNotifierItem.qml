@@ -30,7 +30,7 @@ AbstractItem {
     textFormat: Text.AutoText
     // A tip only with words in it: an app may give no title and an empty
     // subtitle (Claude's tray icon does), which left an empty box.
-    active: inVisibleLayout || (pointerMoved && (mainText.length > 0 || subText.length > 0))
+    active: tipSaysMore && (inVisibleLayout || pointerMoved)
     inlineIcon: {
         if (presentationIcon) return presentationIcon;
         if (model?.status === PlasmaCore.Types.NeedsAttentionStatus) {

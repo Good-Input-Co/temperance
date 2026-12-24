@@ -23,6 +23,8 @@ This file records user-visible changes.
   Apps, which left Apps hidden and an empty System heading.
 - An app's tray tile shows no empty tooltip box when the app gives no words
   for one.
+- Tooltips are one size, 24 px for a line, and one that would only repeat its
+  button, such as On over a tile that says On, no longer shows.
 - In Light, today's number in the calendar shows on its circle; it was black
   on black. The slim bar's unread count shows its circle too.
 - The bell counts only what the notification history lists. A sender Plasma

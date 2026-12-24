@@ -637,7 +637,6 @@ Item {
                         systemTrayState.expanded = false;
                     }
                     PointerHover { id: addBluetoothHover }
-                    HeaderToolTip { text: parent.text }
                 }
 
                 HeaderPill {

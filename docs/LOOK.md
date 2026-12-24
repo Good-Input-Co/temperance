@@ -31,7 +31,9 @@ sunk and main faces as one flat shade and two hairlines.
 Every name shown over a control is the core sheet's one tooltip
 (`qml/StatusToolTip.qml`, `qml/ToolTipWords.qml`), above the bar and inside the
 pop-up alike. A tile with a name and a detail puts the detail under the name in
-Regular Secondary. A widget that brings a tooltip of its own keeps it.
+Regular Secondary. A tooltip never repeats words its control already shows
+whole: such a line is left out, and with none left there is no tooltip. A
+widget that brings a tooltip of its own keeps it.
 
 ## Rail and calendar
 

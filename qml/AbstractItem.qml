@@ -40,11 +40,39 @@ PlasmaCore.ToolTipArea {
     // Its own words in the suite's tooltip size, where Plasma's would stand
     // 16 px clear of them on every side.
     readonly property Item tipWords: ToolTipWords {
-        mainText: abstractItem.mainText
-        subText: abstractItem.subText
+        mainText: abstractItem.tipName
+        subText: abstractItem.tipDetail
         textFormat: abstractItem.textFormat
     }
     mainItem: tipWords
+
+    // A tooltip never repeats what the tile already shows: On over On. A line
+    // of it that is the tile's name or its state goes, unless the tile cut
+    // those words short, and with no line left there is no tooltip.
+    readonly property string tipName: newWords(mainText)
+    readonly property string tipDetail: newWords(subText)
+    readonly property bool tipSaysMore: tipName !== "" || tipDetail !== ""
+    // Where the state shown is part of a longer tooltip line, that line.
+    property string stateLine: ""
+    readonly property var shownWords: {
+        const shown = [];
+        if (inlinePresentation) {
+            if (!tileName.truncated) shown.push(tileName.text);
+            if (tileState.text !== "" && !tileState.truncated) shown.push(tileState.text, stateLine);
+        } else if (inHiddenLayout && !label.truncated) {
+            shown.push(label.text);
+        }
+        return shown.map(plainWords).filter(words => words !== "");
+    }
+
+    function plainWords(value) {
+        return String(value ?? "").replace(/<[^>]*>/g, "").trim().toLowerCase();
+    }
+
+    function newWords(value) {
+        return String(value ?? "").split("\n")
+            .filter(line => shownWords.indexOf(plainWords(line)) < 0).join("\n").trim();
+    }
 
     readonly property alias iconContainer: iconContainer
     readonly property bool inHiddenLayout: effectiveStatus === PlasmaCore.Types.PassiveStatus
@@ -319,6 +347,7 @@ PlasmaCore.ToolTipArea {
             Layout.fillWidth: true
             spacing: 0
             PlasmaComponents3.Label {
+                id: tileName
                 objectName: "temperance-tile-name"
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
@@ -333,6 +362,7 @@ PlasmaCore.ToolTipArea {
                 elide: Text.ElideRight
             }
             PlasmaComponents3.Label {
+                id: tileState
                 objectName: "temperance-tile-state"
                 Layout.fillWidth: true
                 visible: text !== ""

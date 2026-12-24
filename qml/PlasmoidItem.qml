@@ -26,7 +26,8 @@ AbstractItem {
     subText: applet?.toolTipSubText ?? ""
     mainItem: applet?.toolTipItem ?? tipWords
     textFormat: applet?.toolTipTextFormat ?? 0 /* Text.AutoText, the default value */
-    active: inVisibleLayout || (pointerMoved && systemTrayState.activeApplet !== applet && (text != mainText || subText.length > 0))
+    active: (tipSaysMore || !!applet?.toolTipItem)
+        && (inVisibleLayout || (pointerMoved && systemTrayState.activeApplet !== applet))
     inlineIcon: presentationIcon || applet?.Plasmoid.icon || "application-x-executable"
 
     // Plasma's own widgets read in sentence case, as Temperance's names do;
@@ -67,9 +68,9 @@ AbstractItem {
             const before = pattern.slice(0, at);
             const after = pattern.slice(at + marker.length);
             if (status.startsWith(before) && status.endsWith(after) && status.length > before.length + after.length)
-                return { text: status.slice(before.length, status.length - after.length), on: true };
+                return { text: status.slice(before.length, status.length - after.length), on: true, line: connection };
         }
-        return { text: status, on: !(applet?.Plasmoid.busy ?? false) };
+        return { text: status, on: !(applet?.Plasmoid.busy ?? false), line: connection };
     }
     readonly property var appletState: {
         if (!applet) return { text: "", on: false };
@@ -93,6 +94,7 @@ AbstractItem {
     }
     inlineState: inlinePresentation ? appletState.text : ""
     inlineOn: appletState.on
+    stateLine: appletState.line ?? ""
 
     Kirigami.Icon {
         parent: plasmoidContainer.iconContainer
