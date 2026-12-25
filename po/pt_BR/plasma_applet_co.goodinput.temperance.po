@@ -100,6 +100,10 @@ msgid "Clock:"
 msgstr "Relógio:"
 
 #: qml/ConfigAppearance.qml
+msgid "Color a thin bar's count with the highlight"
+msgstr "Mostrar o número de um painel fino na cor de destaque"
+
+#: qml/ConfigAppearance.qml
 msgid "Control Center:"
 msgstr "Central de controle:"
 
@@ -204,6 +208,10 @@ msgstr "Mostrar banners de notificações importantes"
 #: qml/ConfigAppearance.qml
 msgid "Show keep open pin"
 msgstr "Mostrar o alfinete de manter aberto"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the Keep awake button"
+msgstr "Mostrar o botão “Manter ativo”"
 
 #: qml/ConfigAppearance.qml
 msgid "Show the bell alone"
@@ -487,6 +495,11 @@ msgstr "Desempenho"
 msgid "The session action is unavailable or could not be started. Please try again."
 msgstr "A ação de sessão não está disponível ou não pôde ser iniciada. Tente de novo."
 
+#: qml/ControlCenterPage.qml
+msgctxt "@info keep awake ends at this time"
+msgid "Until %1"
+msgstr "Até %1"
+
 #: qml/ExpandedRepresentation.qml
 msgid "Add new device"
 msgstr "Adicionar novo dispositivo"
@@ -522,6 +535,10 @@ msgstr "Mais opções de sessão"
 #: qml/ExpandedRepresentation.qml
 msgid "Next month"
 msgstr "Próximo mês"
+
+#: qml/ExpandedRepresentation.qml
+msgid "No weather right now"
+msgstr "Sem previsão no momento"
 
 #: qml/ExpandedRepresentation.qml
 msgid "Notifications & Events"
@@ -563,6 +580,12 @@ msgstr "Bandeja do sistema"
 msgctxt "@action:button go to the current month"
 msgid "Today"
 msgstr "Hoje"
+
+#: qml/ExpandedRepresentation.qml
+msgid ""
+"Weather comes back once you're online and the forecast service answers. "
+"Nothing for you to do."
+msgstr "O clima volta assim que você estiver online e o serviço de previsão responder. Você não precisa fazer nada."
 
 #: qml/ExpanderArrow.qml
 msgid "Close popup"
@@ -696,6 +719,10 @@ msgstr "Hoje"
 #: qml/NotificationHistoryPage.qml
 msgid "While you were focused"
 msgstr "Enquanto você estava concentrado"
+
+#: qml/NotificationHistoryPage.qml
+msgid "While you were sharing"
+msgstr "Enquanto você compartilhava"
 
 #: qml/NotificationHistoryPage.qml
 msgid "this app"

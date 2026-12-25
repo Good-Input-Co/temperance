@@ -100,6 +100,10 @@ msgid "Clock:"
 msgstr "Horloge :"
 
 #: qml/ConfigAppearance.qml
+msgid "Color a thin bar's count with the highlight"
+msgstr "Colorer le nombre d'un panneau fin avec la couleur d'accent"
+
+#: qml/ConfigAppearance.qml
 msgid "Control Center:"
 msgstr "Centre de contrôle :"
 
@@ -204,6 +208,10 @@ msgstr "Afficher les bannières des notifications importantes"
 #: qml/ConfigAppearance.qml
 msgid "Show keep open pin"
 msgstr "Afficher l'épingle de maintien ouvert"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the Keep awake button"
+msgstr "Afficher le bouton Rester éveillé"
 
 #: qml/ConfigAppearance.qml
 msgid "Show the bell alone"
@@ -487,6 +495,11 @@ msgstr "Performance"
 msgid "The session action is unavailable or could not be started. Please try again."
 msgstr "L'action de session est indisponible ou n'a pas pu être lancée. Veuillez réessayer."
 
+#: qml/ControlCenterPage.qml
+msgctxt "@info keep awake ends at this time"
+msgid "Until %1"
+msgstr "Jusqu'à %1"
+
 #: qml/ExpandedRepresentation.qml
 msgid "Add new device"
 msgstr "Ajouter un nouvel appareil"
@@ -522,6 +535,10 @@ msgstr "Plus d'options de session"
 #: qml/ExpandedRepresentation.qml
 msgid "Next month"
 msgstr "Mois suivant"
+
+#: qml/ExpandedRepresentation.qml
+msgid "No weather right now"
+msgstr "Pas de météo pour l'instant"
 
 #: qml/ExpandedRepresentation.qml
 msgid "Notifications & Events"
@@ -563,6 +580,12 @@ msgstr "Zone de notification"
 msgctxt "@action:button go to the current month"
 msgid "Today"
 msgstr "Aujourd'hui"
+
+#: qml/ExpandedRepresentation.qml
+msgid ""
+"Weather comes back once you're online and the forecast service answers. "
+"Nothing for you to do."
+msgstr "La météo revient dès que vous êtes en ligne et que le service de prévisions répond. Vous n'avez rien à faire."
 
 #: qml/ExpanderArrow.qml
 msgid "Close popup"
@@ -696,6 +719,10 @@ msgstr "Aujourd'hui"
 #: qml/NotificationHistoryPage.qml
 msgid "While you were focused"
 msgstr "Pendant que vous étiez concentré"
+
+#: qml/NotificationHistoryPage.qml
+msgid "While you were sharing"
+msgstr "Pendant votre partage"
 
 #: qml/NotificationHistoryPage.qml
 msgid "this app"

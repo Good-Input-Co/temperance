@@ -40,13 +40,11 @@ SHIPPED_QML = ["qml/*.qml"]
 # Tests, bake-offs and vendored code, which no one reads on screen.
 NOT_SHIPPED = ["tests/*", "tools/*", "libdbusmenuqt/*"]
 
+# Not i18nd: that asks another catalog, KDE's or Cards', which has the words.
 KEYWORDS = [
     "i18n:1", "i18nc:1c,2", "i18np:1,2", "i18ncp:1c,2,3",
-    "i18nd:2", "i18ndc:2c,3", "i18ndp:2,3", "i18ndcp:2c,3,4",
     "xi18n:1", "xi18nc:1c,2", "xi18np:1,2", "xi18ncp:1c,2,3",
-    "xi18nd:2", "xi18ndc:2c,3", "xi18ndp:2,3", "xi18ndcp:2c,3,4",
     "ki18n:1", "ki18nc:1c,2", "ki18np:1,2", "ki18ncp:1c,2,3",
-    "ki18nd:2", "ki18ndc:2c,3", "ki18ndp:2,3", "ki18ndcp:2c,3,4",
     "kxi18n:1", "kxi18nc:1c,2", "kxi18np:1,2", "kxi18ncp:1c,2,3",
     "kli18n:1", "kli18nc:1c,2", "kli18np:1,2", "kli18ncp:1c,2,3",
     "I18N_NOOP:1", "I18NC_NOOP:1c,2",

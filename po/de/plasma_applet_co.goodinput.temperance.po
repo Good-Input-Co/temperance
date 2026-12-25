@@ -100,6 +100,10 @@ msgid "Clock:"
 msgstr "Uhr:"
 
 #: qml/ConfigAppearance.qml
+msgid "Color a thin bar's count with the highlight"
+msgstr "Zahl auf einer schmalen Leiste in der Akzentfarbe zeigen"
+
+#: qml/ConfigAppearance.qml
 msgid "Control Center:"
 msgstr "Kontrollzentrum:"
 
@@ -206,6 +210,10 @@ msgid "Show keep open pin"
 msgstr "Nadel „Offen halten“ zeigen"
 
 #: qml/ConfigAppearance.qml
+msgid "Show the Keep awake button"
+msgstr "Den Knopf „Wach bleiben“ zeigen"
+
+#: qml/ConfigAppearance.qml
 msgid "Show the bell alone"
 msgstr "Nur die Glocke zeigen"
 
@@ -227,7 +235,7 @@ msgstr "Herunterfahren ist immer zu sehen. Die anderen stehen daneben, soweit Pl
 
 #: qml/ConfigAppearance.qml
 msgid "Sleep:"
-msgstr "Ruhezustand:"
+msgstr "Standby:"
 
 #: qml/ConfigAppearance.qml
 msgid "Switch user:"
@@ -487,6 +495,11 @@ msgstr "Leistung"
 msgid "The session action is unavailable or could not be started. Please try again."
 msgstr "Die Sitzungsaktion ist nicht verfügbar oder konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
 
+#: qml/ControlCenterPage.qml
+msgctxt "@info keep awake ends at this time"
+msgid "Until %1"
+msgstr "Bis %1"
+
 #: qml/ExpandedRepresentation.qml
 msgid "Add new device"
 msgstr "Neues Gerät hinzufügen"
@@ -524,6 +537,10 @@ msgid "Next month"
 msgstr "Nächster Monat"
 
 #: qml/ExpandedRepresentation.qml
+msgid "No weather right now"
+msgstr "Gerade kein Wetter"
+
+#: qml/ExpandedRepresentation.qml
 msgid "Notifications & Events"
 msgstr "Benachrichtigungen & Termine"
 
@@ -549,7 +566,7 @@ msgstr "Herunterfahren"
 
 #: qml/ExpandedRepresentation.qml
 msgid "Sleep"
-msgstr "Ruhezustand"
+msgstr "Standby"
 
 #: qml/ExpandedRepresentation.qml
 msgid "Switch user"
@@ -563,6 +580,12 @@ msgstr "Systemleiste"
 msgctxt "@action:button go to the current month"
 msgid "Today"
 msgstr "Heute"
+
+#: qml/ExpandedRepresentation.qml
+msgid ""
+"Weather comes back once you're online and the forecast service answers. "
+"Nothing for you to do."
+msgstr "Das Wetter kommt zurück, sobald Sie online sind und der Wetterdienst antwortet. Sie müssen nichts tun."
 
 #: qml/ExpanderArrow.qml
 msgid "Close popup"
@@ -696,6 +719,10 @@ msgstr "Heute"
 #: qml/NotificationHistoryPage.qml
 msgid "While you were focused"
 msgstr "Während Sie konzentriert waren"
+
+#: qml/NotificationHistoryPage.qml
+msgid "While you were sharing"
+msgstr "Während Sie geteilt haben"
 
 #: qml/NotificationHistoryPage.qml
 msgid "this app"
