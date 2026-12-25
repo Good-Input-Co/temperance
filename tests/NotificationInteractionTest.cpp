@@ -721,7 +721,8 @@ private Q_SLOTS:
     }
 
     // Clear beside "While you were focused" takes what came in then and
-    // leaves what stands under "Earlier"; beside "Recent" it takes them all.
+    // leaves what stands under "Earlier", now under "Recent" and a Clear that
+    // takes them all.
     void clearTakesWhatItStandsBeside() {
         QFile source(QFileInfo(QStringLiteral(HISTORY_QML)).dir().filePath(QStringLiteral("main.qml")));
         QVERIFY(source.open(QIODevice::ReadOnly));
@@ -742,9 +743,10 @@ private Q_SLOTS:
             "%1 }\n"
             "const left = arrivals => { focusArrivals = arrivals; rows = ['focus 1', 'before 1', 'focus 2', 'before 2'];"
             " clearNotificationHistory(); return rows.join(); };"
-            "return left({}) + '|' + left(null); })()").arg(main.mid(start, end - start)));
+            "const again = () => { clearNotificationHistory(); return rows.join(); };"
+            "return left({}) + '|' + focusArrivals + '|' + again() + '|' + left(null); })()").arg(main.mid(start, end - start)));
         QVERIFY2(!result.isError(), qPrintable(result.toString()));
-        QCOMPARE(result.toString(), QStringLiteral("before 1,before 2|"));
+        QCOMPARE(result.toString(), QStringLiteral("before 1,before 2|null||"));
     }
 
     // The same check through long runs of changes in random order, each run
