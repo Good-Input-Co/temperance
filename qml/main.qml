@@ -571,7 +571,11 @@ ContainmentItem {
         notificationRail.notificationMessageLayer.opacity = 0;
         // Clear is an explicit dismissal, including active/persistent alerts.
         // Use the ungrouped model and walk backward as removals shift rows.
+        // Beside "While you were focused" it takes what came in then; what is
+        // listed under "Earlier" stays, and has a Clear of its own next.
+        const focused = !!focusArrivals;
         for (let row = notificationHistory.count - 1; row >= 0; --row) {
+            if (focused && !cameDuringFocus(notificationHistory, notificationHistory.index(row, 0))) continue;
             notificationHistory.close(notificationHistory.index(row, 0));
         }
     }
