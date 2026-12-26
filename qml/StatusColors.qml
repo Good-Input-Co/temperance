@@ -79,6 +79,23 @@ QtObject {
         return Qt.rgba(channel(c.r, 0), channel(c.g, 1), channel(c.b, 2), c.a);
     }
 
+    // A signal's colour as this ground can show it: taken toward the ink until
+    // it stands out from the ground 3 to 1, such as Light's near-black
+    // highlight on a black bar.
+    function standsOut(colour) {
+        const light = c => {
+            const linear = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+            return 0.2126 * linear(c.r) + 0.7152 * linear(c.g) + 0.0722 * linear(c.b) + 0.05;
+        };
+        const behind = light(ground);
+        for (let step = 0; step < 10; ++step) {
+            const shown = Qt.tint(colour, Qt.alpha(text, step / 10));
+            const ratio = light(shown) / behind;
+            if (Math.max(ratio, 1 / ratio) >= 3) return shown;
+        }
+        return text;
+    }
+
     // The ink at a given strength, for see-through washes and fills.
     function wash(alpha) {
         return Qt.rgba(ink.r, ink.g, ink.b, alpha);

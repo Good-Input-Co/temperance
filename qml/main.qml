@@ -61,21 +61,20 @@ ContainmentItem {
     readonly property bool bellShowsCount: bellCounts && slim && !doNotDisturb && unreadCount > 0
     readonly property string unreadText: unreadCount > 99
         ? i18nc("@info:status more than ninety-nine unread", "99+") : Qt.locale().toString(unreadCount)
-    // The chip is the badge an application's icon wears in Shuffle's dock: one
-    // disc for a count up to 99, longer past it, the number 10 px and bold. It
-    // takes no colour of its own unless asked to wear the highlight, and not
-    // then where the highlight is as dark or as light as the bar behind it
-    // (Light's near-black highlight on the black bar).
+    // The chip is as large as the badge an application's icon wears in
+    // Shuffle's dock: one disc for a count up to 99, longer past it, the
+    // number 10 px and bold. It wears the highlight as a ring round a disc
+    // tinted with it, or, asked not to, a neutral grey.
     readonly property int unreadChipHeight: 18
     readonly property int unreadChipWidth: unreadCount > 99 ? 25 : 18
     readonly property int unreadChipPixelSize: 10
     readonly property bool unreadHighlighted: Plasmoid.configuration.unreadInHighlight === true
-        && Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.highlightColor)
-            === Kirigami.ColorUtils.brightnessForColor(tone.text)
-    readonly property color unreadChipColor: unreadHighlighted ? Kirigami.Theme.highlightColor
+    readonly property color unreadRing: tone.standsOut(Kirigami.Theme.highlightColor)
+    readonly property color unreadChipColor: unreadHighlighted
+        ? Qt.tint(tone.ground, Qt.alpha(unreadRing, 0.24))
         : tone.dark ? tone.chosenKeyFill : tone.text
-    readonly property color unreadChipTextColor: unreadHighlighted ? Kirigami.Theme.highlightedTextColor
-        : tone.dark ? tone.text : tone.ground
+    readonly property color unreadChipTextColor: unreadHighlighted || tone.dark ? tone.text : tone.ground
+    readonly property real unreadRingWidth: unreadHighlighted ? 1.5 : 0
     // A theme's status icon, at a size themes draw: 24, or 16 in the slim
     // row. A symbolic one fills its box, so it is asked for smaller.
     readonly property int statusIconSize: slim ? 16 : 24

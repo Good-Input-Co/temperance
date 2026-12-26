@@ -222,7 +222,7 @@ Item {
                 radius: height / 2
                 // A raised key; focus draws a ring of the text colour.
                 color: "transparent"
-                border.width: pill.activeFocus ? 1 : 0
+                border.width: pill.visualFocus ? 1 : 0
                 border.color: tone.text
                 KeyFace {
                     id: actionFace
@@ -493,10 +493,11 @@ Item {
                         width: parent.width
                         height: moreWaiting.height + 8
                         visible: page.unlistedHidden > 0
-                        NotificationActionPill {
+                        QuietButton {
                             id: moreWaiting
                             objectName: "notificationMoreWaiting"
                             anchors.horizontalCenter: parent.horizontalCenter
+                            colors: tone
                             text: i18np("%1 more waiting", "%1 more waiting", page.unlistedHidden)
                             onClicked: page.showMoreUnlisted()
                         }
@@ -588,6 +589,8 @@ Item {
                             return actions;
                         }
                         property bool detailsExpanded: false
+                        // A message being answered is shown whole.
+                        readonly property bool showsWhole: detailsExpanded || replying
                         // What the header shows, from the notification itself. Read
                         // through a label's visible, it would follow the page's own
                         // visibility: closing the bell would hide the header, and it
@@ -930,8 +933,8 @@ Item {
                                             font.pixelSize: 16
                                             font.weight: Font.Medium
                                             wrapMode: Text.Wrap
-                                            maximumLineCount: historyItem.detailsExpanded ? 1000 : 2
-                                            elide: historyItem.detailsExpanded
+                                            maximumLineCount: historyItem.showsWhole ? 1000 : 2
+                                            elide: historyItem.showsWhole
                                                 ? Text.ElideNone : Text.ElideRight
                                         }
 
@@ -974,8 +977,8 @@ Item {
                                             font.pixelSize: 14
                                             color: tone.secondaryText
                                             wrapMode: Text.Wrap
-                                            maximumLineCount: historyItem.detailsExpanded ? 1000 : 2
-                                            elide: historyItem.detailsExpanded
+                                            maximumLineCount: historyItem.showsWhole ? 1000 : 2
+                                            elide: historyItem.showsWhole
                                                 ? Text.ElideNone : Text.ElideRight
                                         }
                                         Item {
@@ -1023,40 +1026,19 @@ Item {
                                         }
                                     }
 
-                                    PlasmaComponents.ToolButton {
-                                        id: detailsButton
-                                        objectName: "notificationReadMore"
-                                        Layout.alignment: Qt.AlignRight
-                                        Layout.minimumHeight: 44
-                                        leftPadding: 12
-                                        rightPadding: 12
-                                        visible: historyItem.detailsExpanded
-                                            || summaryLabel.truncated || bodyLabel.truncated
-                                        text: historyItem.detailsExpanded
-                                            ? i18n("Show less") : i18n("Show more")
-                                        display: PlasmaComponents.AbstractButton.TextOnly
-                                        onClicked: historyItem.detailsExpanded
-                                            = !historyItem.detailsExpanded
-                                        background: Rectangle {
-                                            radius: height / 2
-                                            color: "transparent"
-                                            border.width: detailsButton.activeFocus ? 1 : 0
-                                            border.color: tone.text
-                                            KeyFace {
-                                                anchors.fill: parent
-                                                z: -1
-                                                colors: tone
-                                                hovered: detailsButton.hovered
-                                                pressed: detailsButton.down
-                                            }
-                                        }
-                                    }
-
                                     Item {
+                                        id: cardActions
                                         // At least the 44 px touch row; more when the
                                         // buttons wrap onto a second line.
                                         implicitHeight: historyItem.replying ? 44
                                             : Math.max(44, actionFlow.implicitHeight)
+                                                + (detailsBelow ? detailsButton.height : 0)
+                                        // Show more ends the buttons' row, unless one of
+                                        // them needs that room for its own words.
+                                        readonly property real widestAction: Array.from(actionFlow.children)
+                                            .reduce((widest, key) => key.visible ? Math.max(widest, key.implicitWidth) : widest, 0)
+                                        readonly property bool detailsBelow: detailsButton.visible
+                                            && widestAction + actionFlow.spacing + detailsButton.width > width
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: implicitHeight
                                         Layout.minimumHeight: implicitHeight
@@ -1118,6 +1100,8 @@ Item {
                                             objectName: "notificationActionFlow"
                                             anchors.left: parent.left
                                             anchors.right: parent.right
+                                            anchors.rightMargin: detailsButton.visible && !cardActions.detailsBelow
+                                                ? detailsButton.width + spacing : 0
                                             anchors.top: parent.top
                                             visible: !historyItem.replying
                                             spacing: 8
@@ -1150,6 +1134,22 @@ Item {
                                                 Accessible.name: i18n("Dismiss notification: %1", historyItem.summary)
                                                 onClicked: historyItem.dismiss()
                                             }
+                                        }
+
+                                        // Its words end where the time above them does.
+                                        QuietButton {
+                                            id: detailsButton
+                                            objectName: "notificationReadMore"
+                                            anchors.right: parent.right
+                                            anchors.rightMargin: -rightPadding
+                                            anchors.bottom: parent.bottom
+                                            colors: tone
+                                            visible: !historyItem.replying && (historyItem.detailsExpanded
+                                                || summaryLabel.truncated || bodyLabel.truncated)
+                                            text: historyItem.detailsExpanded
+                                                ? i18n("Show less") : i18n("Show more")
+                                            onClicked: historyItem.detailsExpanded
+                                                = !historyItem.detailsExpanded
                                         }
                                     }
                                 }
