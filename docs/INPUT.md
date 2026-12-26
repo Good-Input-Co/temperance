@@ -18,12 +18,12 @@ documents cite this one.
 | Tap or click the icon of the page already open | Closes the page. |
 | Tap or click above or below an icon | Counts as that icon. |
 | Your finger on an icon | It lifts until you let go. |
-| Pointer over the weather, network, tray or battery icon | It grows a little and shows its name. |
+| Pointer over the weather, network, tray or battery icon | It grows and shows its name. |
 | On a thin bar, tap the icons, or pull down from them | A tap opens or closes the nearest icon's page. Pulled, they grow finger-sized below it: slide to one and let go to open it, or in the bar or past an end to cancel. |
 | Escape, with a page open | Closes the page. |
 | Tap or click the pin in a page's header | Keeps the page open when focus leaves; shown only when turned on in settings. |
 | `Meta+Alt+P` | The keys go to the panels, one a press, marking their icon. |
-| Left, Right or Tab, on an icon | Moves to the next. |
+| Left, Right or Tab, on an icon | Moves on. |
 | Enter or Space, on an icon | Opens or closes its page. |
 | A notification arriving | Read once by a screen reader. |
 
