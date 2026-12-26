@@ -789,6 +789,9 @@ Item {
             Layout.fillHeight: true
             visible: !systemTrayState.activeApplet && systemTrayState.page === "notifications"
             notificationModel: root.notificationHistoryModel
+            unlistedModel: root.unlistedWaitingModel
+            unlistedHidden: root.waitingHidden
+            showMoreUnlisted: () => { ++root.waitingSteps; }
             maximumHeight: popup.notificationPageHeightLimit
             launchApplication: desktopEntry => Plasmoid.launchApplication(desktopEntry)
             demoNotificationVisible: root.demoNotificationVisible

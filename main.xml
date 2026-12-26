@@ -186,8 +186,8 @@
       <default>true</default>
     </entry>
     <entry name="priorityAlertDuration" type="Int">
-      <label>Seconds important system notifications remain live, from 1 to 120; 0 keeps them until dismissed</label>
-      <default>20</default>
+      <label>Seconds important system notifications remain live, from 1 to 120; 0 keeps them until they are answered or dismissed</label>
+      <default>0</default>
     </entry>
   </group>
 
