@@ -105,7 +105,7 @@ int main(int argc, char **argv)
     // Which notifications take a banner: critical ones and a fresh logout
     // cancellation, never a normal one for having actions.
     QString routingFunctions;
-    for (const auto &name : {"isFreshNotification", "isFreshLogoutCancellation", "isPriorityNotificationCandidate"}) {
+    for (const auto &name : {"isFreshNotification", "isFreshLogoutCancellation", "isImportant", "isPriorityNotificationCandidate"}) {
         const auto begin = qml.indexOf(QStringLiteral("function ") + QString::fromLatin1(name) + QStringLiteral("("));
         const auto finish = qml.indexOf(QStringLiteral("\n    }"), begin);
         if (begin < 0 || finish < 0) return 21;
@@ -138,7 +138,7 @@ int main(int argc, char **argv)
     // is only for the applications named.
     QString ruleFunctions;
     for (const auto &name : {"notifierListed", "applicationShows", "applicationBreaksQuiet", "applicationKept",
-                             "arrivesInView", "applicationSounds", "addedDuringDoNotDisturb"}) {
+                             "isImportant", "keptInHistory", "arrivesInView", "bannerAllowed", "isPastItsTurn", "applicationSounds", "addedDuringDoNotDisturb"}) {
         const auto begin = qml.indexOf(QStringLiteral("function ") + QString::fromLatin1(name) + QStringLiteral("("));
         const auto finish = qml.indexOf(QStringLiteral("\n    }"), begin);
         if (begin < 0 || finish < 0) return 22;
@@ -147,23 +147,40 @@ int main(int argc, char **argv)
     const auto rulesTest = engine.evaluate(QStringLiteral(R"JS(
         (function() {
             const NotificationManager = { Notifications: { DesktopEntryRole: 1, NotifyRcNameRole: 2,
-                WasAddedDuringInhibitionRole: 3 } };
+                WasAddedDuringInhibitionRole: 3, ConfigurableRole: 4, UrgencyRole: 5, CriticalUrgency: 2,
+                ExpiredRole: 6, TimeoutRole: 7, UpdatedRole: 8, CreatedRole: 9 } };
             const applicationRules = {
                 popupBlacklistedApplications: ['game'], popupBlacklistedServices: ['noisyrc'],
                 doNotDisturbPopupWhitelistedApplications: ['mail'], doNotDisturbPopupWhitelistedServices: [],
                 historyBlacklistedApplications: ['chat', '@other'], historyBlacklistedServices: [] };
             const Plasmoid = { configuration: { notificationSoundApplications: ['mail'] } };
-            let doNotDisturb = false;
+            let doNotDisturb = false, screensMirrored = false;
             function model(fields) { return { data: (index, role) => fields[role] }; }
     )JS") + ruleFunctions + QStringLiteral(R"JS(
             if (!arrivesInView(model({1: 'mail'}), 0) || !arrivesInView(model({}), 0)) throw 'shows by default';
             if (arrivesInView(model({1: 'game'}), 0) || arrivesInView(model({2: 'noisyrc'}), 0)) throw 'told not to show';
             if (!applicationKept(model({1: 'mail'}), 0) || applicationKept(model({1: 'chat'}), 0)) throw 'kept';
-            // A sender with no desktop entry and no notifyrc follows "@other".
-            if (applicationKept(model({}), 0) || !applicationKept(model({2: 'noisyrc'}), 0)) throw 'other kept';
+            // A sender with no desktop entry and nothing to configure follows "@other".
+            if (applicationKept(model({}), 0) || !applicationKept(model({2: 'noisyrc', 4: true}), 0)) throw 'other kept';
+            // The history lists an important one whoever sent it.
+            if (keptInHistory(model({5: 1}), 0) || !keptInHistory(model({5: 2}), 0)
+                || !keptInHistory(model({1: 'chat', 5: 2}), 0)) throw 'important kept';
             if (!applicationSounds(model({1: 'mail'}), 0) || applicationSounds(model({1: 'chat'}), 0)
                 || applicationSounds(model({}), 0)) throw 'sound';
             if (arrivesInView(model({1: 'chat', 3: true}), 0)) throw 'arrived during quiet';
+            // An important one comes through quiet only as Plasma's settings say.
+            if (!bannerAllowed(model({5: 2}), 0) || bannerAllowed(model({5: 2, 3: true}), 0)
+                || !bannerAllowed(model({1: 'mail', 5: 2, 3: true}), 0)) throw 'important in quiet';
+            applicationRules.criticalPopupsInDoNotDisturbMode = true;
+            if (!bannerAllowed(model({5: 2, 3: true}), 0) || bannerAllowed(model({1: 'game', 5: 2}), 0)) throw 'important allowed';
+            screensMirrored = true;
+            if (arrivesInView(model({1: 'chat'}), 0) || !arrivesInView(model({1: 'mail'}), 0)) throw 'mirrored';
+            screensMirrored = false;
+            // A turn on the ticker ends when Plasma's timer would, stopped or not.
+            const came = seconds => new Date(Date.now() - seconds * 1000);
+            if (isPastItsTurn(model({7: -1, 9: came(170)}), 0) || !isPastItsTurn(model({7: -1, 9: came(185)}), 0)
+                || isPastItsTurn(model({7: -1, 8: came(5), 9: came(185)}), 0) || !isPastItsTurn(model({7: 5000, 9: came(66)}), 0)
+                || isPastItsTurn(model({7: 0, 9: came(9999)}), 0) || !isPastItsTurn(model({6: true}), 0)) throw 'turn';
             doNotDisturb = true;
             if (arrivesInView(model({1: 'chat'}), 0)) throw 'quiet';
             if (!arrivesInView(model({1: 'mail', 3: true}), 0)) throw 'allowed through quiet';

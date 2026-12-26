@@ -43,8 +43,7 @@ full height.
 
 The row stays a 42 px surface, slim on thinner panels (`PANELS.md`), because the
 popups are placed from it. A separate handler takes presses above and below the
-row and acts only outside it: a pointer's press reaches both it and the control,
-and acting on both opened a page and closed it again.
+row, and only there: a pointer's press reaches both.
 
 The bell and the wired port are outlines Temperance draws, kept to the size of
 the theme's filled marks beside them (21 and 18 px, a 1.75 px line): an outline
@@ -71,17 +70,18 @@ presents.
 
 Normal notifications, including actionable ones, use the ticker and history; a
 transfer's end uses the history alone (`AMBIENT-BOUNDARY.md`).
-Critical notifications and a short list of system alerts may use priority
-banners, and a notification held for a banner does not also enter the ticker.
-Keeping a banner for review moves it to history without replaying the ticker.
+Critical notifications and a short list of system alerts use banners instead
+of the ticker.
+A banner carries the application's buttons and stays until answered, dismissed or
+kept, unless a lifetime is set. Keeping it moves it to history without replaying
+the ticker. At most two show, the rest wait in one line, and none moves another
+or takes the keyboard. Plasma's do not disturb and mirrored-display rules apply.
 Each notification keeps its identity, so a model reset or an unrelated
 arrival does not restart playback. Priority windows never expose zero-height
-Wayland geometry, and banners keep touch-safe actions, bounded text, direct dismissal and
-reduced-motion behavior.
+Wayland geometry, and banners bound their text and follow reduced motion.
 
 Temperance shows only the urgency, completion and actions applications supply.
-It adds no Snooze; a test against NotificationManager proves an application's
-own `snooze` action is kept and dispatched.
+It adds no Snooze of its own.
 
 ### History keeps the sender's meaning
 
@@ -89,6 +89,10 @@ Named actions come from paired `ActionNamesRole` and `ActionLabelsRole`; empty,
 unpaired and reserved default entries get no pill. The default action falls back
 to the application's desktop entry. Group Clear, expansion and collapse keep
 group semantics. Action targets are at least 44 px high.
+An important notification is listed until answered, even from a sender Plasma
+keeps out of the history. Buttons last while the application runs: Temperance
+stops Plasma's timer, unless the application set one, and times the ticker itself.
+Pictures come only from this computer.
 The history is a column, not a list view: each row starts where the row above
 ends, so a re-sort that moves, adds and drops rows at once cannot overlap them.
 
@@ -96,29 +100,23 @@ ends, so a re-sort that moves, adds and drops rows at once cannot overlap them.
 
 Temperance draws the time over an optional date at the Status Bar's right end,
 in the system UI font or one you pick, in cells sized for the locale's widest
-time and date, so the layout never shifts. The day period is lowercase, light
-and smaller, on the time's baseline.
+time and date, so the layout never shifts.
 
-Each new minute is dealt onto the old like a card dropping in from above, at its
-own pace; only Instant, reduced motion, makes it a fade. Shuffle's
-lock screen shows the same clock as a block, a bold time over the long date, so
-lock and bar share one clock and animation.
+Each new minute is dealt onto the old like a card; reduced motion makes it a fade. Shuffle's
+lock screen shows the same clock as a block, a bold time over the long date.
 
 The calendar card, on Plasma's month grid and holiday plugin, shows the month
 beside the selected day and the next two, or the month alone (`calendarCompact`).
-It hangs from Status's corner, or beneath a clock a host passes to
-`openSurface`.
+It hangs from Status's corner, or a clock passed to `openSurface`.
 
-Programs on the computer add events as one iCalendar file each in
+Programs add events as one iCalendar file each in
 `temperance/calendar` under the user's data folder, writing a dotfile and
 renaming it; the folder is watched. `STATUS:TENTATIVE` shows as maybe.
 
 Linked events come from private iCal addresses you paste, read with
-KCalendarCore every 10 minutes; a failed read keeps the last good copy. KDE's
-calendar service was rejected for adding a service and database to every
-install. Anyone holding an address, kept in the widget's settings, can read that
-calendar. Linked calendars are read-only: writing would need a sign-in per service,
-and Google reviews apps that write to calendars.
+KCalendarCore every 10 minutes; a failed read keeps the last good copy. Anyone holding an address, kept in the widget's settings, can read that
+calendar. KDE's calendar service would add a service and database to every install.
+Linked calendars are read-only: writing would need a sign-in per service.
 
 A new notification comes out from beside the bell and rests against it rather
 than crossing to the dock, and goes when its application's popup time ends, five
