@@ -5,11 +5,11 @@ documents cite this one.
 
 | Task | Touch | Keyboard |
 | --- | --- | --- |
-| Notifications & Events | Tap the bell | — |
-| Control Center | Tap the network icon | — |
-| System Tray | Tap the tray icon | — |
-| Calendar | Tap the clock | — |
-| Weather | Tap the weather icon | — |
+| Notifications & Events | Tap the bell | Enter on it |
+| Control Center | Tap the network icon | Enter on it |
+| System Tray | Tap the tray icon | Enter on it |
+| Calendar | Tap the clock | Enter on it |
+| Weather | Tap the weather icon | Enter on it |
 
 ## Status Bar
 
@@ -22,6 +22,10 @@ documents cite this one.
 | On a thin bar, tap the icons, or pull down from them | A tap opens or closes the nearest icon's page. Pulled, they grow finger-sized below it: slide to one and let go to open it, or in the bar or past an end to cancel. |
 | Escape, with a page open | Closes the page. |
 | Tap or click the pin in a page's header | Keeps the page open when focus leaves; shown only when turned on in settings. |
+| `Meta+Alt+P` | The keys go to the panels, one a press, marking their icon. |
+| Left, Right or Tab, on an icon | Moves to the next. |
+| Enter or Space, on an icon | Opens or closes its page. |
+| A notification arriving | Read once by a screen reader. |
 
 ## Notifications & Events
 
@@ -36,7 +40,7 @@ documents cite this one.
 | Tap or click Dismiss on a notification | Removes it. |
 | Tap or click Dismiss on an event | Removes it until tomorrow. |
 | Tap or click Clear beside an application | Removes its notifications. |
-| Tap or click Clear beside Recent | Removes all but today's events. |
+| Tap or click Clear beside a heading | Removes all under it but today's events. |
 | Tap or click Expand or Collapse on an application | Opens or folds its group. |
 | Tap or click Show more or Show less | Opens or folds a long notification. |
 | Wheel over the history | Scrolls it. |
