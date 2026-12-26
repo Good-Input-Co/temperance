@@ -89,10 +89,10 @@ Named actions come from paired `ActionNamesRole` and `ActionLabelsRole`; empty,
 unpaired and reserved default entries get no pill. The default action falls back
 to the application's desktop entry. Group Clear, expansion and collapse keep
 group semantics. Action targets are at least 44 px high.
-An important notification is listed until answered, even from a sender Plasma
-keeps out of the history. Buttons last while the application runs: Temperance
-stops Plasma's timer, unless the application set one, and times the ticker itself.
-Pictures come only from this computer.
+An important notification, or one with no time limit, is listed until
+answered, even from a sender Plasma keeps out of the history. Buttons last while
+its application runs: Temperance stops Plasma's timer, unless the application set
+one, and times the ticker itself. Pictures come from this computer.
 The history is a column, not a list view: each row starts where the row above
 ends, so a re-sort that moves, adds and drops rows at once cannot overlap them.
 

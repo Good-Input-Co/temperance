@@ -22,7 +22,7 @@ Item {
     }
 
     required property var notificationModel
-    // Important notifications the history would leave out, their sender being
+    // Notifications waiting for an answer that the history would leave out, their sender being
     // one Plasma keeps out of it: a filter over every notification. They lead
     // the history, so none is out of reach before it is answered.
     property var unlistedModel: null

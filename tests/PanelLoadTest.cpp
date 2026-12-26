@@ -138,7 +138,7 @@ int main(int argc, char **argv)
     // is only for the applications named.
     QString ruleFunctions;
     for (const auto &name : {"notifierListed", "applicationShows", "applicationBreaksQuiet", "applicationKept",
-                             "isImportant", "keptInHistory", "arrivesInView", "bannerAllowed", "isPastItsTurn", "applicationSounds", "addedDuringDoNotDisturb"}) {
+                             "isImportant", "waitsForAnswer", "keptInHistory", "arrivesInView", "bannerAllowed", "isPastItsTurn", "applicationSounds", "addedDuringDoNotDisturb"}) {
         const auto begin = qml.indexOf(QStringLiteral("function ") + QString::fromLatin1(name) + QStringLiteral("("));
         const auto finish = qml.indexOf(QStringLiteral("\n    }"), begin);
         if (begin < 0 || finish < 0) return 22;
@@ -165,6 +165,10 @@ int main(int argc, char **argv)
             // The history lists an important one whoever sent it.
             if (keptInHistory(model({5: 1}), 0) || !keptInHistory(model({5: 2}), 0)
                 || !keptInHistory(model({1: 'chat', 5: 2}), 0)) throw 'important kept';
+            // So is one sent to stay, by a system service with no application
+            // named; one with a time of its own, or Plasma's, is not.
+            if (!keptInHistory(model({5: 1, 7: 0}), 0) || keptInHistory(model({5: 1, 7: 5000}), 0)
+                || keptInHistory(model({5: 1, 7: -1}), 0)) throw 'sent to stay kept';
             if (!applicationSounds(model({1: 'mail'}), 0) || applicationSounds(model({1: 'chat'}), 0)
                 || applicationSounds(model({}), 0)) throw 'sound';
             if (arrivesInView(model({1: 'chat', 3: true}), 0)) throw 'arrived during quiet';

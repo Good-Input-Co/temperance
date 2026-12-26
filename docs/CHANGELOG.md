@@ -10,9 +10,12 @@ This file records user-visible changes.
   until it is answered. It had only × and –, and left after 20 seconds. At most
   two show at once, with the rest in one line, and a new one never moves those
   up already or takes the keyboard. A banner lifetime can still be set.
-- An important notification is always in the history until it is answered. One
-  sent by a script or a system service was left out, so the history said "All
-  caught up" after its banner had gone.
+- An important notification, or one its sender gave no time limit, is always in
+  the history until it is answered. One sent by a script or a system service was
+  left out, so the history said "All caught up" while it still waited.
+- A notification sent as the desktop starts is kept. For about a second Status
+  took them before it had a history to keep them in. A Status Bar made later, as
+  for a monitor plugged in, lists what already waits.
 - The history's cards take a reply where the application allows it, show the
   picture it sent, its icon and when it came, and open web and mail links in the message.
   Answering or opening a card removes it.

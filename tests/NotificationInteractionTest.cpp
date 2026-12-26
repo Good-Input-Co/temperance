@@ -317,7 +317,7 @@ private Q_SLOTS:
     // is listed all the same, answers with its own buttons, which end it, and
     // can be dismissed: each reaches the notification itself, not the row it
     // has in the filter.
-    void unlistedImportant() {
+    void unlistedWaiting() {
         QQmlEngine engine;
         engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
         HistoryFixture listed, every;

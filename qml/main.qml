@@ -128,7 +128,7 @@ ContainmentItem {
     readonly property alias organizedTrayModel: organizedTrayModel
     readonly property alias controlCenterModel: controlCenterModel
     readonly property alias notificationHistoryModel: groupedNotificationHistory
-    readonly property alias unlistedImportantModel: unlistedImportant
+    readonly property alias unlistedWaitingModel: unlistedWaiting
     property var appletsById: ({})
     readonly property bool previewMode: Qt.application.name === "plasmawindowed"
     // The color scheme's highlight, so Control Center, the bell and today in
@@ -382,12 +382,18 @@ ContainmentItem {
         return model.data(modelIndex, NotificationManager.Notifications.UrgencyRole)
             === NotificationManager.Notifications.CriticalUrgency;
     }
+    // Whether a notification waits for the person: an important one, or one
+    // whose application gave it a time of 0, which is to say no end.
+    function waitsForAnswer(model, modelIndex) {
+        return isImportant(model, modelIndex)
+            || model.data(modelIndex, NotificationManager.Notifications.TimeoutRole) === 0;
+    }
     // Whether the history lists a notification: its application's rule says,
-    // but an important one is always listed until it is answered. Plasma keeps
+    // but one that waits is always listed until it is answered. Plasma keeps
     // "@other" senders out unless told otherwise, and a script's warning is
     // one of those.
     function keptInHistory(model, modelIndex) {
-        return isImportant(model, modelIndex) || applicationKept(model, modelIndex);
+        return waitsForAnswer(model, modelIndex) || applicationKept(model, modelIndex);
     }
     // Whether a notification is still to be read where it arrives, on the
     // ticker or as a banner, rather than only filed.
@@ -1322,7 +1328,7 @@ ContainmentItem {
             railNotifications.invalidateFilter();
             keptRailNotifications.invalidateFilter();
             checkedNotifications.invalidateFilter();
-            unlistedImportant.invalidateFilter();
+            unlistedWaiting.invalidateFilter();
         }
     }
 
@@ -1366,7 +1372,10 @@ ContainmentItem {
         id: notificationHistory
         objectName: "temperance-notification-history"
         showExpired: true
-        showDismissed: true
+        // Set once the list is made: a list made while others already hold
+        // notifications starts out empty, until one of its filters changes.
+        showDismissed: false
+        Component.onCompleted: showDismissed = true
         showAddedDuringInhibition: true
         showJobs: false
         showNotifications: !root.needsUpdate
@@ -1384,7 +1393,9 @@ ContainmentItem {
     NotificationManager.Notifications {
         id: groupedNotificationHistory
         showExpired: true
-        showDismissed: true
+        // As above, for what came before this list.
+        showDismissed: false
+        Component.onCompleted: showDismissed = true
         showAddedDuringInhibition: true
         showJobs: false
         showNotifications: !root.needsUpdate
@@ -1401,14 +1412,14 @@ ContainmentItem {
             | NotificationManager.Notifications.CriticalUrgency
     }
 
-    // The important notifications that list leaves out, for their senders'
+    // The notifications waiting for an answer that list leaves out, for their senders'
     // sake: the history shows them above it.
     KItemModels.KSortFilterProxyModel {
-        id: unlistedImportant
-        objectName: "temperance-unlisted-important"
+        id: unlistedWaiting
+        objectName: "temperance-unlisted-waiting"
         filterRowCallback: (sourceRow, sourceParent) => {
             const idx = sourceModel.index(sourceRow, 0, sourceParent);
-            return root.isImportant(sourceModel, idx) && !root.applicationKept(sourceModel, idx);
+            return root.waitsForAnswer(sourceModel, idx) && !root.applicationKept(sourceModel, idx);
         }
         Component.onCompleted: sourceModel = notificationHistory
     }
