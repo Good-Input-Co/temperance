@@ -707,6 +707,54 @@ private Q_SLOTS:
         item->setParentItem(nullptr);
     }
 
+    // Show more and Show less end the buttons' own row: no taller card for
+    // them, no fill or ring at rest or after a tap, a ring from the keyboard,
+    // and a 44 px target. Buttons that need that room send them above.
+    void quietShowMore() {
+        QQmlEngine engine;
+        engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+        HistoryFixture model;
+        model.append(false);
+        QQmlComponent pageComponent(&engine, QUrl::fromLocalFile(QStringLiteral(HISTORY_QML)));
+        QScopedPointer<QObject> page(createHistoryPage(engine, pageComponent, model, 900));
+        QVERIFY2(page, qPrintable(pageComponent.errorString()));
+        auto *item = qobject_cast<QQuickItem *>(page.data());
+        QVERIFY(item);
+        QQuickWindow window;
+        showInWindow(item, window, 900);
+        QQuickItem *row = nullptr;
+        QTRY_VERIFY((row = findItem(item, QStringLiteral("notificationRow0"))));
+        auto *more = findItem(row, QStringLiteral("notificationReadMore"));
+        auto *dismiss = findItem(row, QStringLiteral("notificationDismiss"));
+        auto *flow = findItem(row, QStringLiteral("notificationActionFlow"));
+        QVERIFY(more && dismiss && flow);
+        QTRY_VERIFY(more->isVisible());
+        QTest::qWait(400);
+        const auto center = [](QQuickItem *of) { return of->mapToScene(QPointF(of->width() / 2, of->height() / 2)); };
+        const auto ring = [&] {
+            const auto *background = more->property("background").value<QQuickItem *>();
+            return background->childItems().first()->property("border").value<QObject *>()->property("width").toInt();
+        };
+        QTRY_COMPARE(center(more).y(), center(dismiss).y());
+        QVERIFY(more->height() >= 44);
+        QVERIFY(dismiss->mapToScene(QPointF(dismiss->width(), 0)).x() <= more->mapToScene(QPointF()).x());
+        QCOMPARE(ring(), 0);
+        QTest::mouseClick(&window, Qt::LeftButton, Qt::NoModifier, center(more).toPoint());
+        QTRY_VERIFY(!findItem(row, QStringLiteral("notificationBody"))->property("truncated").toBool());
+        QTRY_COMPARE(center(more).y(), center(dismiss).y());
+        QCOMPARE(ring(), 0);
+        dismiss->forceActiveFocus(Qt::TabFocusReason);
+        more->forceActiveFocus(Qt::TabFocusReason);
+        QTRY_COMPARE(ring(), 1);
+        // As wide as the row, a button leaves no room beside it: the words
+        // go above it, clear of its 30 px face and of the text.
+        dismiss->setImplicitWidth(flow->width());
+        QTRY_VERIFY(center(more).y() < center(dismiss).y() - 15 - 6);
+        auto *body = findItem(row, QStringLiteral("notificationBody"));
+        QVERIFY(center(more).y() > body->mapToScene(QPointF(0, body->height())).y() + 6);
+        item->setParentItem(nullptr);
+    }
+
     void repeatedActionGeometry() {
         QQmlEngine engine;
         engine.rootContext()->setContextObject(new KLocalizedContext(&engine));

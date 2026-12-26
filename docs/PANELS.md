@@ -25,10 +25,10 @@ vertical panel always keeps the full row, and so does a panel 34 px or thicker.
 | Time | 15 px | 13 px |
 
 The slim row has no room under the bell, so with something unread the bell gives
-its place, and its touch, to a chip holding the count, the badge an application's
-icon wears in Shuffle's dock: an 18 px circle up to 99, 25 px long for 99+ past
-it. It is a neutral grey with the bar's text on it, or the highlight colour with
-`unreadInHighlight` on. It counts the lines
+its place, and its touch, to a chip holding the count, as large as the badge an
+application's icon wears in Shuffle's dock: an 18 px circle up to 99, 25 px long for 99+ past
+it. It is ringed and tinted in the highlight colour, with the bar's text on it, or a
+neutral grey with `unreadInHighlight` off. It counts the lines
 waiting and those checked off but not yet read in the history; with nothing
 unread the bell comes back, and do not disturb shows the slashed bell and no chip.
 The two cross-fade at Plasma's animation speed.
