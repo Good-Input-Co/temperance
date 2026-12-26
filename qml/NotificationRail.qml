@@ -426,11 +426,15 @@ Rectangle {
                     }
                     // Said once as it flies in: the line is gone again before
                     // the keys could reach it.
+                    property string spoken
                     Connections {
                         target: bar
                         function onNotificationArrivingChanged() {
-                            if (bar.notificationArriving && notificationDelegate.ListView.isCurrentItem)
-                                notificationTicker.Accessible.announce(notificationTicker.accessibleText);
+                            if (!bar.notificationArriving || !notificationDelegate.ListView.isCurrentItem
+                                    || notificationDelegate.spoken === notificationTicker.accessibleText)
+                                return;
+                            notificationDelegate.spoken = notificationTicker.accessibleText;
+                            notificationTicker.Accessible.announce(notificationTicker.accessibleText);
                         }
                     }
                 }

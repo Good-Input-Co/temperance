@@ -247,7 +247,14 @@ Item {
         && notificationPage.empty ? pageTitle() + ". " + notificationPage.emptyTitle : pageTitle()
     readonly property bool shown: Window.window !== null && Window.window.visible
     onShownChanged: if (shown) pageSpeech.restart()
-    onSpokenPageChanged: if (shown) pageSpeech.restart()
+    // Something arriving on an open page is not the page's name again.
+    property string titled
+    onSpokenPageChanged: {
+        const same = pageTitle() === titled;
+        titled = pageTitle();
+        if (shown && (!same || spokenPage !== titled))
+            pageSpeech.restart();
+    }
     Timer {
         id: pageSpeech
         interval: 250

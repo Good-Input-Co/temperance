@@ -21,10 +21,11 @@ documents cite this one.
 | Pointer over the weather, network, tray or battery icon | It grows a little and shows its name. |
 | On a thin bar, tap the icons, or pull down from them | A tap opens or closes the nearest icon's page. Pulled, they grow finger-sized below it: slide to one, marked and named, and let go to open it, or in the bar or past an end to cancel. |
 | Escape, with a page open | Closes the page. |
-| `Meta+Alt+P` | Plasma's key: the keys go to its panels, one a press; a line marks their icon. |
+| Tap or click the pin in a page's header | Keeps the page open when focus leaves; shown only when turned on in settings. |
+| `Meta+Alt+P` | The keys go to the panels, one a press, marking their icon. |
 | Left, Right or Tab, on an icon | Moves to the next. |
-| Enter or Space, on an icon | Opens or closes its page; a screen reader says its name. |
-| A notification arriving | A screen reader reads it once. |
+| Enter or Space, on an icon | Opens or closes its page. |
+| A notification arriving | Read once by a screen reader. |
 
 ## Notifications & Events
 
