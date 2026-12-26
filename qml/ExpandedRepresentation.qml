@@ -241,6 +241,26 @@ Item {
         z: -10000
     }
 
+    // The page says its name to a screen reader as it opens, and that nothing
+    // waits where nothing does.
+    readonly property string spokenPage: systemTrayState.page === "notifications" && !systemTrayState.activeApplet
+        && notificationPage.empty ? pageTitle() + ". " + notificationPage.emptyTitle : pageTitle()
+    readonly property bool shown: Window.window !== null && Window.window.visible
+    onShownChanged: if (shown) pageSpeech.restart()
+    // Something arriving on an open page is not the page's name again.
+    property string titled
+    onSpokenPageChanged: {
+        const same = pageTitle() === titled;
+        titled = pageTitle();
+        if (shown && (!same || spokenPage !== titled))
+            pageSpeech.restart();
+    }
+    Timer {
+        id: pageSpeech
+        interval: 250
+        onTriggered: if (popup.shown) popup.Accessible.announce(popup.spokenPage, Accessible.Assertive)
+    }
+
     function pageTitle() {
         if (systemTrayState.activeApplet) return systemTrayState.activeApplet.plasmoid.title;
         if (systemTrayState.page === "tray") return i18n("System Tray");
@@ -679,6 +699,7 @@ Item {
                     // Off, a raised key.
                     KeyFace {
                         anchors.fill: parent
+                        z: -1
                         visible: !parent.checked
                         colors: tone
                         hovered: dndHover.hovered

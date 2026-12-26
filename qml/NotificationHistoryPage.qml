@@ -21,6 +21,12 @@ Item {
         theme: page.Kirigami.Theme
     }
 
+    // Nothing to list, and the words that stand there instead.
+    readonly property bool empty: !page.serviceAvailable || (page.notificationModel.count === 0
+        && !page.demoNotificationVisible && page.events.length === 0)
+    readonly property string emptyTitle: page.serviceAvailable ? i18n("All caught up")
+        : i18n("Notifications aren't available")
+
     required property var notificationModel
     // Notifications waiting for an answer that the history would leave out, their sender being
     // one Plasma keeps out of it: a filter over every notification. They lead
@@ -1157,8 +1163,7 @@ Item {
         Item {
             Layout.fillWidth: true
             Layout.preferredHeight: Kirigami.Units.gridUnit * 10
-            visible: !page.serviceAvailable || (page.notificationCount === 0
-                && !page.demoNotificationVisible && page.events.length === 0)
+            visible: page.empty
 
             ColumnLayout {
                 anchors.centerIn: parent
@@ -1178,8 +1183,7 @@ Item {
                     objectName: "notificationEmptyTitle"
                     Layout.fillWidth: true
                     textFormat: Text.PlainText
-                    text: page.serviceAvailable ? i18n("All caught up")
-                        : i18n("Notifications aren't available")
+                    text: page.emptyTitle
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
                     font.weight: Font.DemiBold
