@@ -33,7 +33,7 @@ documents cite this one.
 | Tap or click Dismiss on a notification | Removes that notification. |
 | Tap or click Dismiss on an event | Removes it from the ticker and the history until tomorrow. |
 | Tap or click Clear beside an application | Removes that application's notifications. |
-| Tap or click Clear beside Recent | Removes every notification; today's events stay. |
+| Tap Clear beside a heading | Removes all notifications under it; today's events stay. |
 | Tap or click Expand or Collapse on an application | Opens or folds its group. |
 | Tap or click Show more or Show less | Opens or folds a long notification in place. |
 | Wheel over the history | Scrolls 80 px a notch at Plasma's usual three lines a notch. |

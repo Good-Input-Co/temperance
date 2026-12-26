@@ -4,6 +4,8 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- The faint words in the settings' empty fields read clearly on every colour
+  scheme.
 - An app whose tray icon says it is larger than the picture it sent no longer
   closes the panels: the icon goes without that picture.
 - The slim bar's unread count matches the badges in Shuffle's dock: the same
