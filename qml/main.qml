@@ -455,6 +455,20 @@ ContainmentItem {
         systemTrayState.setActiveApplet(applet);
     }
 
+    // The keyboard on a status icon, the bell or the clock: Enter or Space is a
+    // tap, and Left and Right move along the bar as Tab does.
+    function statusKey(event, control) {
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+            if (!event.isAutoRepeat) control.activate();
+        } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Right) {
+            const next = control.nextItemInFocusChain((event.key === Qt.Key_Right) !== control.LayoutMirroring.enabled);
+            if (next) next.forceActiveFocus(event.key === Qt.Key_Right ? Qt.TabFocusReason : Qt.BacktabFocusReason);
+        } else {
+            return;
+        }
+        event.accepted = true;
+    }
+
     function openSurface(page) {
         if (systemTrayState.expanded && !systemTrayState.activeApplet
                 && systemTrayState.page === page) {
@@ -1757,11 +1771,16 @@ ContainmentItem {
                 Accessible.name: i18n("Weather")
                 Accessible.role: Accessible.Button
                 function activate() { root.activateAppletById("org.kde.plasma.weather"); }
+                activeFocusOnTab: true
+                Accessible.focusable: true
+                Accessible.onPressAction: activate()
+                Keys.onPressed: event => root.statusKey(event, weatherStatusButton)
 
                 StatusFace {
                     anchors.fill: parent
                     touched: weatherStatusTap.pressed || root.reachedControl === weatherStatusButton
                     hovered: weatherStatusHover.hovered
+                    keyed: weatherStatusButton.activeFocus
 
                     Kirigami.Icon {
                         id: weatherIcon
@@ -1847,6 +1866,10 @@ ContainmentItem {
                 Accessible.name: i18n("System Tray")
                 Accessible.role: Accessible.Button
                 function activate() { root.openSurface("tray"); }
+                activeFocusOnTab: true
+                Accessible.focusable: true
+                Accessible.onPressAction: activate()
+                Keys.onPressed: event => root.statusKey(event, trayButton)
                 readonly property bool active: systemTrayState.activeApplet === null
                     && systemTrayState.page === "tray" && systemTrayState.expanded
                 property real rippleProgress: 0
@@ -1867,6 +1890,7 @@ ContainmentItem {
                     anchors.fill: parent
                     touched: trayTap.pressed || root.reachedControl === trayButton
                     hovered: trayHover.hovered
+                    keyed: trayButton.activeFocus
                     TrayGlyph {
                         id: trayGlyph
                         // The slim row's mark is as wide as the wired port
@@ -1909,11 +1933,16 @@ ContainmentItem {
                     else
                         root.openSurface("control");
                 }
+                activeFocusOnTab: true
+                Accessible.focusable: true
+                Accessible.onPressAction: activate()
+                Keys.onPressed: event => root.statusKey(event, batteryStatusButton)
 
                 StatusFace {
                     anchors.fill: parent
                     touched: batteryStatusTap.pressed || root.reachedControl === batteryStatusButton
                     hovered: batteryStatusHover.hovered
+                    keyed: batteryStatusButton.activeFocus
 
                     PlasmaComponents.Label {
                         id: batteryPercentReadout
@@ -1959,8 +1988,12 @@ ContainmentItem {
                 timePixelSize: root.slim ? 13 : 15
                 fontFamily: Plasmoid.configuration.clockFontFamily || ""
                 Accessible.role: Accessible.Button
+                Accessible.focusable: true
                 Accessible.onPressAction: activate()
                 function activate() { root.openSurface("calendar"); }
+                activeFocusOnTab: true
+                Keys.onPressed: event => root.statusKey(event, statusClock)
+                StatusFace { anchors.fill: parent; anchors.margins: -5; keyed: statusClock.activeFocus }
 
                 TapHandler { onTapped: statusClock.activate() }
             }

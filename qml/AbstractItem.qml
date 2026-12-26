@@ -157,6 +157,26 @@ PlasmaCore.ToolTipArea {
     signal wheel(var wheel)
     signal contextMenu(var mouse)
 
+    // A tile in a page is one stop for the keys: Enter or Space is a tap, and
+    // Menu its menu. A plain entry in the bar keeps the stop on its icon.
+    activeFocusOnTab: inlinePresentation
+    Accessible.ignored: !inlinePresentation
+    Accessible.role: Accessible.Button
+    Accessible.name: inlineName
+    Accessible.description: inlineState
+    Accessible.focusable: inlinePresentation
+    Accessible.onPressAction: abstractItem.activated(Qt.point(width / 2, height / 2))
+    Keys.onPressed: event => {
+        if (!inlinePresentation || !activeFocus || event.isAutoRepeat) return;
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space)
+            abstractItem.activated(Qt.point(width / 2, height / 2));
+        else if (event.key === Qt.Key_Menu)
+            abstractItem.contextMenu(null);
+        else
+            return;
+        event.accepted = true;
+    }
+
     PulseAnimation {
         targetItem: iconContainer
         // Only pulse where it can be seen: an item in a closed popup or a
@@ -233,6 +253,15 @@ PlasmaCore.ToolTipArea {
             radius: parent.radius
             hovered: mouseArea.containsMouse
             pressed: abstractItem.effectivePressed
+        }
+        Rectangle {
+            objectName: "temperance-key-line"
+            anchors.fill: parent
+            visible: abstractItem.inlinePresentation && abstractItem.activeFocus
+            radius: parent.radius
+            color: "transparent"
+            border.width: 1.5
+            border.color: tone.text
         }
     }
 

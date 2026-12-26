@@ -512,6 +512,13 @@ Item {
                 chosen: true
                 pressed: accentSlider.pressed
             }
+            Rectangle {
+                anchors.fill: parent
+                radius: width / 2
+                color: "transparent"
+                border.width: accentSlider.visualFocus ? 1.5 : 0
+                border.color: tone.text
+            }
         }
     }
 
