@@ -83,6 +83,24 @@ function battery(name) {
             : percent >= 25 ? 30 : percent >= 15 ? 20 : 10) + "-symbolic";
 }
 
+// The weather widget's icon: the sky, then -wind and -day or -night. Rain, storm
+// and fog look the same by day and by night. A sky Plasma adds later is drawn as
+// clouds, never as the icon theme's.
+function weather(icon) {
+    const said = plainName(icon).replace(/^weather-/, "");
+    const night = /-night$/.test(said) ? "-night" : "";
+    const sky = said.replace(/-(day|night)$/, "").replace(/-wind$/, "");
+    const byNight = ["clear", "few-clouds", "clouds", "overcast", "snow"];
+    if (byNight.includes(sky)) return "weather-" + sky + night + "-symbolic";
+    const named = {
+        "many-clouds": "overcast" + night, "mist": "fog", "hail": "freezing-rain",
+        "snow-scattered": "snow" + night, "storm-tornado": "storm", "tornado": "storm"
+    };
+    const alone = ["windy", "fog", "showers-scattered", "showers", "freezing-rain", "snow-rain", "storm",
+        "none-available"];
+    return "weather-" + (named[sky] || (alone.includes(sky) ? sky : "clouds")) + "-symbolic";
+}
+
 // The icon a Plasma widget gives for itself, as a drawing Temperance carries,
 // or "" where the widget is not one of Plasma's own status widgets.
 function applet(icon) {
@@ -108,6 +126,7 @@ function applet(icon) {
     }
     if (name.startsWith("network-bluetooth") || name.startsWith("bluetooth"))
         return /inactive|disabled/.test(name) ? "bluetooth-disabled-symbolic" : "bluetooth-active-symbolic";
+    if (name.startsWith("weather-")) return weather(name);
     if (name.startsWith("drive-removable-media-usb")) return "drive-removable-media-usb-symbolic";
     if (name === "device-notifier" || name.startsWith("drive-") || name.startsWith("media-optical"))
         return "drive-harddisk-symbolic";

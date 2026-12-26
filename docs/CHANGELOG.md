@@ -16,6 +16,8 @@ This file records user-visible changes.
   the exact place.
 - The faint words in the settings' empty fields read clearly on every colour
   scheme.
+- The weather icon is Status's own, like the others beside it. It came from the
+  icon pack in use, so it changed with the pack.
 - An app whose tray icon says it is larger than the picture it sent no longer
   closes the panels: the icon goes without that picture.
 - An important notification shows its application's own buttons and stays

@@ -183,8 +183,8 @@ capped by the screen.
 - Ghost White (`#F8F8FF`) leads on a dark style;
   `StatusColors.qml` follows a light one.
 - Temperance's own button icons come from a pinned Lucide Static 1.46.0 subset
-  vendored here; status icons are Colloid's. Application, provider and weather
-  icons stay with their sources.
+  vendored here; status and weather icons are Colloid's. Application and
+  provider icons stay with theirs.
 - The animated bell (Lucide's Bell redrawn for its clapper and slash), the weather
   icon and the tray's own marks stay as they are when other icons change.
 - Controls keep distinct resting, hover, pressed, focus and selected states.
