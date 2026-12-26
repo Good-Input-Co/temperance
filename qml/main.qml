@@ -1440,6 +1440,7 @@ ContainmentItem {
             if (waitsForAnswer(notificationHistory, idx) && !applicationKept(notificationHistory, idx))
                 entries.push({
                     key: priorityNotificationKey(notificationHistory, idx),
+                    important: isImportant(notificationHistory, idx),
                     sender: String(notificationHistory.data(idx,
                         NotificationManager.Notifications.ApplicationNameRole) || "")
                 });
