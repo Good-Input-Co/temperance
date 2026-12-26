@@ -6,6 +6,7 @@
 */
 
 #include "statusnotifieritemsource.h"
+#include "traypicture.h"
 #include "systemtraytypes.h"
 
 #include "debug.h"
@@ -484,7 +485,10 @@ QPixmap StatusNotifierItemSource::KDbusImageStructToPixmap(const KDbusImageStruc
             ++uintBuf;
         }
     }
-    if (image.width == 0 || image.height == 0) {
+    // The size and the picture both come from the app. One that says it is
+    // larger than what it sent would be read past its end, and the panel with
+    // it; the icon goes without that picture instead.
+    if (!TrayPicture::holds(image.width, image.height, image.data.size())) {
         return {};
     }
 
