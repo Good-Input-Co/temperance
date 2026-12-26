@@ -145,6 +145,7 @@ plasma_add_applet(co.goodinput.temperance
         qml/PulseAnimation.qml
         qml/StatusColors.qml
         qml/KeyFace.qml
+        qml/QuietButton.qml
         qml/StatusMagnifier.qml
         qml/StatusClock.qml
         qml/StatusNotifierItem.qml

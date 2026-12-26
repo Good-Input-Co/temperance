@@ -187,6 +187,8 @@ Rectangle {
                 width: bar.unreadChipWidth
                 radius: height / 2
                 color: bar.unreadChipColor
+                border.width: bar.unreadRingWidth
+                border.color: bar.unreadRing
                 opacity: bar.bellShowsCount ? 1 : 0
                 visible: opacity > 0
                 Behavior on opacity {

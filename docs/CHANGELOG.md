@@ -4,6 +4,12 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- A thin bar's count of what is unread wears the highlight colour, as a ring round
+  a disc tinted with it. It was plain grey unless set otherwise, and still can be.
+- Show more and Show less are plain words, at the end of the buttons' row or
+  close under the text, on a long notification's card and its banner. They were a
+  full button on a line of their own, which kept an outline after a tap. A
+  message being answered shows whole.
 - Weather asks an online service only when Plasma's Weather widget has had no
   temperature for a minute, and sends the place rounded to about 11 km (7 miles).
   With a temperature unit set, it asked every hour though the widget had one, and sent

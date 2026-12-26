@@ -443,10 +443,17 @@ PlasmaCore.Dialog {
                     maximumLineCount: 4
                     elide: Text.ElideRight
                 }
-                PlasmaComponents.ToolButton {
+                // Its target reaches up over the end of the text and down to
+                // the answers, so the words stand one line under the text.
+                QuietButton {
+                    id: criticalMore
+                    objectName: "importantShowMore"
+                    colors: bannerTone
                     text: i18n("Show more")
                     visible: criticalSummary.truncated || criticalBody.truncated
-                    Layout.minimumHeight: 44
+                    Layout.alignment: Qt.AlignRight
+                    Layout.rightMargin: -rightPadding
+                    Layout.topMargin: -10
                     onClicked: if (criticalCard.armed) criticalCard.openInHistory()
                 }
 
@@ -456,7 +463,7 @@ PlasmaCore.Dialog {
                     id: answerGrid
                     objectName: "importantAnswers"
                     Layout.fillWidth: true
-                    Layout.topMargin: 10
+                    Layout.topMargin: criticalMore.visible ? -4 : 10
                     visible: criticalCard.answersShown > 0
                     columnSpacing: 8
                     rowSpacing: 4
