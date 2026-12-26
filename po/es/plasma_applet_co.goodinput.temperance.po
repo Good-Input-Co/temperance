@@ -87,6 +87,11 @@ msgstr "Nada programado"
 msgid "Smaller calendar"
 msgstr "Calendario más pequeño"
 
+#: qml/CalendarPage.qml
+msgctxt "@label the format of a day, as Qt spells it"
+msgid "dddd, MMMM d"
+msgstr "dddd, d 'de' MMMM"
+
 #: qml/ConfigAppearance.qml
 msgid "%1 px"
 msgstr "%1 px"
