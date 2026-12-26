@@ -30,11 +30,16 @@ Item {
     Layout.fillHeight: true
     Accessible.name: accessibleName
     Accessible.role: Accessible.Button
+    Accessible.focusable: true
+    Accessible.onPressAction: activate()
+    activeFocusOnTab: true
+    Keys.onPressed: event => bar.statusKey(event, statusIconButton)
 
     StatusFace {
         anchors.fill: parent
         touched: statusIconButtonTap.pressed || bar.reachedControl === statusIconButton
         hovered: statusIconButtonHover.hovered
+        keyed: statusIconButton.activeFocus
         EthernetGlyph {
             visible: statusIconButton.ethernet
             anchors.centerIn: parent
