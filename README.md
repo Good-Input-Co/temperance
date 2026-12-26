@@ -31,12 +31,12 @@ release since 6.7. Works on its own; part of Shuffle for Plasma.
   </tr>
   <tr>
     <td width="50%" valign="top"><b>System Tray</b><br>Your apps' and devices' icons, sorted into groups. Choose which stay in the bar and which stay hidden.</td>
-    <td width="50%" valign="top"><b>Fits your panel</b><br>Uses the free space beside your other widgets, and gets slimmer on a thin panel.</td>
+    <td width="50%" valign="top"><b>Fits your panel</b><br>Uses the space beside your other widgets, and slims down on a thin panel.</td>
   </tr>
 </table>
 
-The pictures are from a Shuffle desktop, which draws its own clock. Elsewhere the
-clock is at Temperance's right end. Control Center's buttons have changed:
+The pictures are from a Shuffle desktop, which draws its own clock. Elsewhere it's
+at Temperance's right end. Control Center's buttons have changed:
 one that's on is gray with a colored icon. **Cards** needs Kadunce, a separate app.
 
 ## Controls
@@ -227,8 +227,8 @@ The tray code in `src/`, `libdbusmenuqt/` and `qml/` comes from KDE Plasma Works
 ## Part of Shuffle
 
 Temperance works on any Plasma desktop.
-[Shuffle for Plasma](https://shuffleplasma.com) is a touch-first desktop with all
-the parts set up to work together. It calls Temperance **Status**.
+[Shuffle for Plasma](https://shuffleplasma.com) is a desktop for any PC, especially
+tablets, with all the parts set up to work together. It calls Temperance **Status**.
 
 <p align="center">
 <a href="https://github.com/Good-Input-Co/kadunce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-kadunce-dark.png"><img src="assets/readme/dock-kadunce-light.png" alt="Kadunce" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/tettegouche"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-tettegouche-dark.png"><img src="assets/readme/dock-tettegouche-light.png" alt="Tettegouche" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/temperance"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-temperance-dark.png"><img src="assets/readme/dock-temperance-light.png" alt="Temperance" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/gooseberry"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-gooseberry-dark.png"><img src="assets/readme/dock-gooseberry-light.png" alt="Gooseberry" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/split-rock"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-split-rock-dark.png"><img src="assets/readme/dock-split-rock-light.png" alt="Split Rock" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/shuffle-keyboard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-shuffle-keyboard-dark.png"><img src="assets/readme/dock-shuffle-keyboard-light.png" alt="Shuffle Keyboard" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/output-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-output-dark.png"><img src="assets/readme/dock-output-light.png" alt="Output Browser" width="112"></picture></a>
