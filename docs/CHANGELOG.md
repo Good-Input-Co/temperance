@@ -4,6 +4,8 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- An app whose tray icon says it is larger than the picture it sent no longer
+  closes the panels: the icon goes without that picture.
 - The slim bar's unread count matches the badges in Shuffle's dock: the same
   disc, and the same number, up to 99 and then 99+. It is a neutral grey; a
   setting, off by default, gives it the highlight color it always had.
