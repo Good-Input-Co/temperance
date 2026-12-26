@@ -195,7 +195,7 @@ capped by the screen.
 ## Weather
 
 Weather starts off, and shows what Plasma's Weather widget reads; nothing runs
-without it. Open-Meteo (see the README) is the only other provider.
+without it. Open-Meteo (see README) is the only other provider.
 
 ## Licensing, packaging and checks
 
