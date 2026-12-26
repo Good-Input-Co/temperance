@@ -1,13 +1,12 @@
 # French translation of plasma_applet_co.goodinput.temperance.
-# Machine-made first translation; corrections from native speakers are welcome.
-#, fuzzy
+# No native speaker has read this yet. Made by machine; corrections are welcome.
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_co.goodinput.temperance\n"
 "Report-Msgid-Bugs-To: https://github.com/Good-Input-Co/temperance/issues\n"
-"POT-Creation-Date: 2026-10-30 14:21+0000\n"
-"PO-Revision-Date: 2026-10-30 00:00+0000\n"
-"Last-Translator: Claude\n"
+"POT-Creation-Date: 2026-12-26 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 12:00+0000\n"
+"Last-Translator: none yet\n"
 "Language-Team: French\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -24,12 +23,22 @@ msgid "Display configuration"
 msgstr "Configuration de l'affichage"
 
 #: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
+msgid "%1 more waiting"
+msgid_plural "%1 more waiting"
+msgstr[0] "%1 autre en attente"
+msgstr[1] "%1 autres en attente"
+
+#: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
 msgid "Dismiss"
 msgstr "Ignorer"
 
 #: qml/AlertBanners.qml
 msgid "Keep for later"
 msgstr "Garder pour plus tard"
+
+#: qml/AlertBanners.qml
+msgid "More"
+msgstr "Plus"
 
 #: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
 msgid "Show more"
@@ -39,10 +48,20 @@ msgstr "Afficher plus"
 msgid "System alert"
 msgstr "Alerte système"
 
+#: qml/AlertBanners.qml
+msgctxt "@info one important notification behind the ones showing"
+msgid "Waiting"
+msgstr "En attente"
+
 #: qml/BackgroundAppItem.qml
 msgctxt "@action:inmenu"
 msgid "Quit %1"
 msgstr "Quitter %1"
+
+#: qml/CalendarPage.qml
+msgctxt "@info an event answered maybe; %1 is its title"
+msgid "%1 (maybe)"
+msgstr "%1 (peut-être)"
 
 #: qml/CalendarPage.qml
 msgctxt "@info events not listed"
@@ -50,6 +69,11 @@ msgid "%1 more"
 msgid_plural "%1 more"
 msgstr[0] "%1 de plus"
 msgstr[1] "%1 de plus"
+
+#: qml/CalendarPage.qml
+msgctxt "@info an event that lasts the whole day"
+msgid "All day"
+msgstr "Toute la journée"
 
 #: qml/CalendarPage.qml
 msgid "No holidays"
@@ -60,9 +84,8 @@ msgid "Nothing scheduled"
 msgstr "Rien de prévu"
 
 #: qml/CalendarPage.qml
-msgctxt "@info an event that lasts the whole day"
-msgid "All day"
-msgstr "Toute la journée"
+msgid "Smaller calendar"
+msgstr "Calendrier réduit"
 
 #: qml/ConfigAppearance.qml
 msgid "%1 px"
@@ -480,6 +503,14 @@ msgid "Top-to-bottom"
 msgstr "De haut en bas"
 
 #: qml/ControlCenterPage.qml
+msgid "Brightness"
+msgstr "Luminosité"
+
+#: qml/ControlCenterPage.qml
+msgid "Keep awake"
+msgstr "Rester éveillé"
+
+#: qml/ControlCenterPage.qml
 msgid "Open brightness settings"
 msgstr "Ouvrir les réglages de luminosité"
 
@@ -500,6 +531,14 @@ msgctxt "@info keep awake ends at this time"
 msgid "Until %1"
 msgstr "Jusqu'à %1"
 
+#: qml/ControlCenterPage.qml
+msgid "Until you sign out"
+msgstr "Jusqu’à la déconnexion"
+
+#: qml/ControlCenterPage.qml
+msgid "Volume"
+msgstr "Volume"
+
 #: qml/ExpandedRepresentation.qml
 msgid "Add new device"
 msgstr "Ajouter un nouvel appareil"
@@ -517,8 +556,16 @@ msgid "Control Center"
 msgstr "Centre de contrôle"
 
 #: qml/ExpandedRepresentation.qml
+msgid "Do not disturb"
+msgstr "Ne pas déranger"
+
+#: qml/ExpandedRepresentation.qml
 msgid "Keep open"
 msgstr "Garder ouvert"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Larger calendar"
+msgstr "Calendrier agrandi"
 
 #: qml/ExpandedRepresentation.qml
 msgid "Lock"
@@ -582,9 +629,7 @@ msgid "Today"
 msgstr "Aujourd'hui"
 
 #: qml/ExpandedRepresentation.qml
-msgid ""
-"Weather comes back once you're online and the forecast service answers. "
-"Nothing for you to do."
+msgid "Weather comes back once you're online and the forecast service answers. Nothing for you to do."
 msgstr "La météo revient dès que vous êtes en ligne et que le service de prévisions répond. Vous n'avez rien à faire."
 
 #: qml/ExpanderArrow.qml
@@ -633,6 +678,13 @@ msgstr "Volume %1 %"
 msgctxt "@info %1 is a program's vendor and name"
 msgid "%1 is showing notifications instead."
 msgstr "%1 affiche les notifications à la place."
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info how long ago a notification came"
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] "%1 min"
+msgstr[1] "%1 min"
 
 #: qml/NotificationHistoryPage.qml
 msgid "%1 unread"
@@ -700,8 +752,28 @@ msgid "Notifications aren't available"
 msgstr "Les notifications ne sont pas disponibles"
 
 #: qml/NotificationHistoryPage.qml
+msgctxt "@info a notification that came less than a minute ago"
+msgid "Now"
+msgstr "Maintenant"
+
+#: qml/NotificationHistoryPage.qml
 msgid "Recent"
 msgstr "Récentes"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@action:button answer a message"
+msgid "Reply"
+msgstr "Répondre"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info:placeholder"
+msgid "Reply to %1"
+msgstr "Répondre à %1"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@action:button send the reply"
+msgid "Send"
+msgstr "Envoyer"
 
 #: qml/NotificationHistoryPage.qml
 msgid "Show less"
@@ -723,6 +795,11 @@ msgstr "Pendant que vous étiez concentré"
 #: qml/NotificationHistoryPage.qml
 msgid "While you were sharing"
 msgstr "Pendant votre partage"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info when a notification came"
+msgid "Yesterday"
+msgstr "Hier"
 
 #: qml/NotificationHistoryPage.qml
 msgid "this app"
@@ -992,6 +1069,34 @@ msgstr "Le micrologiciel gère les ventilateurs. Faites glisser un point pour d�
 msgid "Your profile sets the rate. One switched here stays until the profile changes."
 msgstr "Votre profil fixe la fréquence. Celle choisie ici reste jusqu'au changement de profil."
 
+#: qml/PlasmoidItem.qml
+msgid "Connected"
+msgstr "Connecté"
+
+#: qml/PlasmoidItem.qml
+msgid "No device"
+msgstr "Aucun appareil"
+
+#: qml/PlasmoidItem.qml
+msgid "Not connected"
+msgstr "Non connecté"
+
+#: qml/PlasmoidItem.qml
+msgid "Not set up"
+msgstr "Non configuré"
+
+#: qml/PlasmoidItem.qml
+msgid "Off"
+msgstr "Désactivé"
+
+#: qml/PlasmoidItem.qml
+msgid "On"
+msgstr "Activé"
+
+#: qml/PlasmoidItem.qml
+msgid "Weather report"
+msgstr "Bulletin météo"
+
 #: qml/TodayEvents.qml
 msgctxt "@info an event starting soon"
 msgid "In %1 min"
@@ -1079,6 +1184,15 @@ msgctxt "@info a linked calendar's status"
 msgid "This link isn't a calendar"
 msgstr "Ce lien n'est pas un agenda"
 
+#: src/calendarfeeds.cpp
+msgctxt "@info the calendar of events kept on this computer"
+msgid "This computer"
+msgstr "Cet ordinateur"
+
+#: src/keepawake.cpp
+msgid "Keep awake is on in Control Center"
+msgstr "« Rester éveillé » est activé dans le centre de contrôle"
+
 #: src/systemtray.cpp
 msgctxt "@action:inmenu %1 is the widget's name"
 msgid "Configure %1…"
@@ -1088,122 +1202,3 @@ msgstr "Configurer %1…"
 msgctxt "@title Shuffle's name for this widget"
 msgid "Status Bar"
 msgstr "Barre d'état"
-
-#: qml/CalendarPage.qml
-msgid "Smaller calendar"
-msgstr "Calendrier réduit"
-
-#: qml/ExpandedRepresentation.qml
-msgid "Larger calendar"
-msgstr "Calendrier agrandi"
-
-#: qml/CalendarPage.qml
-msgctxt "@info an event answered maybe; %1 is its title"
-msgid "%1 (maybe)"
-msgstr "%1 (peut-être)"
-
-#: src/calendarfeeds.cpp
-msgctxt "@info the calendar of events kept on this computer"
-msgid "This computer"
-msgstr "Cet ordinateur"
-
-#: qml/ExpandedRepresentation.qml
-msgid "Do not disturb"
-msgstr "Ne pas déranger"
-
-#: qml/PlasmoidItem.qml
-msgid "Weather report"
-msgstr "Bulletin météo"
-
-#: qml/PlasmoidItem.qml
-msgid "Not set up"
-msgstr "Non configuré"
-
-#: qml/PlasmoidItem.qml
-msgid "Not connected"
-msgstr "Non connecté"
-
-#: qml/PlasmoidItem.qml
-msgid "Connected"
-msgstr "Connecté"
-
-#: qml/PlasmoidItem.qml
-msgid "On"
-msgstr "Activé"
-
-#: qml/PlasmoidItem.qml
-msgid "Off"
-msgstr "Désactivé"
-
-#: qml/PlasmoidItem.qml
-msgid "No device"
-msgstr "Aucun appareil"
-
-#: qml/ControlCenterPage.qml
-msgid "Volume"
-msgstr "Volume"
-
-#: qml/ControlCenterPage.qml
-msgid "Brightness"
-msgstr "Luminosité"
-
-#: qml/ControlCenterPage.qml
-msgid "Keep awake"
-msgstr "Rester éveillé"
-
-#: qml/ControlCenterPage.qml
-msgid "Until you sign out"
-msgstr "Jusqu’à la déconnexion"
-
-#: src/keepawake.cpp
-msgid "Keep awake is on in Control Center"
-msgstr "« Rester éveillé » est activé dans le centre de contrôle"
-
-#: qml/AlertBanners.qml
-msgid "More"
-msgstr "Plus"
-
-#: qml/AlertBanners.qml
-msgctxt "@info one important notification behind the ones showing"
-msgid "Waiting"
-msgstr "En attente"
-
-#: qml/AlertBanners.qml
-#, kde-format
-msgid "%1 more waiting"
-msgid_plural "%1 more waiting"
-msgstr[0] "%1 autre en attente"
-msgstr[1] "%1 autres en attente"
-
-#: qml/NotificationHistoryPage.qml
-msgctxt "@info a notification that came less than a minute ago"
-msgid "Now"
-msgstr "Maintenant"
-
-#: qml/NotificationHistoryPage.qml
-#, kde-format
-msgctxt "@info how long ago a notification came"
-msgid "%1 min"
-msgid_plural "%1 min"
-msgstr[0] "%1 min"
-msgstr[1] "%1 min"
-
-#: qml/NotificationHistoryPage.qml
-msgctxt "@info when a notification came"
-msgid "Yesterday"
-msgstr "Hier"
-
-#: qml/NotificationHistoryPage.qml
-msgctxt "@info:placeholder"
-msgid "Reply to %1"
-msgstr "Répondre à %1"
-
-#: qml/NotificationHistoryPage.qml
-msgctxt "@action:button send the reply"
-msgid "Send"
-msgstr "Envoyer"
-
-#: qml/NotificationHistoryPage.qml
-msgctxt "@action:button answer a message"
-msgid "Reply"
-msgstr "Répondre"
