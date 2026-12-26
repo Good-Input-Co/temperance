@@ -14,6 +14,7 @@
 #include <QQuickWindow>
 #include <QThread>
 #include <QUrl>
+#include <QPointingDevice>
 #include <QWheelEvent>
 #include <cmath>
 #include <memory>
@@ -223,18 +224,29 @@ int main(int argc, char **argv)
 
     // A wheel notch down turns to the next month, and up turns back.
     QQuickItem *grid = child(page, QStringLiteral("temperance-calendar-grid"));
+    // Wayland names a mouse a touchpad, and its notch has a small pixelDelta.
+    QPointingDevice touchpad(QStringLiteral("touchpad"), 7, QInputDevice::DeviceType::TouchPad,
+                             QPointingDevice::PointerType::Finger, QInputDevice::Capability::Position, 5, 0);
     auto turn = [&](int delta) {
         const QPointF at = grid->mapToScene(QPointF(grid->width() / 2, grid->height() / 2));
-        QWheelEvent event(at, window.mapToGlobal(at), QPoint(), QPoint(0, delta), Qt::NoButton, Qt::NoModifier,
-                          Qt::NoScrollPhase, false);
+        QWheelEvent event(at, window.mapToGlobal(at), QPoint(0, delta / 8), QPoint(0, delta), Qt::NoButton,
+                          Qt::NoModifier, Qt::NoScrollPhase, false, Qt::MouseEventNotSynthesized, &touchpad);
         QCoreApplication::sendEvent(&window, &event);
-        settle(300);
+        settle(20);
     };
     turn(-120);
     check(page->property("title").toString() == QStringLiteral("October"),
           QStringLiteral("a wheel notch down shows October, got %1").arg(page->property("title").toString()));
     turn(120);
     check(page->property("title").toString() == QStringLiteral("September"), QStringLiteral("a notch up returns to September"));
+    // Quick notches each count: only a touchpad's gesture is held to one turn.
+    turn(-120);
+    turn(-120);
+    check(page->property("title").toString() == QStringLiteral("November"),
+          QStringLiteral("two quick notches show November, got %1").arg(page->property("title").toString()));
+    turn(120);
+    turn(120);
+    settle(300);
 
     // Turning the month: October opens on its first, away from today.
     QMetaObject::invokeMethod(page, "showMonth", Q_ARG(QVariant, 1));

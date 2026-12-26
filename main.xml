@@ -114,8 +114,8 @@
       <default>count</default>
     </entry>
     <entry name="unreadInHighlight" type="Bool">
-      <label>Whether the slim row's count of what is unread is drawn in the highlight colour rather than in neutral grey</label>
-      <default>false</default>
+      <label>Whether the slim row's count of what is unread wears the highlight colour, as a ring and a tint, rather than neutral grey</label>
+      <default>true</default>
     </entry>
     <entry name="showWeather" type="Bool">
       <label>Whether current weather is shown in the status area</label>
@@ -186,8 +186,8 @@
       <default>true</default>
     </entry>
     <entry name="priorityAlertDuration" type="Int">
-      <label>Seconds important system notifications remain live, from 1 to 120; 0 keeps them until dismissed</label>
-      <default>20</default>
+      <label>Seconds important system notifications remain live, from 1 to 120; 0 keeps them until they are answered or dismissed</label>
+      <default>0</default>
     </entry>
   </group>
 

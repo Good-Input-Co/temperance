@@ -3,6 +3,9 @@
 #include <algorithm>
 #include <functional>
 #include <QAbstractListModel>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include <QDBusConnection>
 #include <notification.h>
 #include <notifications.h>
@@ -52,16 +55,28 @@ public:
             {Roles::ApplicationNameRole, "applicationName"}, {Roles::ApplicationIconNameRole, "applicationIconName"},
             {Roles::DesktopEntryRole, "desktopEntry"}, {Roles::HasDefaultActionRole, "hasDefaultAction"},
             {Roles::ActionNamesRole, "actionNames"}, {Roles::ActionLabelsRole, "actionLabels"},
-            {Roles::IdRole, "notificationId"}};
+            {Roles::IdRole, "notificationId"}, {Roles::UrgencyRole, "urgency"}, {Roles::ResidentRole, "resident"},
+            {Roles::CreatedRole, "created"}, {Roles::UpdatedRole, "updated"},
+            {Roles::ImageRole, "image"}, {Roles::UrlsRole, "urls"},
+            {Roles::HasReplyActionRole, "hasReplyAction"}, {Roles::ReplyActionLabelRole, "replyActionLabel"},
+            {Roles::ReplyPlaceholderTextRole, "replyPlaceholderText"},
+            {Roles::ReplySubmitButtonTextRole, "replySubmitButtonText"}};
     }
     int rowCount(const QModelIndex &parent = {}) const override { return parent.isValid() ? 0 : rows.size(); }
     QVariant data(const QModelIndex &idx, int role) const override {
         if (!idx.isValid() || idx.row() >= rows.size()) return {};
         return rows[idx.row()].value(QString::fromUtf8(roleNames().value(role)));
     }
-    Q_INVOKABLE void invokeDefaultAction(const QModelIndex &idx) { defaultRow = idx.row(); ++defaultCalls; }
-    Q_INVOKABLE void invokeAction(const QModelIndex &idx, const QString &name) {
-        actionRow = idx.row(); actionName = name; ++actionCalls;
+    int behavior = -1;
+    Q_INVOKABLE void invokeDefaultAction(const QModelIndex &idx, int then = 0) {
+        defaultRow = idx.row(); ++defaultCalls; behavior = then;
+    }
+    Q_INVOKABLE void invokeAction(const QModelIndex &idx, const QString &name, int then = 0) {
+        actionRow = idx.row(); actionName = name; ++actionCalls; behavior = then;
+    }
+    QString replied;
+    Q_INVOKABLE void reply(const QModelIndex &idx, const QString &text, int then) {
+        actionRow = idx.row(); replied = text; behavior = then;
     }
     bool closeRemoves = false;
     Q_INVOKABLE void close(const QModelIndex &idx) {
@@ -91,6 +106,10 @@ public:
             {QStringLiteral("applicationName"), QStringLiteral("Fixture")},
             {QStringLiteral("applicationIconName"), QString()}, {QStringLiteral("desktopEntry"), QStringLiteral("fixture")},
             {QStringLiteral("hasDefaultAction"), true},
+            {QStringLiteral("urgency"), int(Roles::NormalUrgency)}, {QStringLiteral("resident"), false},
+            {QStringLiteral("created"), QDateTime::currentDateTime().addSecs(-300)},
+            {QStringLiteral("hasReplyAction"), false}, {QStringLiteral("replyActionLabel"), QString()},
+            {QStringLiteral("replyPlaceholderText"), QString()}, {QStringLiteral("replySubmitButtonText"), QString()},
             {QStringLiteral("actionNames"), actionable
                 ? QStringList{QStringLiteral("accept"), QStringLiteral("reject"),
                     QStringLiteral("default"), QStringLiteral("unlabelled")}
@@ -279,6 +298,7 @@ private Q_SLOTS:
                 QTest::mouseClick(&window, Qt::LeftButton, Qt::NoModifier, point);
             }
         };
+        QTest::qWait(50);
         click(more);
         QTRY_VERIFY(row->property("detailsExpanded").toBool());
         QCOMPARE(model.defaultRow, -1);
@@ -296,6 +316,157 @@ private Q_SLOTS:
         QCOMPARE(model.defaultCalls, 1);
         item->setParentItem(nullptr);
     }
+    // An important notification whose sender Plasma keeps out of the history
+    // is listed all the same, answers with its own buttons, which end it, and
+    // can be dismissed: each reaches the notification itself, not the row it
+    // has in the filter.
+    void unlistedWaiting() {
+        QQmlEngine engine;
+        engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+        HistoryFixture listed, every;
+        every.append(false);
+        every.append(false, false, true);
+        every.rows[1][QStringLiteral("urgency")] = int(HistoryFixture::Roles::CriticalUrgency);
+        QQmlComponent filterComponent(&engine);
+        filterComponent.setData(QByteArrayLiteral(
+            "import org.kde.kitemmodels\n"
+            "KSortFilterProxyModel { filterRowCallback: (row, parent) =>"
+            " sourceModel.data(sourceModel.index(row, 0, parent), filterRole) === 4 }"), QUrl());
+        QScopedPointer<QObject> filter(filterComponent.createWithInitialProperties({
+            {QStringLiteral("filterRoleName"), QStringLiteral("urgency")},
+            {QStringLiteral("sourceModel"), QVariant::fromValue(&every)}}));
+        QVERIFY2(filter, qPrintable(filterComponent.errorString()));
+        QCOMPARE(filter->property("count").toInt(), 1);
+        QQmlComponent pageComponent(&engine, QUrl::fromLocalFile(QStringLiteral(HISTORY_QML)));
+        QScopedPointer<QObject> page(createHistoryPage(engine, pageComponent, listed, 600, QStringLiteral("(function(){})"),
+            {{QStringLiteral("unlistedModel"), QVariant::fromValue(filter.data())}}));
+        QVERIFY2(page, qPrintable(pageComponent.errorString()));
+        auto *item = qobject_cast<QQuickItem *>(page.data());
+        QVERIFY(item);
+        QQuickWindow window;
+        showInWindow(item, window, 600);
+        QQuickItem *row = nullptr;
+        QTRY_VERIFY((row = findItem(item, QStringLiteral("notificationUnlistedRow0"))) && row->height() > 0);
+        QVERIFY(!findItem(item, QStringLiteral("notificationEmptyTitle"))->isVisible());
+        const auto click = [&](const QString &name) {
+            auto *target = findItem(row, name);
+            QTest::mouseClick(&window, Qt::LeftButton, Qt::NoModifier,
+                target->mapToScene(QPointF(target->width() / 2, target->height() / 2)).toPoint());
+        };
+        QTRY_VERIFY(findItem(row, QStringLiteral("notificationAction-reject")));
+        QTest::qWait(50);
+        click(QStringLiteral("notificationAction-reject"));
+        QTRY_COMPARE(every.actionName, QStringLiteral("reject"));
+        QCOMPARE(every.actionRow, 1);
+        QCOMPARE(every.behavior, int(HistoryFixture::Roles::Close));
+        every.closeRemoves = true;
+        click(QStringLiteral("notificationDismiss"));
+        QTRY_COMPARE(every.closedRow, 1);
+        QTRY_VERIFY(findItem(item, QStringLiteral("notificationEmptyTitle"))->isVisible());
+        item->setParentItem(nullptr);
+    }
+    // A message is answered from its card: Reply opens a field in the buttons'
+    // place, what is written outlasts the card being made again, Enter sends
+    // it and an empty one stays.
+    void replyFromTheCard() {
+        QQmlEngine engine;
+        engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+        HistoryFixture model;
+        model.append(false);
+        model.rows[0][QStringLiteral("hasReplyAction")] = true;
+        model.rows[0][QStringLiteral("notificationId")] = 7;
+        model.rows[0][QStringLiteral("body")] = QStringLiteral("Saturday?");
+        QImage face(96, 64, QImage::Format_RGB32);
+        face.fill(Qt::red);
+        model.rows[0][QStringLiteral("image")] = face;
+        QQmlComponent component(&engine, QUrl::fromLocalFile(QStringLiteral(HISTORY_QML)));
+        QScopedPointer<QObject> page(createHistoryPage(engine, component, model, 600));
+        QVERIFY2(page, qPrintable(component.errorString()));
+        auto *item = qobject_cast<QQuickItem *>(page.data());
+        QQuickWindow window;
+        showInWindow(item, window, 600);
+        window.requestActivate();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        const auto part = [&](const char *name) {
+            auto *row = findItem(item, QStringLiteral("notificationRow0"));
+            return row ? findItem(row, QString::fromLatin1(name)) : nullptr;
+        };
+        QTRY_VERIFY(part("notificationReply"));
+        QTRY_VERIFY(part("notificationPicture")->isVisible());
+        QCOMPARE(part("notificationTime")->property("text").toString(), QStringLiteral("5 min"));
+        QVERIFY(!part("notificationReplyField")->isVisible());
+        QTest::qWait(50);
+        auto *reply = part("notificationReply");
+        QTest::mouseClick(&window, Qt::LeftButton, Qt::NoModifier,
+            reply->mapToScene(QPointF(reply->width() / 2, reply->height() / 2)).toPoint());
+        QTRY_VERIFY(part("notificationReplyField")->hasActiveFocus());
+        QVERIFY(!part("notificationReply")->isVisible());
+        QTest::keyClick(&window, Qt::Key_Return);
+        QVERIFY(model.replied.isEmpty());
+        QTest::keyClick(&window, Qt::Key_Y);
+        const auto rows = model.rows;
+        model.reset(rows);
+        QTRY_VERIFY(part("notificationReplyField") && part("notificationReplyField")->hasActiveFocus());
+        QTest::keyClick(&window, Qt::Key_S);
+        QTest::keyClick(&window, Qt::Key_Return);
+        QCOMPARE(model.replied, QStringLiteral("ys"));
+        QCOMPARE(model.behavior, int(HistoryFixture::Roles::Close));
+        QTRY_VERIFY(part("notificationReply")->isVisible());
+        item->setParentItem(nullptr);
+    }
+
+    // A notification can come from anything: only web and mail links open.
+    void linksReachTheWebAlone() {
+        QQmlEngine engine;
+        engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+        HistoryFixture model;
+        QQmlComponent component(&engine, QUrl::fromLocalFile(QStringLiteral(HISTORY_QML)));
+        QScopedPointer<QObject> page(createHistoryPage(engine, component, model, 600));
+        QVERIFY2(page, qPrintable(component.errorString()));
+        const auto opens = [&](const char *link) {
+            QVariant result;
+            QMetaObject::invokeMethod(page.data(), "opensLink", Q_RETURN_ARG(QVariant, result),
+                Q_ARG(QVariant, QString::fromLatin1(link)));
+            return result.toBool();
+        };
+        QVERIFY(opens("https://example.org/map"));
+        QVERIFY(opens("HTTP://example.org"));
+        QVERIFY(opens("mailto:maple@example.org"));
+        for (const char *link : {"file:///etc/passwd", "/etc/passwd", "ssh://example.org", "javascript:https://x", ""})
+            QVERIFY2(!opens(link), link);
+    }
+
+    // Dismissing a card takes the pressed button away; the page keeps the
+    // keys, so Esc still closes the bell.
+    void keysStayAfterDismissing() {
+        QQmlEngine engine;
+        engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+        HistoryFixture model;
+        model.append(false);
+        model.append(false);
+        QQmlComponent component(&engine, QUrl::fromLocalFile(QStringLiteral(HISTORY_QML)));
+        QScopedPointer<QObject> page(createHistoryPage(engine, component, model, 600));
+        QVERIFY2(page, qPrintable(component.errorString()));
+        auto *item = qobject_cast<QQuickItem *>(page.data());
+        QQuickWindow window;
+        showInWindow(item, window, 600);
+        window.requestActivate();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+        QTRY_VERIFY(findItem(item, QStringLiteral("notificationRow1")));
+        auto *button = findItem(findItem(item, QStringLiteral("notificationRow0")), QStringLiteral("notificationDismiss"));
+        QVERIFY(button);
+        QTest::qWait(50);
+        button->forceActiveFocus();
+        QVERIFY(button->hasActiveFocus());
+        model.removeAt(0);
+        const auto pageHasKeys = [&] {
+            const auto *held = window.activeFocusItem();
+            return held && (held == item || item->isAncestorOf(held));
+        };
+        QTRY_VERIFY(pageHasKeys());
+        item->setParentItem(nullptr);
+    }
+
     // When another program holds the notification service, the history says
     // so, and who, instead of claiming all is caught up.
     void unavailableService() {
@@ -536,6 +707,54 @@ private Q_SLOTS:
         item->setParentItem(nullptr);
     }
 
+    // Show more and Show less end the buttons' own row: no taller card for
+    // them, no fill or ring at rest or after a tap, a ring from the keyboard,
+    // and a 44 px target. Buttons that need that room send them above.
+    void quietShowMore() {
+        QQmlEngine engine;
+        engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+        HistoryFixture model;
+        model.append(false);
+        QQmlComponent pageComponent(&engine, QUrl::fromLocalFile(QStringLiteral(HISTORY_QML)));
+        QScopedPointer<QObject> page(createHistoryPage(engine, pageComponent, model, 900));
+        QVERIFY2(page, qPrintable(pageComponent.errorString()));
+        auto *item = qobject_cast<QQuickItem *>(page.data());
+        QVERIFY(item);
+        QQuickWindow window;
+        showInWindow(item, window, 900);
+        QQuickItem *row = nullptr;
+        QTRY_VERIFY((row = findItem(item, QStringLiteral("notificationRow0"))));
+        auto *more = findItem(row, QStringLiteral("notificationReadMore"));
+        auto *dismiss = findItem(row, QStringLiteral("notificationDismiss"));
+        auto *flow = findItem(row, QStringLiteral("notificationActionFlow"));
+        QVERIFY(more && dismiss && flow);
+        QTRY_VERIFY(more->isVisible());
+        QTest::qWait(400);
+        const auto center = [](QQuickItem *of) { return of->mapToScene(QPointF(of->width() / 2, of->height() / 2)); };
+        const auto ring = [&] {
+            const auto *background = more->property("background").value<QQuickItem *>();
+            return background->childItems().first()->property("border").value<QObject *>()->property("width").toInt();
+        };
+        QTRY_COMPARE(center(more).y(), center(dismiss).y());
+        QVERIFY(more->height() >= 44);
+        QVERIFY(dismiss->mapToScene(QPointF(dismiss->width(), 0)).x() <= more->mapToScene(QPointF()).x());
+        QCOMPARE(ring(), 0);
+        QTest::mouseClick(&window, Qt::LeftButton, Qt::NoModifier, center(more).toPoint());
+        QTRY_VERIFY(!findItem(row, QStringLiteral("notificationBody"))->property("truncated").toBool());
+        QTRY_COMPARE(center(more).y(), center(dismiss).y());
+        QCOMPARE(ring(), 0);
+        dismiss->forceActiveFocus(Qt::TabFocusReason);
+        more->forceActiveFocus(Qt::TabFocusReason);
+        QTRY_COMPARE(ring(), 1);
+        // As wide as the row, a button leaves no room beside it: the words
+        // go above it, clear of its 30 px face and of the text.
+        dismiss->setImplicitWidth(flow->width());
+        QTRY_VERIFY(center(more).y() < center(dismiss).y() - 15 - 6);
+        auto *body = findItem(row, QStringLiteral("notificationBody"));
+        QVERIFY(center(more).y() > body->mapToScene(QPointF(0, body->height())).y() + 6);
+        item->setParentItem(nullptr);
+    }
+
     void repeatedActionGeometry() {
         QQmlEngine engine;
         engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
@@ -715,6 +934,35 @@ private Q_SLOTS:
             model.insertAt(0, Fixture::entry(QStringLiteral("NBA"), QStringLiteral("Wild night"), 45)));
 #undef STEP
         item->setParentItem(nullptr);
+    }
+
+    // Clear beside "While you were focused" takes what came in then and
+    // leaves what stands under "Earlier", now under "Recent" and a Clear that
+    // takes them all.
+    void clearTakesWhatItStandsBeside() {
+        QFile source(QFileInfo(QStringLiteral(HISTORY_QML)).dir().filePath(QStringLiteral("main.qml")));
+        QVERIFY(source.open(QIODevice::ReadOnly));
+        const QString main = QString::fromUtf8(source.readAll());
+        const qsizetype start = main.indexOf(QStringLiteral("    function clearNotificationHistory() {"));
+        const qsizetype end = main.indexOf(QStringLiteral("\n    }\n"), start);
+        QVERIFY(start >= 0 && end > start);
+        QJSEngine engine;
+        const QJSValue result = engine.evaluate(QStringLiteral(
+            "(function() {"
+            "const still = { stop() {} };"
+            "let demoNotificationVisible, notificationSequenceActive, pendingNotificationCount, notificationAutoBatchSize,"
+            " notificationReviewComplete, notificationCopyActive, focusArrivals, rows;"
+            "const notificationBatchTimer = still, nextNotificationIntro = still;"
+            "const notificationRail = { notificationIntro: still, notificationReveal: still, notificationHide: still, notificationMessageLayer: {} };"
+            "const notificationHistory = { get count() { return rows.length; }, index: row => row, close: row => rows.splice(row, 1) };"
+            "const cameDuringFocus = (model, row) => !!focusArrivals && rows[row].startsWith('focus');"
+            "%1 }\n"
+            "const left = arrivals => { focusArrivals = arrivals; rows = ['focus 1', 'before 1', 'focus 2', 'before 2'];"
+            " clearNotificationHistory(); return rows.join(); };"
+            "const again = () => { clearNotificationHistory(); return rows.join(); };"
+            "return left({}) + '|' + focusArrivals + '|' + again() + '|' + left(null); })()").arg(main.mid(start, end - start)));
+        QVERIFY2(!result.isError(), qPrintable(result.toString()));
+        QCOMPARE(result.toString(), QStringLiteral("before 1,before 2|null||"));
     }
 
     // The same check through long runs of changes in random order, each run

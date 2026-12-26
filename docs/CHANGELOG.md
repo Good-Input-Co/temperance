@@ -4,8 +4,44 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- A thin bar's count of what is unread wears the highlight colour, as a ring round
+  a disc tinted with it. It was plain grey unless set otherwise, and still can be.
+- Show more and Show less are plain words, at the end of the buttons' row or
+  close under the text, on a long notification's card and its banner. They were a
+  full button on a line of their own, which kept an outline after a tap. A
+  message being answered shows whole.
+- Weather asks an online service only when Plasma's Weather widget has had no
+  temperature for a minute, and sends the place rounded to about 11 km (7 miles).
+  With a temperature unit set, it asked every hour though the widget had one, and sent
+  the exact place.
+- The faint words in the settings' empty fields read clearly on every colour
+  scheme.
 - An app whose tray icon says it is larger than the picture it sent no longer
   closes the panels: the icon goes without that picture.
+- An important notification shows its application's own buttons and stays
+  until it is answered. It had only × and –, and left after 20 seconds. At most
+  two show at once, with the rest in one line, and a new one never moves those
+  up already or takes the keyboard. A banner lifetime can still be set.
+- An important notification, or one its sender gave no time limit, is always in
+  the history until it is answered. One sent by a script or a system service was
+  left out, so the history said "All caught up" while it still waited.
+- A notification sent as the desktop starts is kept. For about a second Status
+  took them before it had a history to keep them in. A Status Bar made later, as
+  for a monitor plugged in, lists what already waits.
+- One sender in a loop no longer fills the top of the history: the newest three
+  from each show, up to twelve in all, and a line counts the rest and shows more.
+  Important ones are not counted among those twelve.
+- The history's cards take a reply where the application allows it, show the
+  picture it sent, its icon and when it came, and open web and mail links in the message.
+  Answering or opening a card removes it.
+- Buttons in the history work for as long as the application runs, unless it
+  gave the notification a time. They went about three minutes after it came.
+- Plasma's settings for important notifications in do not disturb, and for
+  notifications with one picture on two displays, are followed.
+- A banner's – and × do only what they say. A tap on either also counted as a
+  tap on the banner, which opened its notification or the history. Both marks
+  can be seen in the light look.
+- Esc closes the history after a card was dismissed or answered with a tap.
 - The slim bar's unread count matches the badges in Shuffle's dock: the same
   disc, and the same number, up to 99 and then 99+. It is a neutral grey; a
   setting, off by default, gives it the highlight color it always had.

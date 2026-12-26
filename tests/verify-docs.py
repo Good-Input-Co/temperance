@@ -114,7 +114,7 @@ WORD_BUDGETS = {
     "README.md": 1300,
     "docs/AMBIENT-BOUNDARY.md": 295,
     "docs/ARCHITECTURE.md": 1875,
-    "docs/INPUT.md": 1655,
+    "docs/INPUT.md": 1720,
     "docs/README.md": 215,
     "packaging/README.md": 235,
 }

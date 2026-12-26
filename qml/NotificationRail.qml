@@ -157,9 +157,11 @@ Rectangle {
         display: PlasmaComponents.AbstractButton.IconOnly
         background: null
         function activate() { clicked(); }
+        Keys.onPressed: event => bar.statusKey(event, railControlButton)
         contentItem: StatusFace {
             touched: railControlButton.pressed || bar.reachedControl === railControlButton
             hovered: railControlButton.hovered
+            keyed: railControlButton.visualFocus
             BellGlyph {
                 objectName: "temperance-bell-glyph"
                 width: bar.bellSize
@@ -185,6 +187,8 @@ Rectangle {
                 width: bar.unreadChipWidth
                 radius: height / 2
                 color: bar.unreadChipColor
+                border.width: bar.unreadRingWidth
+                border.color: bar.unreadRing
                 opacity: bar.bellShowsCount ? 1 : 0
                 visible: opacity > 0
                 Behavior on opacity {
@@ -421,6 +425,19 @@ Rectangle {
                         scrollingEnabled: notificationControls.revealed
                             && !bar.notificationArriving && !notificationReveal.running
                             && !bar.notificationReviewComplete
+                    }
+                    // Said once as it flies in: the line is gone again before
+                    // the keys could reach it.
+                    property string spoken
+                    Connections {
+                        target: bar
+                        function onNotificationArrivingChanged() {
+                            if (!bar.notificationArriving || !notificationDelegate.ListView.isCurrentItem
+                                    || notificationDelegate.spoken === notificationTicker.accessibleText)
+                                return;
+                            notificationDelegate.spoken = notificationTicker.accessibleText;
+                            notificationTicker.Accessible.announce(notificationTicker.accessibleText);
+                        }
                     }
                 }
             }

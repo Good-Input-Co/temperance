@@ -28,7 +28,7 @@ msgid "Dismiss"
 msgstr "Ignorer"
 
 #: qml/AlertBanners.qml
-msgid "Keep for review"
+msgid "Keep for later"
 msgstr "Garder pour plus tard"
 
 #: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
@@ -1131,3 +1131,52 @@ msgstr "Jusqu’à la déconnexion"
 #: src/keepawake.cpp
 msgid "Keep awake is on in Control Center"
 msgstr "« Rester éveillé » est activé dans le centre de contrôle"
+
+#: qml/AlertBanners.qml
+msgid "More"
+msgstr "Plus"
+
+#: qml/AlertBanners.qml
+msgctxt "@info one important notification behind the ones showing"
+msgid "Waiting"
+msgstr "En attente"
+
+#: qml/AlertBanners.qml
+#, kde-format
+msgid "%1 more waiting"
+msgid_plural "%1 more waiting"
+msgstr[0] "%1 autre en attente"
+msgstr[1] "%1 autres en attente"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info a notification that came less than a minute ago"
+msgid "Now"
+msgstr "Maintenant"
+
+#: qml/NotificationHistoryPage.qml
+#, kde-format
+msgctxt "@info how long ago a notification came"
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] "%1 min"
+msgstr[1] "%1 min"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info when a notification came"
+msgid "Yesterday"
+msgstr "Hier"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info:placeholder"
+msgid "Reply to %1"
+msgstr "Répondre à %1"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@action:button send the reply"
+msgid "Send"
+msgstr "Envoyer"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@action:button answer a message"
+msgid "Reply"
+msgstr "Répondre"
