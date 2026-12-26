@@ -145,6 +145,7 @@ plasma_add_applet(co.goodinput.temperance
         qml/PulseAnimation.qml
         qml/StatusColors.qml
         qml/KeyFace.qml
+        qml/QuietButton.qml
         qml/StatusMagnifier.qml
         qml/StatusClock.qml
         qml/StatusNotifierItem.qml
@@ -162,6 +163,7 @@ plasma_add_applet(co.goodinput.temperance
         qml/StatusIconButton.qml
         qml/StatusFace.qml
         qml/StatusGlyphs.js
+        qml/WaitingList.js
         qml/DisplayChoice.js
     RESOURCES
         main.xml
@@ -376,6 +378,13 @@ if(BUILD_TESTING)
     target_link_libraries(temperance-weather-contract-test PRIVATE Qt6::Core)
     add_test(NAME temperance_weather_contract COMMAND temperance-weather-contract-test)
     set_tests_properties(temperance_weather_contract PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 30)
+    add_executable(temperance-weather-reading-test tests/WeatherReadingTest.cpp)
+    target_link_libraries(temperance-weather-reading-test PRIVATE Qt6::Gui Qt6::Network Qt6::Qml)
+    target_compile_definitions(temperance-weather-reading-test PRIVATE
+        WEATHER_READING_QML="${CMAKE_CURRENT_SOURCE_DIR}/qml/WeatherReading.qml")
+    add_test(NAME temperance_weather_reading COMMAND temperance-weather-reading-test)
+    set_tests_properties(temperance_weather_reading PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
     add_executable(temperance-fan-curve-test tests/FanCurveTest.cpp)
     target_include_directories(temperance-fan-curve-test PRIVATE src)
     target_link_libraries(temperance-fan-curve-test PRIVATE Qt6::Core)
@@ -392,7 +401,7 @@ if(BUILD_TESTING)
     set_tests_properties(temperance_panel_load PROPERTIES TIMEOUT 30)
     add_executable(temperance-first-open-test tests/FirstOpenTest.cpp)
     target_link_libraries(temperance-first-open-test PRIVATE
-        Qt6::Widgets Qt6::Quick Qt6::Test KF6::ConfigGui Plasma::Plasma Plasma::PlasmaQuick KF6::Package)
+        Qt6::Widgets Qt6::Quick Qt6::Test Qt6::DBus KF6::ConfigGui Plasma::Plasma Plasma::PlasmaQuick KF6::Package)
     add_dependencies(temperance-first-open-test co.goodinput.temperance)
     foreach(page tray notifications control calendar)
         add_test(NAME temperance_first_open_${page}

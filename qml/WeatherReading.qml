@@ -6,11 +6,12 @@
 import QtQuick
 import org.kde.plasma.plasmoid
 
-// The temperature the weather icon shows. It reads Plasma's Weather widget,
-// and when that gives none and the online fallback is allowed, asks
-// Open-Meteo for the widget's place. The widget's live reading and its
-// station's coordinates are its own internals, which a Plasma release may
-// change; the place it is set to is its saved setting, so the fallback
+// The temperature the weather icon shows. It is Plasma's Weather widget's own
+// whenever that has one. Only when the widget has given none for a while, and
+// the online fallback is allowed, is Open-Meteo asked, about once an hour, for
+// the widget's place rounded to a tenth of a degree. The widget's live reading
+// and its station's coordinates are its own internals, which a Plasma release
+// may change; the place it is set to is its saved setting, so the fallback
 // still finds it then (tests/WeatherContractTest.cpp watches the rest).
 Item {
     id: reading
@@ -23,84 +24,131 @@ Item {
     required property string unit
     required property bool onlineFallback
 
-    property string current: ""
-    property bool pending: false
+    // Set by the tests, so that they ask nobody.
+    property string forecastAddress: "https://api.open-meteo.com/v1/forecast"
+    property string searchAddress: "https://geocoding-api.open-meteo.com/v1/search"
+    // How long the widget is given to find its own reading, at sign-in or
+    // after losing one, before anyone else is asked.
+    property int patience: 60000
+
+    // KUnitConversion's numbers, which the widget's units are.
+    readonly property int kelvin: 6000
+    readonly property int celsius: 6001
+    readonly property int fahrenheit: 6002
+    readonly property int widgetUnit: {
+        const set = applet ? Number(applet.displayTemperatureUnit) : NaN;
+        if (set === celsius || set === fahrenheit || set === kelvin) return set;
+        return Qt.locale().measurementSystem === Locale.ImperialUSSystem ? fahrenheit : celsius;
+    }
+
+    // In Celsius, NaN for none: the widget's own reading, its last one while
+    // it finds the next, and the online one.
+    readonly property real own: ownReading()
+    property real last: NaN
+    property real online: NaN
+    readonly property real shown: Number.isFinite(own) ? own : Number.isFinite(online) ? online : last
     readonly property string text: {
-        if (current) return current;
-        if (!applet) return "—°";
-        const observation = applet.fullRepresentationItem
-            ? applet.fullRepresentationItem.lastObservation : null;
-        const nativeTemperature = observation ? Number(observation.temperature) : NaN;
-        if (Number.isFinite(nativeTemperature)) return Math.round(nativeTemperature) + "°";
+        if (!Number.isFinite(shown)) return "—°";
+        const inFahrenheit = unit === "fahrenheit" || (unit === "weather" && widgetUnit === fahrenheit);
+        // Rounded a hair up, so that 72 °F read back from Celsius is still 72;
+        // never "-0".
+        return (Math.round((inFahrenheit ? shown * 9 / 5 + 32 : shown) + 1e-9) || 0) + "°";
+    }
+
+    function toCelsius(value, valueUnit) {
+        if (valueUnit === fahrenheit) return (value - 32) * 5 / 9;
+        if (valueUnit === kelvin) return value - 273.15;
+        return value;
+    }
+
+    // The widget's full view has the reading itself, but a widget in a tray
+    // that was never opened has no full view; its tooltip has it from the start.
+    function ownReading() {
+        if (!applet) return NaN;
+        const page = applet.fullRepresentationItem;
+        const measured = page && page.lastObservation ? page.lastObservation.temperature : undefined;
+        const measuredUnit = page && page.metaData ? Number(page.metaData.temperatureUnit) : NaN;
+        if (measured !== undefined && measured !== null && measured !== "" && Number.isFinite(Number(measured))
+                && [kelvin, celsius, fahrenheit].includes(measuredUnit))
+            return toCelsius(Number(measured), measuredUnit);
         const tooltip = String(applet.toolTipSubText || "").replace(/<[^>]*>/g, " ");
-        const match = tooltip.match(/-?[0-9]+(?:\.[0-9]+)?\s*°/);
-        return match ? match[0].replace(/\s+/g, "") : "—°";
+        const match = tooltip.match(/([-\u2212]?)([0-9]+(?:[.,][0-9]+)?)\s*(?:°\s*([CF])?|(K)\b)/);
+        if (!match) return NaN;
+        const value = Number(match[2].replace(",", ".")) * (match[1] ? -1 : 1);
+        return toCelsius(value, match[3] === "C" ? celsius : match[3] === "F" ? fahrenheit
+            : match[4] ? kelvin : widgetUnit);
     }
 
     // The place the Weather widget is set to: its saved setting first, then
     // the name its tooltip gives.
-    function placeName() {
+    readonly property string place: {
         const settings = applet && applet.Plasmoid ? applet.Plasmoid.configuration : null;
         const saved = settings ? String(settings.placeDisplayName || "").trim() : "";
-        return saved || String(applet.toolTipMainText || "").trim();
+        return saved || String(applet ? applet.toolTipMainText || "" : "").trim();
     }
+    // Where that name was found, kept so that it is sent only once.
+    property var found: null
 
-    function fetchCurrentTemperature(latitude, longitude) {
+    // Counts the places and settings asked about: an answer to an earlier one
+    // is dropped.
+    property int round: 0
+    property bool pending: false
+
+    function ask(address, answered) {
+        const asked = round;
         const request = new XMLHttpRequest();
         request.onreadystatechange = function() {
-            if (request.readyState !== XMLHttpRequest.DONE) return;
-            reading.pending = false;
-            if (request.status < 200 || request.status >= 300) return;
-            try {
-                const payload = JSON.parse(request.responseText);
-                const temperature = Number(payload.current.temperature_2m);
-                if (Number.isFinite(temperature)) reading.current = Math.round(temperature) + "°";
-            } catch (error) {
-                console.warn("Temperance: unable to parse current weather", error);
+            if (request.readyState !== XMLHttpRequest.DONE || asked !== reading.round) return;
+            let answer = null;
+            if (request.status >= 200 && request.status < 300) {
+                try {
+                    answer = JSON.parse(request.responseText);
+                } catch (error) {
+                    console.warn("Temperance: unable to parse the online weather", error);
+                }
             }
+            answered(answer);
         };
-        const apiTemperatureUnit = unit === "celsius" ? "celsius" : "fahrenheit";
-        request.open("GET", "https://api.open-meteo.com/v1/forecast?latitude="
-            + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude)
-            + "&current=temperature_2m&temperature_unit=" + apiTemperatureUnit, true);
+        request.open("GET", address, true);
         request.send();
     }
 
+    // A tenth of a degree is about 11 km (7 miles), as fine as the forecast's
+    // own squares; the place itself is never sent closer than that.
+    function rounded(degrees) {
+        return degrees.toFixed(1);
+    }
+
+    function fetchTemperature(latitude, longitude) {
+        ask(forecastAddress + "?latitude=" + rounded(latitude) + "&longitude=" + rounded(longitude)
+            + "&current=temperature_2m", function(answer) {
+            reading.pending = false;
+            const temperature = answer && answer.current ? answer.current.temperature_2m : null;
+            if (typeof temperature === "number") reading.online = temperature;
+        });
+    }
+
     function request() {
-        if (pending) return;
-        if (!applet) return;
-        const page = applet.fullRepresentationItem;
-        const observation = page ? page.lastObservation : null;
-        const nativeTemperature = observation ? Number(observation.temperature) : NaN;
-        if (unit === "weather" && Number.isFinite(nativeTemperature)) {
-            current = Math.round(nativeTemperature) + "°";
-            return;
-        }
-        if (!onlineFallback) return;
-
-        const station = page ? page.station : null;
-        const latitude = station ? Number(station.latitude) : NaN;
-        const longitude = station ? Number(station.longitude) : NaN;
-        pending = true;
+        if (pending || !onlineFallback || !applet || Number.isFinite(own)) return;
+        const station = applet.fullRepresentationItem ? applet.fullRepresentationItem.station : null;
+        const latitude = station ? parseFloat(station.latitude) : NaN;
+        const longitude = station ? parseFloat(station.longitude) : NaN;
         if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
-            fetchCurrentTemperature(latitude, longitude);
-            return;
+            pending = true;
+            fetchTemperature(latitude, longitude);
+        } else if (found) {
+            pending = true;
+            fetchTemperature(found.latitude, found.longitude);
+        } else if (place) {
+            // Without coordinates, the place the widget is set to is looked up
+            // by its name. The widget's coordinates come only from its full
+            // view, so this is the usual way on a second display. The place
+            // search knows towns, not the station names the widget saves
+            // ("Minneapolis, Crystal Airport, MN"), so when the whole name finds
+            // nothing its first part is tried, then that with the name's last part.
+            pending = true;
+            find(placeCandidates(place), 0);
         }
-
-        // Without coordinates, the place the widget is set to is resolved
-        // once, then the same lightweight current-temperature request is used.
-        // The widget's coordinates come only from its full view, which a
-        // Weather widget in a tray never opened has not made, so this is the
-        // usual way on a second display. The place search knows towns, not
-        // the station names the widget saves ("Minneapolis, Crystal Airport,
-        // MN"), so when the whole name finds nothing its first part is tried,
-        // then that with the name's last part.
-        const location = placeName();
-        if (!location) {
-            pending = false;
-            return;
-        }
-        geocode(placeCandidates(location), 0);
     }
 
     // The names to look the place up by, the widget's own first.
@@ -114,60 +162,61 @@ Item {
         return names.filter((name, index) => names.indexOf(name) === index);
     }
 
-    function geocode(names, index) {
+    function find(names, index) {
         if (index >= names.length) {
             pending = false;
             return;
         }
-        const search = new XMLHttpRequest();
-        search.onreadystatechange = function() {
-            if (search.readyState !== XMLHttpRequest.DONE) return;
-            if (search.status < 200 || search.status >= 300) {
+        ask(searchAddress + "?count=1&language=en&format=json&name=" + encodeURIComponent(names[index]), function(answer) {
+            if (!answer) {
                 reading.pending = false;
                 return;
             }
-            try {
-                const payload = JSON.parse(search.responseText);
-                const result = payload.results && payload.results.length ? payload.results[0] : null;
-                if (result) {
-                    reading.fetchCurrentTemperature(Number(result.latitude), Number(result.longitude));
-                    return;
-                }
-            } catch (error) {
-                console.warn("Temperance: unable to resolve weather location", error);
-                reading.pending = false;
+            const result = answer.results && answer.results.length ? answer.results[0] : null;
+            if (!result) {
+                reading.find(names, index + 1);
                 return;
             }
-            reading.geocode(names, index + 1);
-        };
-        search.open("GET", "https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name="
-            + encodeURIComponent(names[index]), true);
-        search.send();
+            reading.found = { "latitude": Number(result.latitude), "longitude": Number(result.longitude) };
+            reading.fetchTemperature(reading.found.latitude, reading.found.longitude);
+        });
     }
 
     function restart() {
-        current = "";
+        round += 1;
+        online = NaN;
         pending = false;
         attempts = 0;
-        Qt.callLater(request);
+        if (waiting.running) waiting.restart();
     }
-    onUnitChanged: restart()
     onOnlineFallbackChanged: restart()
+    onPlaceChanged: {
+        found = null;
+        last = NaN;
+        restart();
+    }
+    onOwnChanged: {
+        if (Number.isFinite(own)) {
+            last = own;
+            restart();
+        }
+    }
 
-    // Until a temperature arrives, ask again after 5 s, 30 s, 2 min and
-    // 10 min, then once an hour, the same as once one has arrived. Nothing runs without a
-    // weather widget, and a new widget or setting starts the steps over.
+    // While the widget has no reading, ask after a minute, then 2 and 10
+    // minutes later until a temperature arrives, then once an hour. Nothing
+    // runs while the widget has one, or without a widget.
     property int attempts: 0
-    readonly property var retryDelays: [5000, 5000, 30000, 120000, 600000, 3600000]
+    readonly property var retryDelays: [patience, patience * 2, patience * 10, patience * 60]
 
     Timer {
-        interval: reading.current ? 3600000
+        id: waiting
+        interval: Number.isFinite(reading.online) ? reading.patience * 60
             : reading.retryDelays[Math.min(reading.attempts, reading.retryDelays.length - 1)]
-        running: reading.active && !!reading.applet
+        running: reading.active && !!reading.applet && !Number.isFinite(reading.own)
         repeat: true
-        triggeredOnStart: true
         onRunningChanged: if (running) reading.attempts = 0
         onTriggered: {
+            reading.last = NaN;
             reading.attempts += 1;
             reading.request();
         }

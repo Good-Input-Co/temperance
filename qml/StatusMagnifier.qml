@@ -184,6 +184,8 @@ Item {
                 width: strip.status.unreadChipWidth * strip.chipScale
                 radius: height / 2
                 color: strip.status.unreadChipColor
+                border.width: strip.status.unreadRingWidth * strip.chipScale
+                border.color: strip.status.unreadRing
                 PlasmaComponents.Label {
                     anchors.centerIn: parent
                     text: strip.status.unreadText

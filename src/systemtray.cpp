@@ -54,6 +54,7 @@
 #include <QTimer>
 #include <qpa/qplatformscreen.h>
 
+#include <notificationmanager/notifications.h>
 #include <notificationmanager/server.h>
 #include <notificationmanager/settings.h>
 
@@ -535,6 +536,11 @@ void SystemTray::init()
     // notification service directly so the stock popup UI is never created.
     // Another notification daemon may hold the service already; the history
     // then says who shows notifications instead of staying silently empty.
+    // The list is there before the service is: the service is answered from the
+    // moment it is taken, and what came before the panel's own lists were made
+    // would be accepted and kept nowhere, as a notice at sign-in was.
+    QQmlParserStatus *notifications = new NotificationManager::Notifications(this);
+    notifications->componentComplete();
     if (!NotificationManager::Server::self().init()) {
         qCWarning(SYSTEM_TRAY) << "Another program holds the notification service;"
                                << "Temperance shows no notifications while it does";

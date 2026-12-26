@@ -169,7 +169,7 @@ those you flicked away but haven't seen in the history.
 | --- | --- |
 | Up to 99 | An 18 px circle |
 | Over 99 | "99+", 25 px long |
-| Color | Neutral gray, or the highlight color with `unreadInHighlight` on |
+| Color | Ringed and tinted in the highlight color. Neutral gray with `unreadInHighlight` off |
 
 The bell comes back when nothing is unread, and the two cross-fade. During Do Not
 Disturb the slashed bell shows and the chip doesn't.

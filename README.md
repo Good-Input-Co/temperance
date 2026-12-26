@@ -177,7 +177,7 @@ from **Add Widgets…**. To delete the download too, run `rm -rf ~/temperance`.
 
 The bar shows recent notifications, weather, battery, tray icons and the time, with the date if you like. Turn a part off and the others use its space.
 
-An app's notifications group together and keep the app's own actions, such as reply. Critical and selected system alerts show as larger banners, timed or kept until dismissed. The bell shows how many are waiting, or just the bell.
+An app's notifications group together and keep the app's own actions, such as reply. Critical and selected system alerts show as larger banners with the app's buttons, kept until answered unless you set a time. The bell shows how many are waiting, or just the bell.
 </details>
 
 <details>
@@ -199,7 +199,7 @@ An app's notifications group together and keep the app's own actions, such as re
 - **Appearance**: highlight color, width, clock, weather, notifications, important alerts and Control Center's buttons.
 - **Calendar**: linked calendars and their colors.
 
-The temperature comes from Plasma's Weather widget. Only when that has had none for a minute, and the online fallback is on, Temperance asks Open-Meteo about once an hour, sending the widget's place rounded to about 11 km (7 miles). Where the widget gives only a place's name, that name is sent once after sign-in to find it.
+The temperature comes from Plasma's Weather widget. If that has none for a minute and the online fallback is on, Temperance asks Open-Meteo about once an hour, sending the place rounded to about 11 km (7 miles). If the widget has only a place's name, it sends that once after sign-in.
 </details>
 
 ## For developers

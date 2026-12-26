@@ -237,10 +237,9 @@ Item {
             implicitHeight: page.levelHeight
             radius: height / 2
             color: "transparent"
-            border.width: accentSlider.visualFocus ? 1 : 0
-            border.color: tone.text
             KeyFace {
                 anchors.fill: parent
+                z: -1
                 colors: tone
                 kind: "sunk"
                 hovered: accentSlider.pressed || levelHover.hovered
@@ -250,6 +249,14 @@ Item {
                 height: parent.height
                 radius: height / 2
                 color: page.accentColor
+            }
+            // Over the level, so the keys' line goes all the way round.
+            Rectangle {
+                anchors.fill: parent
+                radius: height / 2
+                color: "transparent"
+                border.width: accentSlider.visualFocus ? 1 : 0
+                border.color: tone.text
             }
         }
         // No handle to see; at no width it leaves the whole pill to the level.
@@ -289,6 +296,7 @@ Item {
             border.color: tone.text
             KeyFace {
                 anchors.fill: parent
+                z: -1
                 colors: tone
                 hovered: iconHover.hovered
                 pressed: levelIcon.down
@@ -477,8 +485,11 @@ Item {
                 Layout.preferredHeight: controlGrid.tileHeight
                 radius: height / 2
                 color: "transparent"
+                border.width: activeFocus ? 1 : 0
+                border.color: tone.text
                 KeyFace {
                     anchors.fill: parent
+                    z: -1
                     colors: tone
                     hovered: performanceHover.hovered
                     pressed: performanceTap.pressed
@@ -599,6 +610,7 @@ Item {
                 // with its icon and state line in the Highlight.
                 KeyFace {
                     anchors.fill: parent
+                    z: -1
                     chosen: keepAwakeEntry.switchedOn
                     colors: tone
                     hovered: keepAwakeHover.hovered

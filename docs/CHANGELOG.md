@@ -4,11 +4,65 @@ What changed in each release, newest first.
 
 ## 1.2.0 to 1.2.2, and newer
 
+- **New:** an important notification shows its application's own buttons and stays
+  until you answer it. Before, it had only × and –, and left after 20 seconds. At
+  most two show at once, and one line counts the rest. A new one doesn't move the
+  others or take the keyboard. You can still set a time limit.
+- **New:** you can reply from the history if the application allows it. Cards show
+  the picture, icon and time, and open web and mail links. Answering or opening a
+  card removes it.
+- **Changed:** the history shows the newest three from each sender, up to twelve,
+  and a line that shows more. One noisy sender no longer fills the top. Important
+  notifications don't count toward the twelve.
+- **Changed:** weather goes online only if Plasma's Weather widget has had no
+  temperature for a minute, and sends the place rounded to about 11 km (7 miles).
+  Before, with a temperature unit set, it asked every hour and sent the exact place.
+- **Changed:** on a thin bar, the unread count is ringed and tinted in the highlight
+  color. You can set it back to gray.
+- **Changed:** Show more and Show less are plain words beside the buttons or under
+  the text.
+- **Fixed:** an important notification, or one with no time limit, always stays in
+  the history until you answer it. Those from scripts and system services were left
+  out, so the history could say "All caught up" too soon.
+- **Fixed:** notifications sent while the desktop starts are kept. A Status Bar on
+  a monitor you plug in later lists what already waits.
+- **Fixed:** buttons in the history work as long as the application runs, unless it
+  set a time limit. They used to stop after about three minutes.
+- **Fixed:** Temperance follows Plasma's settings for important notifications during
+  Do Not Disturb, and for showing one notification on mirrored displays.
+- **Fixed:** a banner's – and × no longer also open the notification, and both can
+  be seen in a light style.
+- **Fixed:** Esc closes the history after you dismiss or answer a card with a tap.
+- **Fixed:** the faint words in the settings' empty fields are readable on every
+  color scheme.
 - An app whose tray icon says it is larger than the picture it sent no longer
   closes the panels: the icon goes without that picture.
+- An important notification shows its application's own buttons and stays
+  until it is answered. It had only × and –, and left after 20 seconds. At most
+  two show at once, with the rest in one line, and a new one never moves those
+  up already or takes the keyboard. A banner lifetime can still be set.
+- An important notification, or one its sender gave no time limit, is always in
+  the history until it is answered. One sent by a script or a system service was
+  left out, so the history said "All caught up" while it still waited.
+- A notification sent as the desktop starts is kept. For about a second Status
+  took them before it had a history to keep them in. A Status Bar made later, as
+  for a monitor plugged in, lists what already waits.
+- One sender in a loop no longer fills the top of the history: the newest three
+  from each show, up to twelve in all, and a line counts the rest and shows more.
+  Important ones are not counted among those twelve.
+- The history's cards take a reply where the application allows it, show the
+  picture it sent, its icon and when it came, and open web and mail links in the message.
+  Answering or opening a card removes it.
+- Buttons in the history work for as long as the application runs, unless it
+  gave the notification a time. They went about three minutes after it came.
+- Plasma's settings for important notifications in do not disturb, and for
+  notifications with one picture on two displays, are followed.
+- A banner's – and × do only what they say. A tap on either also counted as a
+  tap on the banner, which opened its notification or the history. Both marks
+  can be seen in the light look.
+- Esc closes the history after a card was dismissed or answered with a tap.
 - The slim bar's unread count matches the badges in Shuffle's dock: the same
-  disc, and the same number, up to 99 and then 99+. It is a neutral gray; a
-  setting, off by default, gives it the highlight color it always had.
+  disc, and the same number, up to 99 and then 99+.
 - **Changed:** the bell keeps the color of the icons beside it. Under the pointer
   it grows a little, as they do.
 - **Changed:** tooltips are one size. One that would only repeat its button's

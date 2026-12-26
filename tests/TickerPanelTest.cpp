@@ -1028,15 +1028,17 @@ private Q_SLOTS:
     qInfo() << "T1_SLIM_CHIP" << chip->mapRectToItem(row, chip->boundingRect());
     QCOMPARE(chip->height(), 18.0);
     QCOMPARE(chip->width(), 18.0);
-    // Neutral until asked to wear the highlight.
-    const QColor neutral = chip->property("color").value<QColor>();
-    QCOMPARE(neutral, rightFace->property("unreadChipColor").value<QColor>());
-    QVERIFY(!rightFace->property("unreadHighlighted").toBool());
-    hint(rightFace, "plasmoid.configuration.unreadInHighlight", true);
-    if (rightFace->property("unreadHighlighted").toBool())
-      QTRY_VERIFY(chip->property("color").value<QColor>() != neutral);
+    // Ringed in the highlight, unless asked to be neutral.
+    const auto ring = [&] { return chip->property("border").value<QObject *>()->property("width").toReal(); };
+    const QColor worn = chip->property("color").value<QColor>();
+    QCOMPARE(worn, rightFace->property("unreadChipColor").value<QColor>());
+    QVERIFY(rightFace->property("unreadHighlighted").toBool());
+    QVERIFY(ring() > 0);
     hint(rightFace, "plasmoid.configuration.unreadInHighlight", false);
-    QTRY_COMPARE(chip->property("color").value<QColor>(), neutral);
+    QTRY_VERIFY(chip->property("color").value<QColor>() != worn);
+    QCOMPARE(ring(), 0.0);
+    hint(rightFace, "plasmoid.configuration.unreadInHighlight", true);
+    QTRY_COMPARE(chip->property("color").value<QColor>(), worn);
     QVERIFY(insideRow(chip));
     QVERIFY(count->parentItem()->opacity() < 0.01);
     QVERIFY(bellButton->property("text").toString().contains(QStringLiteral("Notifications")));

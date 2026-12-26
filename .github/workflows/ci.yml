@@ -43,7 +43,7 @@ jobs:
             kpackage libplasma plasma-workspace pulseaudio-qt libkscreen layer-shell-qt \
             powerdevil kdeclarative kcmutils kirigami ksvg breeze-icons kdeplasma-addons \
             ttf-dejavu noto-fonts
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Trust the checkout
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Run the repository checks
