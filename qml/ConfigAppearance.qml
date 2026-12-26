@@ -227,6 +227,7 @@ KCMUtils.ScrollViewKCM {
             Kirigami.FormData.label: i18n("Weather application:")
             text: page.cfg_weatherApplication
             placeholderText: i18n("Desktop entry name")
+            placeholderTextColor: Qt.alpha(Kirigami.Theme.textColor, 0.62)
             enabled: page.cfg_showWeather
             onEditingFinished: page.cfg_weatherApplication = text.trim()
             Accessible.description: i18n("Desktop entry name opened by the weather header button")
