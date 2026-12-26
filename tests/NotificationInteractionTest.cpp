@@ -3,6 +3,9 @@
 #include <algorithm>
 #include <functional>
 #include <QAbstractListModel>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include <QDBusConnection>
 #include <notification.h>
 #include <notifications.h>
@@ -715,6 +718,35 @@ private Q_SLOTS:
             model.insertAt(0, Fixture::entry(QStringLiteral("NBA"), QStringLiteral("Wild night"), 45)));
 #undef STEP
         item->setParentItem(nullptr);
+    }
+
+    // Clear beside "While you were focused" takes what came in then and
+    // leaves what stands under "Earlier", now under "Recent" and a Clear that
+    // takes them all.
+    void clearTakesWhatItStandsBeside() {
+        QFile source(QFileInfo(QStringLiteral(HISTORY_QML)).dir().filePath(QStringLiteral("main.qml")));
+        QVERIFY(source.open(QIODevice::ReadOnly));
+        const QString main = QString::fromUtf8(source.readAll());
+        const qsizetype start = main.indexOf(QStringLiteral("    function clearNotificationHistory() {"));
+        const qsizetype end = main.indexOf(QStringLiteral("\n    }\n"), start);
+        QVERIFY(start >= 0 && end > start);
+        QJSEngine engine;
+        const QJSValue result = engine.evaluate(QStringLiteral(
+            "(function() {"
+            "const still = { stop() {} };"
+            "let demoNotificationVisible, notificationSequenceActive, pendingNotificationCount, notificationAutoBatchSize,"
+            " notificationReviewComplete, notificationCopyActive, focusArrivals, rows;"
+            "const notificationBatchTimer = still, nextNotificationIntro = still;"
+            "const notificationRail = { notificationIntro: still, notificationReveal: still, notificationHide: still, notificationMessageLayer: {} };"
+            "const notificationHistory = { get count() { return rows.length; }, index: row => row, close: row => rows.splice(row, 1) };"
+            "const cameDuringFocus = (model, row) => !!focusArrivals && rows[row].startsWith('focus');"
+            "%1 }\n"
+            "const left = arrivals => { focusArrivals = arrivals; rows = ['focus 1', 'before 1', 'focus 2', 'before 2'];"
+            " clearNotificationHistory(); return rows.join(); };"
+            "const again = () => { clearNotificationHistory(); return rows.join(); };"
+            "return left({}) + '|' + focusArrivals + '|' + again() + '|' + left(null); })()").arg(main.mid(start, end - start)));
+        QVERIFY2(!result.isError(), qPrintable(result.toString()));
+        QCOMPARE(result.toString(), QStringLiteral("before 1,before 2|null||"));
     }
 
     // The same check through long runs of changes in random order, each run
