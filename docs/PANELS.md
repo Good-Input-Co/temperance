@@ -13,7 +13,7 @@ reply it can't read, Temperance works as on any panel.
 | [Clock width](#clock-extent) | `co.goodinput.ContextBar` | `/ContextBar` | `co.goodinput.ContextBar` | A bar that draws its own clock |
 | [Keep awake](#keep-awake) | `co.goodinput.Temperance` | `/KeepAwake` | `co.goodinput.Temperance.KeepAwake` | Temperance |
 | [Control Center](#control-centers-door) | `co.goodinput.Temperance` | `/ControlCenter` | `co.goodinput.Temperance.ControlCenter` | Temperance |
-| [Do Not Disturb](#split-rocks-core) | `io.github.carlsonjm.splitrock.Core` | `/Core` | `io.github.carlsonjm.SplitRock.Core` | Split Rock, the assistant app |
+| [Do Not Disturb](#split-rocks-core) | `io.github.carlsonjm.splitrock.Core` | `/Core` | `io.github.carlsonjm.SplitRock.Core` | Split Rock, which looks after the computer |
 
 Display names, such as `eDP-1`, are the ones the system uses. An empty name means
 the first bar, unless a table says otherwise.
@@ -83,10 +83,10 @@ The code is in `src/controlcenterdoor.h`.
 
 ### Split Rock's Core
 
-Core is the background program of Split Rock, the assistant app. When Do Not
-Disturb ends, Core shows once, in its island on the screen, how many notifications
-came in. Temperance calls these methods on Core only while Core is running, and
-never starts it.
+Core is the background program of Split Rock, which looks after the computer. When
+Do Not Disturb ends, Core shows once, in its island on the screen, how many
+notifications came in. Temperance calls these methods on Core only while Core is
+running, and never starts it.
 
 | Method | When Temperance calls it | What Core does |
 | --- | --- | --- |
@@ -169,7 +169,7 @@ those you flicked away but haven't seen in the history.
 | --- | --- |
 | Up to 99 | An 18 px circle |
 | Over 99 | "99+", 25 px long |
-| Color | Neutral grey, or the highlight color with `unreadInHighlight` on |
+| Color | Neutral gray, or the highlight color with `unreadInHighlight` on |
 
 The bell comes back when nothing is unread, and the two cross-fade. During Do Not
 Disturb the slashed bell shows and the chip doesn't.

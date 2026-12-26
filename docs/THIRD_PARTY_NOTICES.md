@@ -25,14 +25,15 @@ Licensed under the GNU General Public License version 3: see
 
 ## Open-Meteo
 
-When the optional online weather fallback is enabled, current temperature and
-geocoding data are requested from Open-Meteo. See https://open-meteo.com/ for
-service terms, data-source attribution, and privacy information.
+When the online weather fallback is on and Plasma's Weather widget has no
+temperature, Temperance asks Open-Meteo for it. If the widget gives only a
+place's name, Open-Meteo also finds the place. See https://open-meteo.com/ for
+its terms, the sources of its data and its privacy information.
 
 ## Z13GUI+
 
 The Performance page's power limit range, fan curve starting points and the
-way a dragged fan curve point moves its neighbours are adapted from Z13GUI+
+way a dragged fan curve point moves its neighbors are adapted from Z13GUI+
 (https://github.com/aic0d3r/z13gui-plus), a fork of z13gui
 (https://github.com/dahui/z13gui).
 

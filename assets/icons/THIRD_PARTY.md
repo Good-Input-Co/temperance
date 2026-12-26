@@ -27,4 +27,4 @@ licensed under the GNU General Public License version 3, in
 `suite/` holds marks from Good Input's own window set, not Lucide:
 `shuffle-expand` and `shuffle-make-smaller` grow and shrink the calendar. The
 set draws a direction as one chevron in a rounded 2.25 line; the same names
-mean the same action in every component.
+mean the same action in every Good Input app.

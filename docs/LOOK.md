@@ -39,7 +39,7 @@ Words used here:
 | Button beside a level | A raised circle as high as the level, with a 12 px icon |
 | Performance's sliders | A thin sunk track, a Highlight fill and a raised 16 px knob |
 | Performance's switches | Plasma's own |
-| Header buttons | Grey pills. Back and More are grey circles. Do not disturb is filled with the Highlight while on |
+| Header buttons | Gray pills. Back and More are gray circles. Do not disturb is filled with the Highlight while on |
 
 A page is as high as its content, up to the height of the screen. Notification
 cards, buttons and Control Center use the calendar's spacing and weights.

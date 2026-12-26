@@ -36,8 +36,8 @@ on its own; part of Shuffle for Plasma.
 </table>
 
 The pictures are from a Shuffle desktop, which draws its own clock. Elsewhere the
-clock is at Temperance's right end. Control Center's buttons look different now:
-one that's on is grey with a colored icon. **Cards** needs Kadunce, a separate app.
+clock is at Temperance's right end. Control Center's buttons have changed:
+one that's on is gray with a colored icon. **Cards** needs Kadunce, a separate app.
 
 ## Controls
 
@@ -93,9 +93,9 @@ Then run the quick start's first line, from `sudo pacman` to `noto-fonts`. It
 updates the computer and installs what the build needs. Type your password when
 asked, and answer `Y`.
 
-Restart if that updated `kwin`, `plasma-workspace` or the kernel (`linux` or
-`linux-cachyos`). Temperance is built for the versions you have
-installed, so those must be the ones running.
+Restart if that updated `kwin`, `plasma-workspace` or the kernel (`linux`, or
+`linux-cachyos` on CachyOS). Temperance is built for the versions you have
+installed, so those need to be the ones that are running.
 
 ### 2. Download
 
@@ -199,7 +199,7 @@ An app's notifications group together and keep the app's own actions, such as re
 - **Appearance**: highlight color, width, clock, weather, notifications, important alerts and Control Center's buttons.
 - **Calendar**: linked calendars and their colors.
 
-**What goes online:** linked calendars are read from the addresses you paste. With the online weather fallback on, Temperance sends your weather station's coordinates or place name to Open-Meteo every hour when Plasma's Weather widget has no temperature. Turn the fallback off to keep weather local.
+The temperature comes from Plasma's Weather widget. Only when that has had none for a minute, and the online fallback is on, Temperance asks Open-Meteo about once an hour, sending the widget's place rounded to about 11 km (7 miles). Where the widget gives only a place's name, that name is sent once after sign-in to find it.
 </details>
 
 ## For developers

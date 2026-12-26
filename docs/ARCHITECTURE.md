@@ -211,9 +211,8 @@ hide the error.
 
 ## Weather
 
-Weather starts off. When it's on, it reads Plasma's Weather widget every hour, and
-nothing runs without that widget. Open-Meteo, described in the README, is the only
-other provider.
+Weather starts off, and shows what Plasma's Weather widget reads; nothing runs
+without it. Open-Meteo (see README) is the only other provider.
 
 ## Licensing, packaging and checks
 
