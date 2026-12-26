@@ -51,6 +51,8 @@ int main(int argc, char **argv)
     require(main.contains(QStringLiteral("fullRepresentation: FullRepresentation")),
             "the Weather widget's full view is no longer FullRepresentation");
     require(full.contains(QStringLiteral("property var lastObservation")), "FullRepresentation no longer has lastObservation");
+    require(full.contains(QStringLiteral("property var metaData")), "FullRepresentation no longer has metaData, which holds its units");
+    require(main.contains(QStringLiteral("property int displayTemperatureUnit")), "the Weather widget no longer has displayTemperatureUnit");
     require(full.contains(QStringLiteral("property var station")), "FullRepresentation no longer has station");
     // Whether it has a forecast to show, which decides when Status covers
     // its no-forecast page with its own words (qml/ExpandedRepresentation.qml).

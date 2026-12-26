@@ -207,7 +207,7 @@ Control Center's header always shows Shut down and keeps Lock and Log out behind
 - **Appearance**: session controls, highlight color, width, notification and weather sections, the bell, temperature unit, weather app, clock and font, important alerts, popup pin, Control Center entries.
 - **Calendar**: linked calendars and their colors.
 
-With the online weather fallback on, Temperance sends the configured station coordinates or location name to Open-Meteo hourly when Plasma's Weather widget has no temperature. Turn it off to keep weather local.
+The temperature comes from Plasma's Weather widget. Only when that has had none for a minute, and the online fallback is on, Temperance asks Open-Meteo about once an hour, sending the widget's place rounded to about 11 km (7 miles). Where the widget gives only a place's name, that name is sent once after sign-in to find it.
 </details>
 
 ## For developers

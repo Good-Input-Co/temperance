@@ -377,6 +377,13 @@ if(BUILD_TESTING)
     target_link_libraries(temperance-weather-contract-test PRIVATE Qt6::Core)
     add_test(NAME temperance_weather_contract COMMAND temperance-weather-contract-test)
     set_tests_properties(temperance_weather_contract PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 30)
+    add_executable(temperance-weather-reading-test tests/WeatherReadingTest.cpp)
+    target_link_libraries(temperance-weather-reading-test PRIVATE Qt6::Gui Qt6::Network Qt6::Qml)
+    target_compile_definitions(temperance-weather-reading-test PRIVATE
+        WEATHER_READING_QML="${CMAKE_CURRENT_SOURCE_DIR}/qml/WeatherReading.qml")
+    add_test(NAME temperance_weather_reading COMMAND temperance-weather-reading-test)
+    set_tests_properties(temperance_weather_reading PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
     add_executable(temperance-fan-curve-test tests/FanCurveTest.cpp)
     target_include_directories(temperance-fan-curve-test PRIVATE src)
     target_link_libraries(temperance-fan-curve-test PRIVATE Qt6::Core)

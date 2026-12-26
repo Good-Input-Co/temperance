@@ -23,7 +23,7 @@ documents cite this one.
 | Escape, with a page open | Closes the page. |
 | Tap or click the pin in a page's header | Keeps the page open when focus leaves; shown only when turned on in settings. |
 | `Meta+Alt+P` | The keys go to the panels, one a press, marking their icon. |
-| Left, Right or Tab, on an icon | Moves on. |
+| Left, Right or Tab, on an icon | Moves along. |
 | Enter or Space, on an icon | Opens or closes its page. |
 | A notification arriving | Read once by a screen reader. |
 
