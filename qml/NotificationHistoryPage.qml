@@ -5,8 +5,10 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.kquickcontrolsaddons as KQuickAddons
 import org.kde.notificationmanager as NotificationManager
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.plasmoid
@@ -20,6 +22,15 @@ Item {
     }
 
     required property var notificationModel
+    // Notifications waiting for an answer that the history would leave out, their sender being
+    // one Plasma keeps out of it: a filter over every notification. They lead
+    // the history, so none is out of reach before it is answered.
+    property var unlistedModel: null
+    // How many more of them there are than it shows, and how to show some.
+    property int unlistedHidden: 0
+    property var showMoreUnlisted: () => {}
+    readonly property int notificationCount: (notificationModel ? notificationModel.count : 0)
+        + (unlistedModel ? unlistedModel.count : 0)
     required property var clearHistory
     required property var resolveApplicationIcon
     required property var launchApplication
@@ -30,6 +41,51 @@ Item {
     property var events: []
     property var dismissEvent: key => {}
     property var formatTime: value => value.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
+    // Anything can send a notification, so its links reach the web and mail
+    // alone, never a file or another program.
+    function opensLink(link) {
+        return /^(https?|mailto):/i.test(String(link));
+    }
+    // A card that leaves takes the pressed button, and the keys, with it. The
+    // page takes them back, so Esc still closes the bell.
+    readonly property Item keysHeldBy: page.Window.activeFocusItem
+    onKeysHeldByChanged: Qt.callLater(page.keepKeys)
+    function keepKeys() {
+        if (page.visible && page.Window.active
+                && (!page.keysHeldBy || page.keysHeldBy === page.Window.contentItem))
+            page.forceActiveFocus();
+    }
+    // The notification being replied to, by its id, and the words so far: kept
+    // here, so a card made again as others arrive keeps both.
+    property var replyingTo
+    property string replyDraft: ""
+
+    // When a card came, as people say it: now, minutes, the time today, then
+    // the day.
+    property date now: new Date()
+    Timer {
+        interval: 20000
+        repeat: true
+        running: page.visible
+        triggeredOnStart: true
+        onTriggered: page.now = new Date()
+    }
+    function arrivedAt(updated, created) {
+        return updated && updated.getTime && !isNaN(updated.getTime()) ? updated : created;
+    }
+    function whenText(value) {
+        if (!value || !value.getTime || isNaN(value.getTime())) return "";
+        const minutes = Math.floor((page.now.getTime() - value.getTime()) / 60000);
+        if (minutes < 1) return i18nc("@info a notification that came less than a minute ago", "Now");
+        if (minutes < 60) return i18ncp("@info how long ago a notification came", "%1 min", "%1 min", minutes);
+        const day = moment => new Date(moment.getFullYear(), moment.getMonth(), moment.getDate()).getTime();
+        const days = Math.round((day(page.now) - day(value)) / 86400000);
+        if (days === 0) return page.formatTime(value);
+        if (days === 1) return i18nc("@info when a notification came", "Yesterday");
+        return days < 7 ? value.toLocaleDateString(Qt.locale(), "dddd")
+            : value.toLocaleDateString(Qt.locale(), Locale.ShortFormat);
+    }
+
     // Whether Temperance holds the notification service, and else the
     // program that does, as "vendor name", or empty when it is not known.
     property bool serviceAvailable: true
@@ -48,8 +104,7 @@ Item {
     // focused", each marked, and the rest follow under "Earlier".
     property var focusArrivals: null
     property var cameDuringFocus: (model, modelIndex) => false
-    function arrival(row) {
-        const model = page.notificationModel;
+    function arrival(row, model = page.notificationModel) {
         return !!page.focusArrivals && !!model && page.cameDuringFocus(model, model.index(row, 0));
     }
     // The row "Earlier" stands above: the first one after the arrivals that
@@ -292,7 +347,7 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             Layout.topMargin: page.events.length > 0 ? page.surfaceSpacing - page.compactSpacing : 0
-            visible: page.notificationModel.count > 0 || page.demoNotificationVisible
+            visible: page.notificationCount > 0 || page.demoNotificationVisible
 
             PlasmaComponents.Label {
                 objectName: "notificationGroupLabel"
@@ -404,7 +459,7 @@ Item {
             Layout.preferredHeight: visible ? contentHeight : 0
             Layout.minimumHeight: 0
             Layout.fillHeight: true
-            visible: count > 0
+            visible: page.notificationCount > 0
             clip: true
             contentWidth: width
             contentHeight: historyColumn.height
@@ -418,13 +473,87 @@ Item {
                 // folds its own height away instead, and the rows below follow
                 // that height frame by frame.
 
+                Column {
+                    id: unlistedColumn
+                    objectName: "notificationUnlistedColumn"
+                    width: parent.width
+                    visible: unlistedRows.count > 0
+                    Repeater {
+                        id: unlistedRows
+                        model: page.unlistedModel
+                        delegate: historyRows.delegate
+                    }
+                    Item {
+                        width: parent.width
+                        height: moreWaiting.height + 8
+                        visible: page.unlistedHidden > 0
+                        NotificationActionPill {
+                            id: moreWaiting
+                            objectName: "notificationMoreWaiting"
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: i18np("%1 more waiting", "%1 more waiting", page.unlistedHidden)
+                            onClicked: page.showMoreUnlisted()
+                        }
+                    }
+                }
+
                 Repeater {
                     id: historyRows
                     model: page.notificationModel
 
                     delegate: Column {
                         id: historyItem
-                        objectName: "notificationRow" + index
+                        objectName: (unlisted ? "notificationUnlistedRow" : "notificationRow") + index
+                        // Which of the two lists this row is from, and where it
+                        // is asked to act: a filter passes that on to what it
+                        // filters.
+                        readonly property bool unlisted: parent === unlistedColumn
+                        readonly property var rows: unlisted ? page.unlistedModel : page.notificationModel
+                        readonly property var keeper: unlisted ? rows.sourceModel : rows
+                        function keeperIndex(row) {
+                            const found = rows.index(row, 0);
+                            return unlisted ? rows.mapToSource(found) : found;
+                        }
+                        // Answering or opening a notification ends it, unless its
+                        // application keeps it up itself.
+                        required property bool resident
+                        readonly property int answered: resident
+                            ? NotificationManager.Notifications.None : NotificationManager.Notifications.Close
+                        required property var created
+                        required property var updated
+                        // A picture the application sent, or the one image file
+                        // the notification is about, such as a screenshot. Only a
+                        // file here: a picture elsewhere would tell its server.
+                        required property var image
+                        required property var urls
+                        readonly property string pictureFile: {
+                            const only = urls && urls.length === 1 ? String(urls[0]) : "";
+                            return /^file:.*\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(only) ? only : "";
+                        }
+                        required property bool hasReplyAction
+                        required property string replyActionLabel
+                        required property string replyPlaceholderText
+                        required property string replySubmitButtonText
+                        readonly property var notificationId: {
+                            page.modelRevision;
+                            return rows ? rows.data(rows.index(index, 0), NotificationManager.Notifications.IdRole) : undefined;
+                        }
+                        readonly property bool replying: !isGroup && hasReplyAction
+                            && notificationId !== undefined && page.replyingTo === notificationId
+                        function startReply() {
+                            page.replyDraft = "";
+                            page.replyingTo = notificationId;
+                        }
+                        function sendReply() {
+                            const words = page.replyDraft.trim();
+                            if (words.length === 0) return;
+                            const row = keeperIndex(index);
+                            const then = answered;
+                            const from = keeper;
+                            page.replyingTo = undefined;
+                            page.replyDraft = "";
+                            from.reply(row, words, then);
+                        }
                         required property int index
                         required property bool isGroup
                         required property bool isInGroup
@@ -464,16 +593,17 @@ Item {
                         function openNotification() {
                             if (!canOpen) return;
                             if (hasDefaultAction) {
-                                page.notificationModel.invokeDefaultAction(
-                                    page.notificationModel.index(index, 0));
+                                keeper.invokeDefaultAction(keeperIndex(index), answered);
                             } else {
                                 page.launchApplication(desktopEntry);
+                                if (!resident) keeper.close(keeperIndex(index));
                             }
                         }
                         // Came in during the last Do Not Disturb, and the first of
                         // the rest, under "Earlier".
-                        readonly property bool arrived: !isGroup && page.arrival(index)
-                        readonly property bool startsEarlier: index === page.firstEarlierRow
+                        readonly property bool arrived: !isGroup
+                            && page.arrival(index, rows)
+                        readonly property bool startsEarlier: !unlisted && index === page.firstEarlierRow
                         // A row is its parts stacked, each where the one above ends:
                         // "Earlier" when it starts the older ones, then the app's
                         // heading or the card, then the 8 px between cards. Its height
@@ -491,13 +621,13 @@ Item {
                         property var leavingId
                         function dismiss() {
                             if (foldAway.running) return;
-                            const model = page.notificationModel;
+                            const model = historyItem.rows;
                             leavingId = model.data(model.index(index, 0), NotificationManager.Notifications.IdRole);
                             if (Kirigami.Units.longDuration > 0) foldAway.start();
                             else close();
                         }
                         function close() {
-                            const model = page.notificationModel;
+                            const model = historyItem.rows;
                             let row = index;
                             if (leavingId !== undefined
                                     && model.data(model.index(row, 0), NotificationManager.Notifications.IdRole) !== leavingId) {
@@ -509,7 +639,7 @@ Item {
                                     }
                                 }
                             }
-                            if (row >= 0) model.close(model.index(row, 0));
+                            if (row >= 0) keeper.close(keeperIndex(row));
                             // The row leaves the history as it closes, and its
                             // index with it. If it is still here, the close
                             // did not take, and the card unfolds again.
@@ -727,9 +857,21 @@ Item {
                                 spacing: 8
 
                                 Item {
-                                    // Group headings own the app identity, keeping child
-                                    // alerts aligned like pills beneath a Tray section.
+                                    // A card on its own wears its app's icon. Group
+                                    // headings own the app identity, keeping child alerts
+                                    // aligned like pills beneath a Tray section.
                                     Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+                                    Layout.alignment: Qt.AlignTop
+                                    implicitHeight: width
+                                    Kirigami.Icon {
+                                        objectName: "notificationIcon"
+                                        anchors.fill: parent
+                                        visible: historyItem.showsApplication
+                                        source: visible ? page.resolveApplicationIcon(
+                                            historyItem.applicationName,
+                                            historyItem.desktopEntry,
+                                            historyItem.applicationIconName) : ""
+                                    }
                                 }
 
                                 ColumnLayout {
@@ -746,6 +888,8 @@ Item {
                                         PlasmaComponents.Label {
                                             id: applicationLabel
                                             objectName: "notificationApplication"
+                                            Layout.alignment: summaryLabel.wrapped ? Qt.AlignTop : Qt.AlignVCenter
+                                            Layout.topMargin: summaryLabel.wrapped ? 1 : 0
                                             Layout.fillWidth: !historyItem.showsSummary
                                             Layout.maximumWidth: historyItem.showsSummary
                                                 ? Kirigami.Units.gridUnit * 8 : Number.POSITIVE_INFINITY
@@ -760,6 +904,8 @@ Item {
 
                                         PlasmaComponents.Label {
                                             objectName: "notificationHeaderSeparator"
+                                            Layout.alignment: summaryLabel.wrapped ? Qt.AlignTop : Qt.AlignVCenter
+                                            Layout.topMargin: summaryLabel.wrapped ? 1 : 0
                                             visible: historyItem.showsApplication && historyItem.showsSummary
                                             text: "·"
                                             opacity: 0.42
@@ -768,6 +914,9 @@ Item {
                                         PlasmaComponents.Label {
                                             id: summaryLabel
                                             objectName: "notificationSummary"
+                                            // A title on two lines keeps the rest beside
+                                            // its first.
+                                            readonly property bool wrapped: lineCount > 1
                                             Layout.fillWidth: true
                                             visible: historyItem.showsSummary
                                             text: historyItem.summary
@@ -775,26 +924,97 @@ Item {
                                             font.pixelSize: 16
                                             font.weight: Font.Medium
                                             wrapMode: Text.Wrap
-                                            maximumLineCount: historyItem.detailsExpanded ? 1000 : 1
+                                            maximumLineCount: historyItem.detailsExpanded ? 1000 : 2
                                             elide: historyItem.detailsExpanded
                                                 ? Text.ElideNone : Text.ElideRight
                                         }
+
+                                        PlasmaComponents.Label {
+                                            objectName: "notificationTime"
+                                            Layout.alignment: summaryLabel.wrapped ? Qt.AlignTop : Qt.AlignVCenter
+                                            Layout.topMargin: summaryLabel.wrapped ? 1 : 0
+                                            Layout.leftMargin: 8
+                                            visible: text.length > 0
+                                            textFormat: Text.PlainText
+                                            text: page.whenText(page.arrivedAt(historyItem.updated, historyItem.created))
+                                            font.pixelSize: 13
+                                            color: tone.secondaryText
+                                        }
                                     }
-                                    PlasmaComponents.Label {
-                                        id: bodyLabel
-                                        objectName: "notificationBody"
+                                    RowLayout {
                                         Layout.fillWidth: true
-                                        visible: text.length > 0 && text !== historyItem.summary
-                                        text: historyItem.body
-                                        // StyledText supports bounded lines/truncation;
-                                        // AutoText may choose RichText, which does not.
-                                        textFormat: Text.StyledText
-                                        font.pixelSize: 14
-                                        color: tone.secondaryText
-                                        wrapMode: Text.Wrap
-                                        maximumLineCount: historyItem.detailsExpanded ? 1000 : 2
-                                        elide: historyItem.detailsExpanded
-                                            ? Text.ElideNone : Text.ElideRight
+                                        visible: bodyLabel.shown || picture.shown
+                                        spacing: 12
+                                        PlasmaComponents.Label {
+                                            id: bodyLabel
+                                            objectName: "notificationBody"
+                                            Layout.fillWidth: true
+                                            Layout.alignment: Qt.AlignTop
+                                            readonly property bool shown: text.length > 0 && text !== historyItem.summary
+                                            visible: shown
+                                            text: historyItem.body
+                                            linkColor: tone.text
+                                            Accessible.name: text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
+                                            onLinkActivated: link => {
+                                                if (page.opensLink(link)) Qt.openUrlExternally(link);
+                                            }
+                                            HoverHandler {
+                                                enabled: page.opensLink(bodyLabel.hoveredLink)
+                                                cursorShape: Qt.PointingHandCursor
+                                            }
+                                            // StyledText supports bounded lines/truncation;
+                                            // AutoText may choose RichText, which does not.
+                                            textFormat: Text.StyledText
+                                            font.pixelSize: 14
+                                            color: tone.secondaryText
+                                            wrapMode: Text.Wrap
+                                            maximumLineCount: historyItem.detailsExpanded ? 1000 : 2
+                                            elide: historyItem.detailsExpanded
+                                                ? Text.ElideNone : Text.ElideRight
+                                        }
+                                        Item {
+                                            id: picture
+                                            objectName: "notificationPicture"
+                                            readonly property bool sent: !!historyItem.image
+                                            readonly property bool shown: !historyItem.isGroup
+                                                && (sent || fileImage.status === Image.Ready)
+                                            visible: shown
+                                            Layout.alignment: Qt.AlignTop | Qt.AlignRight
+                                            implicitWidth: 48
+                                            implicitHeight: 48
+                                            layer.enabled: shown
+                                            layer.smooth: true
+                                            layer.effect: MultiEffect {
+                                                maskEnabled: true
+                                                maskSource: pictureShape
+                                                maskThresholdMin: 0.5
+                                                maskSpreadAtMin: 1
+                                            }
+                                            KQuickAddons.QImageItem {
+                                                anchors.fill: parent
+                                                visible: picture.sent
+                                                smooth: true
+                                                fillMode: KQuickAddons.QImageItem.PreserveAspectCrop
+                                                image: historyItem.image
+                                            }
+                                            Image {
+                                                id: fileImage
+                                                anchors.fill: parent
+                                                visible: !picture.sent
+                                                asynchronous: true
+                                                fillMode: Image.PreserveAspectCrop
+                                                source: picture.sent || historyItem.isGroup ? "" : historyItem.pictureFile
+                                                sourceSize.height: 48 * Screen.devicePixelRatio
+                                            }
+                                        }
+                                        Rectangle {
+                                            id: pictureShape
+                                            visible: false
+                                            layer.enabled: picture.shown
+                                            width: 48
+                                            height: 48
+                                            radius: 8
+                                        }
                                     }
 
                                     PlasmaComponents.ToolButton {
@@ -829,17 +1049,80 @@ Item {
                                     Item {
                                         // At least the 44 px touch row; more when the
                                         // buttons wrap onto a second line.
-                                        implicitHeight: Math.max(44, actionFlow.childrenRect.height)
+                                        implicitHeight: historyItem.replying ? 44
+                                            : Math.max(44, actionFlow.implicitHeight)
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: implicitHeight
                                         Layout.minimumHeight: implicitHeight
                                         Layout.topMargin: 4
 
+                                        // The reply takes the buttons' place while it is
+                                        // written. Enter sends it and Esc puts them back.
+                                        RowLayout {
+                                            id: replyRow
+                                            anchors.fill: parent
+                                            visible: historyItem.replying
+                                            spacing: 8
+                                            onVisibleChanged: if (visible) replyField.begin()
+                                            PlasmaComponents.TextField {
+                                                id: replyField
+                                                objectName: "notificationReplyField"
+                                                Layout.fillWidth: true
+                                                Layout.preferredHeight: 40
+                                                leftPadding: 14
+                                                rightPadding: 14
+                                                font.pixelSize: 14
+                                                color: tone.text
+                                                placeholderTextColor: tone.faintText
+                                                placeholderText: historyItem.replyPlaceholderText
+                                                    || i18nc("@info:placeholder", "Reply to %1",
+                                                        historyItem.summary || historyItem.applicationName)
+                                                Accessible.name: placeholderText
+                                                function begin() {
+                                                    text = page.replyDraft;
+                                                    forceActiveFocus();
+                                                }
+                                                Component.onCompleted: if (historyItem.replying) begin()
+                                                onTextEdited: page.replyDraft = text
+                                                onAccepted: historyItem.sendReply()
+                                                Keys.onEscapePressed: page.replyingTo = undefined
+                                                background: Rectangle {
+                                                    radius: height / 2
+                                                    color: "transparent"
+                                                    border.width: replyField.activeFocus ? 1 : 0
+                                                    border.color: tone.text
+                                                    KeyFace {
+                                                        anchors.fill: parent
+                                                        z: -1
+                                                        colors: tone
+                                                        kind: "sunk"
+                                                    }
+                                                }
+                                            }
+                                            NotificationActionPill {
+                                                objectName: "notificationReplySend"
+                                                text: historyItem.replySubmitButtonText
+                                                    || i18nc("@action:button send the reply", "Send")
+                                                onClicked: historyItem.sendReply()
+                                            }
+                                        }
+
                                         Flow {
                                             id: actionFlow
                                             objectName: "notificationActionFlow"
-                                            anchors.fill: parent
+                                            anchors.left: parent.left
+                                            anchors.right: parent.right
+                                            anchors.top: parent.top
+                                            visible: !historyItem.replying
                                             spacing: 8
+                                            NotificationActionPill {
+                                                objectName: "notificationReply"
+                                                visible: historyItem.hasReplyAction
+                                                width: Math.min(implicitWidth, actionFlow.width)
+                                                text: historyItem.replyActionLabel
+                                                    || i18nc("@action:button answer a message", "Reply")
+                                                onClicked: historyItem.startReply()
+                                            }
                                             // These controls stack above the card's earlier
                                             // MouseArea and accept their own pointer/key input.
                                             Repeater {
@@ -849,9 +1132,9 @@ Item {
                                                     objectName: "notificationAction-" + modelData.name
                                                     width: Math.min(implicitWidth, actionFlow.width)
                                                     text: modelData.label
-                                                    onClicked: page.notificationModel.invokeAction(
-                                                        page.notificationModel.index(historyItem.index, 0),
-                                                        modelData.name)
+                                                    onClicked: historyItem.keeper.invokeAction(
+                                                        historyItem.keeperIndex(historyItem.index),
+                                                        modelData.name, historyItem.answered)
                                                 }
                                             }
                                             NotificationActionPill {
@@ -874,7 +1157,7 @@ Item {
         Item {
             Layout.fillWidth: true
             Layout.preferredHeight: Kirigami.Units.gridUnit * 10
-            visible: !page.serviceAvailable || (page.notificationModel.count === 0
+            visible: !page.serviceAvailable || (page.notificationCount === 0
                 && !page.demoNotificationVisible && page.events.length === 0)
 
             ColumnLayout {

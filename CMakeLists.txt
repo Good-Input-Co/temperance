@@ -162,6 +162,7 @@ plasma_add_applet(co.goodinput.temperance
         qml/StatusIconButton.qml
         qml/StatusFace.qml
         qml/StatusGlyphs.js
+        qml/WaitingList.js
         qml/DisplayChoice.js
     RESOURCES
         main.xml
@@ -392,7 +393,7 @@ if(BUILD_TESTING)
     set_tests_properties(temperance_panel_load PROPERTIES TIMEOUT 30)
     add_executable(temperance-first-open-test tests/FirstOpenTest.cpp)
     target_link_libraries(temperance-first-open-test PRIVATE
-        Qt6::Widgets Qt6::Quick Qt6::Test KF6::ConfigGui Plasma::Plasma Plasma::PlasmaQuick KF6::Package)
+        Qt6::Widgets Qt6::Quick Qt6::Test Qt6::DBus KF6::ConfigGui Plasma::Plasma Plasma::PlasmaQuick KF6::Package)
     add_dependencies(temperance-first-open-test co.goodinput.temperance)
     foreach(page tray notifications control calendar)
         add_test(NAME temperance_first_open_${page}

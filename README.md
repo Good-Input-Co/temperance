@@ -187,7 +187,7 @@ from **Add Widgets…**: **Digital Clock**. To delete the download too, run
 
 The bar shows recent notifications, weather, battery, tray entries, and the time over the optional date. If enabled, volume or brightness changes show briefly. Turned-off sections give their space to the rest.
 
-An app's notifications group together and keep the app's own actions, such as reply. Critical and selected system alerts show as larger banners, timed or kept until dismissed. The bell shows how many are waiting, or just the bell.
+An app's notifications group together and keep the app's own actions, such as reply. Critical and selected system alerts show as larger banners with the app's buttons, kept until answered unless you set a time. The bell shows how many are waiting, or just the bell.
 </details>
 
 <details>

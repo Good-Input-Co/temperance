@@ -19,6 +19,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.workspace.dbus as DBus
 import "StatusGlyphs.js" as StatusGlyphs
+import "WaitingList.js" as WaitingList
 
 ContainmentItem {
     id: root
@@ -128,6 +129,7 @@ ContainmentItem {
     readonly property alias organizedTrayModel: organizedTrayModel
     readonly property alias controlCenterModel: controlCenterModel
     readonly property alias notificationHistoryModel: groupedNotificationHistory
+    readonly property alias unlistedWaitingModel: unlistedWaiting
     property var appletsById: ({})
     readonly property bool previewMode: Qt.application.name === "plasmawindowed"
     // The color scheme's highlight, so Control Center, the bell and today in
@@ -210,7 +212,7 @@ ContainmentItem {
     readonly property bool timeEnabled: Plasmoid.configuration.showTime !== false
     readonly property bool dateEnabled: Plasmoid.configuration.showDate === true
     readonly property bool clockEnabled: timeEnabled || dateEnabled
-    // 0 keeps a banner until it is dismissed; it still has to arrive within
+    // 0 keeps a banner until it is answered or dismissed; it still has to arrive within
     // the default window to be shown, so old alerts never replay at login.
     readonly property bool priorityAlertsUntilDismissed:
         Number(Plasmoid.configuration.priorityAlertDuration) === 0
@@ -291,17 +293,79 @@ ContainmentItem {
             priorityNotificationKey(model, modelIndex)]);
     }
 
+    // One picture on two displays, as on a projector: Plasma's settings keep
+    // notifications off it unless told otherwise, and they wait in the bell.
+    readonly property bool screensMirrored: applicationRules.inhibitNotificationsWhenScreensMirrored
+        && applicationRules.screensMirrored
+    onScreensMirroredChanged: {
+        priorityNotifications.invalidateFilter();
+        railNotifications.invalidateFilter();
+        keptRailNotifications.invalidateFilter();
+        checkedNotifications.invalidateFilter();
+    }
+
+    // A notification with something to press keeps its buttons for as long as
+    // its application runs: Plasma's timer would take them off about three
+    // minutes in. One given a time by its application still goes with it, and a
+    // turn on the ticker still ends when the timer would have.
+    function canBeAnswered(model, modelIndex) {
+        const names = model.data(modelIndex, NotificationManager.Notifications.ActionNamesRole);
+        return Boolean(names && names.length > 0)
+            || Boolean(model.data(modelIndex, NotificationManager.Notifications.HasDefaultActionRole))
+            || Boolean(model.data(modelIndex, NotificationManager.Notifications.HasReplyActionRole));
+    }
+    function keepAnswerable(first, last) {
+        for (let row = first; row <= last; ++row) {
+            const idx = notificationHistory.index(row, 0);
+            if (Number(notificationHistory.data(idx, NotificationManager.Notifications.TimeoutRole)) < 0
+                    && !notificationHistory.data(idx, NotificationManager.Notifications.ExpiredRole)
+                    && canBeAnswered(notificationHistory, idx))
+                notificationHistory.stopTimeout(idx);
+        }
+    }
+    // Off the ticker and into the history. Telling the server so takes the
+    // buttons off, so one that can be answered is only marked.
+    function checkOff(modelIndex) {
+        if (canBeAnswered(notificationHistory, modelIndex))
+            notificationHistory.setData(modelIndex, true, NotificationManager.Notifications.ExpiredRole);
+        else
+            notificationHistory.expire(modelIndex);
+    }
+    function isPastItsTurn(model, modelIndex) {
+        if (model.data(modelIndex, NotificationManager.Notifications.ExpiredRole)) return true;
+        const timeout = Number(model.data(modelIndex, NotificationManager.Notifications.TimeoutRole));
+        if (timeout === 0) return false;
+        const occurred = model.data(modelIndex, NotificationManager.Notifications.UpdatedRole)
+            || model.data(modelIndex, NotificationManager.Notifications.CreatedRole);
+        const occurredMs = occurred && occurred.getTime ? occurred.getTime() : NaN;
+        return Number.isFinite(occurredMs)
+            && Date.now() - occurredMs >= 60000 + (timeout > 0 ? timeout : 120000);
+    }
+    Timer {
+        interval: 5000
+        repeat: true
+        running: railNotifications.count > 0
+        onTriggered: {
+            railNotifications.invalidateFilter();
+            checkedNotifications.invalidateFilter();
+        }
+    }
+
     // What each application may do, as Plasma's own notification settings
     // keep it: whether its notifications show, whether they show during do
     // not disturb, and whether they stay in the history. An application is
     // named by its desktop entry, a service by its notifyrc name.
+    // A sender with no desktop entry and nothing to configure is the one
+    // Plasma's settings call "@other" (Other Applications), and its rules are
+    // kept under that.
+    function notifierOf(model, modelIndex) {
+        return String(model.data(modelIndex, NotificationManager.Notifications.DesktopEntryRole) || "")
+            || (model.data(modelIndex, NotificationManager.Notifications.ConfigurableRole) ? "" : "@other");
+    }
     function notifierListed(model, modelIndex, applications, services) {
         const service = String(model.data(modelIndex,
             NotificationManager.Notifications.NotifyRcNameRole) || "");
-        // A sender with neither name is the one Plasma's settings call
-        // "@other" (Other Applications), and its rules are kept under that.
-        const application = String(model.data(modelIndex,
-            NotificationManager.Notifications.DesktopEntryRole) || "") || (service.length > 0 ? "" : "@other");
+        const application = notifierOf(model, modelIndex);
         return (application.length > 0 && applications.indexOf(application) >= 0)
             || (service.length > 0 && services.indexOf(service) >= 0);
     }
@@ -317,11 +381,39 @@ ContainmentItem {
         return !notifierListed(model, modelIndex, applicationRules.historyBlacklistedApplications,
             applicationRules.historyBlacklistedServices);
     }
+    function isImportant(model, modelIndex) {
+        return model.data(modelIndex, NotificationManager.Notifications.UrgencyRole)
+            === NotificationManager.Notifications.CriticalUrgency;
+    }
+    // Whether a notification waits for the person: an important one, or one
+    // given a time of 0, which is to say no end, by a sender with no name of
+    // its own to be left out by. An application left out of the history by
+    // name stays out.
+    function waitsForAnswer(model, modelIndex) {
+        return isImportant(model, modelIndex)
+            || (model.data(modelIndex, NotificationManager.Notifications.TimeoutRole) === 0
+                && notifierOf(model, modelIndex) === "@other");
+    }
+    // Whether the history lists a notification: its application's rule says,
+    // but one that waits is always listed until it is answered. Plasma keeps
+    // "@other" senders out unless told otherwise, and a script's warning is
+    // one of those.
+    function keptInHistory(model, modelIndex) {
+        return waitsForAnswer(model, modelIndex) || applicationKept(model, modelIndex);
+    }
     // Whether a notification is still to be read where it arrives, on the
     // ticker or as a banner, rather than only filed.
     function arrivesInView(model, modelIndex) {
         return applicationShows(model, modelIndex)
-            && ((!doNotDisturb && !addedDuringDoNotDisturb(model, modelIndex))
+            && ((!doNotDisturb && !screensMirrored && !addedDuringDoNotDisturb(model, modelIndex))
+                || applicationBreaksQuiet(model, modelIndex));
+    }
+    // Whether an important notification may have its banner now. Plasma's
+    // settings let them through do not disturb unless told otherwise.
+    function bannerAllowed(model, modelIndex) {
+        return applicationShows(model, modelIndex)
+            && ((!screensMirrored && !addedDuringDoNotDisturb(model, modelIndex))
+                || applicationRules.criticalPopupsInDoNotDisturbMode
                 || applicationBreaksQuiet(model, modelIndex));
     }
     // The applications allowed the sound a notification of theirs names.
@@ -341,10 +433,8 @@ ContainmentItem {
     }
 
     function isPriorityNotificationCandidate(model, modelIndex) {
-        const urgency = model.data(modelIndex,
-            NotificationManager.Notifications.UrgencyRole);
         // An action makes a message interactive, not urgent.
-        return urgency === NotificationManager.Notifications.CriticalUrgency
+        return isImportant(model, modelIndex)
             || isFreshLogoutCancellation(model, modelIndex);
     }
 
@@ -355,6 +445,7 @@ ContainmentItem {
         priorityNotifications.invalidateFilter();
         railNotifications.invalidateFilter();
         keptRailNotifications.invalidateFilter();
+        checkedNotifications.invalidateFilter();
     }
 
     implicitWidth: needsUpdate ? needsUpdateWidth : adaptiveWidth ? responsiveMeasuredWidth : compactWidth
@@ -692,7 +783,7 @@ ContainmentItem {
             notificationRail.notificationMessageLayer.x = 2;
             if (railNotifications.count > 0) {
                 const row = Math.min(notificationRail.liveNotificationView.currentIndex, railNotifications.count - 1);
-                notificationHistory.expire(railNotifications.mapToSource(railNotifications.index(row, 0)));
+                checkOff(railNotifications.mapToSource(railNotifications.index(row, 0)));
                 railNotifications.invalidateFilter();
                 keptRailNotifications.invalidateFilter();
                 checkedNotifications.invalidateFilter();
@@ -1243,14 +1334,24 @@ ContainmentItem {
             railNotifications.invalidateFilter();
             keptRailNotifications.invalidateFilter();
             checkedNotifications.invalidateFilter();
+            root.waitingChanged();
         }
     }
 
     Connections {
         target: notificationHistory
+        function onRowsRemoved() { root.waitingChanged(); }
+        function onModelReset() { root.waitingChanged(); }
+        function onDataChanged(topLeft, bottomRight) {
+            root.waitingChanged();
+            // An application replacing its notification starts its timer again.
+            if (root.notificationsEnabled) root.keepAnswerable(topLeft.row, bottomRight.row);
+        }
         function onRowsInserted(parent, first, last) {
+            root.waitingChanged();
             if (!root.notificationsEnabled)
                 return;
+            root.keepAnswerable(first, last);
             for (let row = first; row <= last; ++row) {
                 const idx = notificationHistory.index(row, 0);
                 if (!root.isFreshNotification(notificationHistory, idx))
@@ -1267,8 +1368,9 @@ ContainmentItem {
                     applicationRules.save();
                 }
                 // With a Status Bar on each display, only one plays the
-                // sound, so it is heard once.
-                if (Plasmoid.configuration.playNotificationSounds !== false
+                // sound, so it is heard once. One made later has not heard
+                // of what already waits, and says nothing of it.
+                if (root.notificationListMade && Plasmoid.configuration.playNotificationSounds !== false
                         && root.applicationSounds(notificationHistory, idx)
                         && root.arrivesInView(notificationHistory, idx)
                         && !applicationRules.notificationSoundsInhibited)
@@ -1281,7 +1383,13 @@ ContainmentItem {
         id: notificationHistory
         objectName: "temperance-notification-history"
         showExpired: true
-        showDismissed: true
+        // Set once the list is made: a list made while others already hold
+        // notifications starts out empty, until one of its filters changes.
+        showDismissed: false
+        Component.onCompleted: {
+            showDismissed = true;
+            root.notificationListMade = true;
+        }
         showAddedDuringInhibition: true
         showJobs: false
         showNotifications: !root.needsUpdate
@@ -1299,7 +1407,9 @@ ContainmentItem {
     NotificationManager.Notifications {
         id: groupedNotificationHistory
         showExpired: true
-        showDismissed: true
+        // As above, for what came before this list.
+        showDismissed: false
+        Component.onCompleted: showDismissed = true
         showAddedDuringInhibition: true
         showJobs: false
         showNotifications: !root.needsUpdate
@@ -1316,8 +1426,82 @@ ContainmentItem {
             | NotificationManager.Notifications.CriticalUrgency
     }
 
+    // Which of those that wait outside that list are shown, by key, and how
+    // many are not (WaitingList.js).
+    property bool notificationListMade: false
+    property var waitingShown: new Set()
+    property int waitingHidden: 0
+    property int waitingSteps: 0
+    onWaitingStepsChanged: waitingChanged()
+    function chooseWaiting() {
+        const entries = [];
+        for (let row = 0; row < notificationHistory.count; ++row) {
+            const idx = notificationHistory.index(row, 0);
+            if (waitsForAnswer(notificationHistory, idx) && !applicationKept(notificationHistory, idx))
+                entries.push({
+                    key: priorityNotificationKey(notificationHistory, idx),
+                    important: isImportant(notificationHistory, idx),
+                    sender: String(notificationHistory.data(idx,
+                        NotificationManager.Notifications.ApplicationNameRole) || "")
+                });
+        }
+        const chosen = WaitingList.choose(entries, waitingSteps);
+        waitingShown = chosen.shown;
+        waitingHidden = chosen.hidden;
+        unlistedWaiting.invalidateFilter();
+    }
+    // At once for one, and ten times a second at most for a flood.
+    function waitingChanged() {
+        if (waitingPause.running) waitingPause.again = true;
+        else {
+            waitingPause.start();
+            Qt.callLater(chooseWaiting);
+        }
+    }
+    Timer {
+        id: waitingPause
+        property bool again: false
+        interval: 100
+        onTriggered: {
+            if (!again) return;
+            again = false;
+            root.waitingChanged();
+        }
+    }
+
+    // The notifications waiting for an answer that list leaves out, for their
+    // senders' sake: the history shows them above it.
+    KItemModels.KSortFilterProxyModel {
+        id: unlistedWaiting
+        objectName: "temperance-unlisted-waiting"
+        filterRowCallback: (sourceRow, sourceParent) => {
+            const idx = sourceModel.index(sourceRow, 0, sourceParent);
+            return root.waitingShown.has(root.priorityNotificationKey(sourceModel, idx));
+        }
+        Component.onCompleted: {
+            sourceModel = notificationHistory;
+            root.waitingChanged();
+        }
+    }
+
+    // Whether a banner has an important notification up now.
+    function isBannerUp(model, modelIndex) {
+        return !model.data(modelIndex, NotificationManager.Notifications.ExpiredRole)
+            && bannerAllowed(model, modelIndex)
+            && !isPriorityNotificationMinimized(model, modelIndex)
+            && (isPriorityNotificationHeld(model, modelIndex) || isFreshNotification(model, modelIndex));
+    }
+    // An important notification that had its banner and is still unanswered.
+    function isPastItsBanner(model, modelIndex) {
+        return notificationsEnabled && Plasmoid.configuration.showPriorityBanners
+            && isImportant(model, modelIndex) && applicationShows(model, modelIndex)
+            && !isBannerUp(model, modelIndex);
+    }
+
     KItemModels.KSortFilterProxyModel {
         id: priorityNotifications
+        // A banner ending leaves its notification for the bell to mark.
+        onRowsRemoved: checkedNotifications.invalidateFilter()
         filterRowCallback: (sourceRow, sourceParent) => {
             if (!root.notificationsEnabled || !Plasmoid.configuration.showPriorityBanners)
                 return false;
@@ -1330,8 +1514,9 @@ ContainmentItem {
                 return true;
             const shown = root.isFreshNotification(sourceModel, idx)
                 && root.isPriorityNotificationCandidate(sourceModel, idx)
-                && root.applicationShows(sourceModel, idx);
-            if (shown && root.priorityAlertsUntilDismissed)
+                && root.bannerAllowed(sourceModel, idx);
+            // A canceled logout is only news, so it goes with its time.
+            if (shown && root.priorityAlertsUntilDismissed && root.isImportant(sourceModel, idx))
                 root.heldPriorityNotifications[root.priorityNotificationKey(sourceModel, idx)] = true;
             return shown;
         }
@@ -1362,7 +1547,7 @@ ContainmentItem {
                 && root.arrivesInView(sourceModel, idx)
                 && !root.isPriorityNotificationMinimized(sourceModel, idx)
                 && !root.isFiledQuietly(sourceModel, idx)
-                && !sourceModel.data(idx, NotificationManager.Notifications.ExpiredRole);
+                && !root.isPastItsTurn(sourceModel, idx);
         }
         Component.onCompleted: sourceModel = notificationHistory
     }
@@ -1373,14 +1558,15 @@ ContainmentItem {
         objectName: "temperance-kept-rail-notifications"
         filterRowCallback: (sourceRow, sourceParent) => {
             const idx = sourceModel.index(sourceRow, 0, sourceParent);
-            return root.applicationKept(sourceModel, idx);
+            return root.keptInHistory(sourceModel, idx);
         }
         Component.onCompleted: sourceModel = railNotifications
     }
 
     // Lines checked off the ticker that the history has not shown yet: the bell
     // keeps a ✓ for them until the history is opened. A transfer's end, filed
-    // without crossing the ticker, was never checked and raises none. What
+    // without crossing the ticker, was never checked and raises none. An
+    // important one whose banner was put away or ran out waits the same. What
     // arrived during do not disturb skipped the ticker, and the ✓ keeps it in
     // view.
     KItemModels.KSortFilterProxyModel {
@@ -1389,9 +1575,11 @@ ContainmentItem {
         filterRowCallback: (sourceRow, sourceParent) => {
             const idx = sourceModel.index(sourceRow, 0, sourceParent);
             return root.unreadInHistory(sourceModel, idx)
-                && (Boolean(sourceModel.data(idx, NotificationManager.Notifications.ExpiredRole))
-                    || root.addedDuringDoNotDisturb(sourceModel, idx))
-                && root.applicationKept(sourceModel, idx)
+                && (root.isPastItsTurn(sourceModel, idx)
+                    || root.screensMirrored
+                    || root.addedDuringDoNotDisturb(sourceModel, idx)
+                    || root.isPastItsBanner(sourceModel, idx))
+                && root.keptInHistory(sourceModel, idx)
                 && !root.isFiledQuietly(sourceModel, idx);
         }
         Component.onCompleted: sourceModel = notificationHistory
@@ -1490,7 +1678,7 @@ ContainmentItem {
 
     // Whether the history shows a notification at all.
     function listedInHistory(model, modelIndex) {
-        return applicationKept(model, modelIndex) && !isFiledQuietly(model, modelIndex);
+        return keptInHistory(model, modelIndex) && !isFiledQuietly(model, modelIndex);
     }
 
     // How many of what came in during the last Do Not Disturb the history
@@ -2023,6 +2211,7 @@ ContainmentItem {
             onVisibleChanged: {
                 if (!visible) {
                     expandedSync.restart();
+                    root.waitingSteps = 0;
                 } else {
                     root.refreshPopupHeightLimit();
                     requestActivate();
@@ -2047,7 +2236,6 @@ ContainmentItem {
         AlertBanners {
             id: criticalAlertPopup
             bar: root
-            tone: tone
             criticalPopupAnchor: criticalPopupAnchor
             notificationHistory: notificationHistory
             priorityNotifications: priorityNotifications

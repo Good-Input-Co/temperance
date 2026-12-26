@@ -6,6 +6,30 @@ This file records user-visible changes.
 
 - An app whose tray icon says it is larger than the picture it sent no longer
   closes the panels: the icon goes without that picture.
+- An important notification shows its application's own buttons and stays
+  until it is answered. It had only × and –, and left after 20 seconds. At most
+  two show at once, with the rest in one line, and a new one never moves those
+  up already or takes the keyboard. A banner lifetime can still be set.
+- An important notification, or one its sender gave no time limit, is always in
+  the history until it is answered. One sent by a script or a system service was
+  left out, so the history said "All caught up" while it still waited.
+- A notification sent as the desktop starts is kept. For about a second Status
+  took them before it had a history to keep them in. A Status Bar made later, as
+  for a monitor plugged in, lists what already waits.
+- One sender in a loop no longer fills the top of the history: the newest three
+  from each show, up to twelve in all, and a line counts the rest and shows more.
+  Important ones are not counted among those twelve.
+- The history's cards take a reply where the application allows it, show the
+  picture it sent, its icon and when it came, and open web and mail links in the message.
+  Answering or opening a card removes it.
+- Buttons in the history work for as long as the application runs, unless it
+  gave the notification a time. They went about three minutes after it came.
+- Plasma's settings for important notifications in do not disturb, and for
+  notifications with one picture on two displays, are followed.
+- A banner's – and × do only what they say. A tap on either also counted as a
+  tap on the banner, which opened its notification or the history. Both marks
+  can be seen in the light look.
+- Esc closes the history after a card was dismissed or answered with a tap.
 - The slim bar's unread count matches the badges in Shuffle's dock: the same
   disc, and the same number, up to 99 and then 99+. It is a neutral grey; a
   setting, off by default, gives it the highlight color it always had.
