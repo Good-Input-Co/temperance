@@ -10,6 +10,7 @@ python3 "${project_root}/tests/verify-public.py"
 python3 "${project_root}/tests/verify-plain-text.py"
 python3 "${project_root}/tests/verify-mouse.py"
 python3 "${project_root}/tools/messages.py"
+python3 "${project_root}/tools/word_places.py"
 bash "${project_root}/tools/upstream.sh" check
 bash "${project_root}/tools/shared.sh" check
 bash "${project_root}/tests/verify-installer.sh"
