@@ -22,7 +22,7 @@ Item {
     }
 
     // Nothing to list, and the words that stand there instead.
-    readonly property bool empty: !page.serviceAvailable || (page.notificationModel.count === 0
+    readonly property bool empty: !page.serviceAvailable || (page.notificationCount === 0
         && !page.demoNotificationVisible && page.events.length === 0)
     readonly property string emptyTitle: page.serviceAvailable ? i18n("All caught up")
         : i18n("Notifications aren't available")

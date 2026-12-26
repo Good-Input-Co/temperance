@@ -4,6 +4,10 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- Weather asks an online service only when Plasma's Weather widget has had no
+  temperature for a minute, and sends the place rounded to about 11 km (7 miles).
+  With a temperature unit set, it asked every hour though the widget had one, and sent
+  the exact place.
 - The faint words in the settings' empty fields read clearly on every colour
   scheme.
 - An app whose tray icon says it is larger than the picture it sent no longer
