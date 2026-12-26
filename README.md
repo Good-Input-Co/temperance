@@ -15,14 +15,14 @@ Digital Clock. Made for touch, and it works with a mouse too.
   <a href="https://shuffleplasma.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-shuffle-dark.png"><img src="assets/readme/pill-shuffle-light.png" alt="Shuffle for Plasma" width="189"></picture></a>
 </p>
 
-Free and open source, for KDE Plasma 6.7 or newer. Tested on Plasma 6.8.3. Works
-on its own; part of Shuffle for Plasma.
+Free and open source, for KDE Plasma 6.7 or newer. Tested on every Plasma
+release since 6.7. Works on its own; part of Shuffle for Plasma.
 
 ## What you get
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="assets/readme/features/notifications-bar.jpg" alt="One line in the bar reading &quot;Recordbox, New album added: Road Trip&quot;, beside a count of 2"><br><b>Notifications &amp; Events</b><br>A new notification shows as a line in the bar, as here. Tap the bell, or its count, for the full list and today's events.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/notifications-bar.jpg" alt="One line in the bar reading &quot;Recordbox, New album added: Road Trip&quot;, beside a count of 2"><br><b>Notifications &amp; Events</b><br>A new notification shows as a line in the bar. Tap the bell, or its count, for the full list and today's events.</td>
     <td width="50%" valign="top"><img src="assets/readme/features/control-bar.jpg" alt="Control Center with volume and brightness levels above buttons for Networks, Bluetooth, Cards, KDE Connect, Keyboard and Keep awake"><br><b>Control Center</b><br>Volume, brightness, networks, Bluetooth and Keep awake, with power buttons at the top. You choose which buttons show.</td>
   </tr>
   <tr>
@@ -217,7 +217,7 @@ quick start lists the packages.
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build
-tests/verify.sh                 # every check, before you propose a change
+tests/verify.sh                 # every check, before a change
 ./packaging/build-release.sh    # the release archive
 ```
 
