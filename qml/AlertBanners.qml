@@ -317,6 +317,9 @@ PlasmaCore.Dialog {
                 arming.restart();
             }
             onYChanged: if (visible) rearm()
+            // An application can change its answers while a finger is on the way.
+            readonly property string pressable: JSON.stringify([answers, hasDefaultAction])
+            onPressableChanged: rearm()
             Component.onCompleted: rearm()
 
             width: bannerStack.width

@@ -412,6 +412,27 @@ private Q_SLOTS:
         item->setParentItem(nullptr);
     }
 
+    // A notification can come from anything: only web and mail links open.
+    void linksReachTheWebAlone() {
+        QQmlEngine engine;
+        engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+        HistoryFixture model;
+        QQmlComponent component(&engine, QUrl::fromLocalFile(QStringLiteral(HISTORY_QML)));
+        QScopedPointer<QObject> page(createHistoryPage(engine, component, model, 600));
+        QVERIFY2(page, qPrintable(component.errorString()));
+        const auto opens = [&](const char *link) {
+            QVariant result;
+            QMetaObject::invokeMethod(page.data(), "opensLink", Q_RETURN_ARG(QVariant, result),
+                Q_ARG(QVariant, QString::fromLatin1(link)));
+            return result.toBool();
+        };
+        QVERIFY(opens("https://example.org/map"));
+        QVERIFY(opens("HTTP://example.org"));
+        QVERIFY(opens("mailto:maple@example.org"));
+        for (const char *link : {"file:///etc/passwd", "/etc/passwd", "ssh://example.org", "javascript:https://x", ""})
+            QVERIFY2(!opens(link), link);
+    }
+
     // Dismissing a card takes the pressed button away; the page keeps the
     // keys, so Esc still closes the bell.
     void keysStayAfterDismissing() {

@@ -38,6 +38,11 @@ Item {
     property var events: []
     property var dismissEvent: key => {}
     property var formatTime: value => value.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
+    // Anything can send a notification, so its links reach the web and mail
+    // alone, never a file or another program.
+    function opensLink(link) {
+        return /^(https?|mailto):/i.test(String(link));
+    }
     // A card that leaves takes the pressed button, and the keys, with it. The
     // page takes them back, so Esc still closes the bell.
     readonly property Item keysHeldBy: page.Window.activeFocusItem
@@ -935,9 +940,11 @@ Item {
                                             text: historyItem.body
                                             linkColor: tone.text
                                             Accessible.name: text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
-                                            onLinkActivated: link => Qt.openUrlExternally(link)
+                                            onLinkActivated: link => {
+                                                if (page.opensLink(link)) Qt.openUrlExternally(link);
+                                            }
                                             HoverHandler {
-                                                enabled: bodyLabel.hoveredLink.length > 0
+                                                enabled: page.opensLink(bodyLabel.hoveredLink)
                                                 cursorShape: Qt.PointingHandCursor
                                             }
                                             // StyledText supports bounded lines/truncation;

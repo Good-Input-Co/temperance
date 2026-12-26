@@ -14,7 +14,7 @@ This file records user-visible changes.
   sent by a script or a system service was left out, so the history said "All
   caught up" after its banner had gone.
 - The history's cards take a reply where the application allows it, show the
-  picture it sent, its icon and when it came, and open links in the message.
+  picture it sent, its icon and when it came, and open web and mail links in the message.
   Answering or opening a card removes it.
 - Buttons in the history work for as long as the application runs, unless it
   gave the notification a time. They went about three minutes after it came.
