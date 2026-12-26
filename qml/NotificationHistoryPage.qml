@@ -26,6 +26,9 @@ Item {
     // one Plasma keeps out of it: a filter over every notification. They lead
     // the history, so none is out of reach before it is answered.
     property var unlistedModel: null
+    // How many more of them there are than it shows, and how to show some.
+    property int unlistedHidden: 0
+    property var showMoreUnlisted: () => {}
     readonly property int notificationCount: (notificationModel ? notificationModel.count : 0)
         + (unlistedModel ? unlistedModel.count : 0)
     required property var clearHistory
@@ -479,6 +482,18 @@ Item {
                         id: unlistedRows
                         model: page.unlistedModel
                         delegate: historyRows.delegate
+                    }
+                    Item {
+                        width: parent.width
+                        height: moreWaiting.height + 8
+                        visible: page.unlistedHidden > 0
+                        NotificationActionPill {
+                            id: moreWaiting
+                            objectName: "notificationMoreWaiting"
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: i18np("%1 more waiting", "%1 more waiting", page.unlistedHidden)
+                            onClicked: page.showMoreUnlisted()
+                        }
                     }
                 }
 

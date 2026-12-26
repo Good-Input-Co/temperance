@@ -19,6 +19,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.workspace.dbus as DBus
 import "StatusGlyphs.js" as StatusGlyphs
+import "WaitingList.js" as WaitingList
 
 ContainmentItem {
     id: root
@@ -354,15 +355,17 @@ ContainmentItem {
     // keep it: whether its notifications show, whether they show during do
     // not disturb, and whether they stay in the history. An application is
     // named by its desktop entry, a service by its notifyrc name.
+    // A sender with no desktop entry and nothing to configure is the one
+    // Plasma's settings call "@other" (Other Applications), and its rules are
+    // kept under that.
+    function notifierOf(model, modelIndex) {
+        return String(model.data(modelIndex, NotificationManager.Notifications.DesktopEntryRole) || "")
+            || (model.data(modelIndex, NotificationManager.Notifications.ConfigurableRole) ? "" : "@other");
+    }
     function notifierListed(model, modelIndex, applications, services) {
         const service = String(model.data(modelIndex,
             NotificationManager.Notifications.NotifyRcNameRole) || "");
-        // A sender with no desktop entry and nothing to configure is the one
-        // Plasma's settings call "@other" (Other Applications), and its rules
-        // are kept under that.
-        const application = String(model.data(modelIndex,
-            NotificationManager.Notifications.DesktopEntryRole) || "")
-            || (model.data(modelIndex, NotificationManager.Notifications.ConfigurableRole) ? "" : "@other");
+        const application = notifierOf(model, modelIndex);
         return (application.length > 0 && applications.indexOf(application) >= 0)
             || (service.length > 0 && services.indexOf(service) >= 0);
     }
@@ -383,10 +386,13 @@ ContainmentItem {
             === NotificationManager.Notifications.CriticalUrgency;
     }
     // Whether a notification waits for the person: an important one, or one
-    // whose application gave it a time of 0, which is to say no end.
+    // given a time of 0, which is to say no end, by a sender with no name of
+    // its own to be left out by. An application left out of the history by
+    // name stays out.
     function waitsForAnswer(model, modelIndex) {
         return isImportant(model, modelIndex)
-            || model.data(modelIndex, NotificationManager.Notifications.TimeoutRole) === 0;
+            || (model.data(modelIndex, NotificationManager.Notifications.TimeoutRole) === 0
+                && notifierOf(model, modelIndex) === "@other");
     }
     // Whether the history lists a notification: its application's rule says,
     // but one that waits is always listed until it is answered. Plasma keeps
@@ -1328,17 +1334,21 @@ ContainmentItem {
             railNotifications.invalidateFilter();
             keptRailNotifications.invalidateFilter();
             checkedNotifications.invalidateFilter();
-            unlistedWaiting.invalidateFilter();
+            root.waitingChanged();
         }
     }
 
     Connections {
         target: notificationHistory
+        function onRowsRemoved() { root.waitingChanged(); }
+        function onModelReset() { root.waitingChanged(); }
         function onDataChanged(topLeft, bottomRight) {
+            root.waitingChanged();
             // An application replacing its notification starts its timer again.
             if (root.notificationsEnabled) root.keepAnswerable(topLeft.row, bottomRight.row);
         }
         function onRowsInserted(parent, first, last) {
+            root.waitingChanged();
             if (!root.notificationsEnabled)
                 return;
             root.keepAnswerable(first, last);
@@ -1358,8 +1368,9 @@ ContainmentItem {
                     applicationRules.save();
                 }
                 // With a Status Bar on each display, only one plays the
-                // sound, so it is heard once.
-                if (Plasmoid.configuration.playNotificationSounds !== false
+                // sound, so it is heard once. One made later has not heard
+                // of what already waits, and says nothing of it.
+                if (root.notificationListMade && Plasmoid.configuration.playNotificationSounds !== false
                         && root.applicationSounds(notificationHistory, idx)
                         && root.arrivesInView(notificationHistory, idx)
                         && !applicationRules.notificationSoundsInhibited)
@@ -1375,7 +1386,10 @@ ContainmentItem {
         // Set once the list is made: a list made while others already hold
         // notifications starts out empty, until one of its filters changes.
         showDismissed: false
-        Component.onCompleted: showDismissed = true
+        Component.onCompleted: {
+            showDismissed = true;
+            root.notificationListMade = true;
+        }
         showAddedDuringInhibition: true
         showJobs: false
         showNotifications: !root.needsUpdate
@@ -1412,16 +1426,61 @@ ContainmentItem {
             | NotificationManager.Notifications.CriticalUrgency
     }
 
-    // The notifications waiting for an answer that list leaves out, for their senders'
-    // sake: the history shows them above it.
+    // Which of those that wait outside that list are shown, by key, and how
+    // many are not (WaitingList.js).
+    property bool notificationListMade: false
+    property var waitingShown: new Set()
+    property int waitingHidden: 0
+    property int waitingSteps: 0
+    onWaitingStepsChanged: waitingChanged()
+    function chooseWaiting() {
+        const entries = [];
+        for (let row = 0; row < notificationHistory.count; ++row) {
+            const idx = notificationHistory.index(row, 0);
+            if (waitsForAnswer(notificationHistory, idx) && !applicationKept(notificationHistory, idx))
+                entries.push({
+                    key: priorityNotificationKey(notificationHistory, idx),
+                    sender: String(notificationHistory.data(idx,
+                        NotificationManager.Notifications.ApplicationNameRole) || "")
+                });
+        }
+        const chosen = WaitingList.choose(entries, waitingSteps);
+        waitingShown = chosen.shown;
+        waitingHidden = chosen.hidden;
+        unlistedWaiting.invalidateFilter();
+    }
+    // At once for one, and ten times a second at most for a flood.
+    function waitingChanged() {
+        if (waitingPause.running) waitingPause.again = true;
+        else {
+            waitingPause.start();
+            Qt.callLater(chooseWaiting);
+        }
+    }
+    Timer {
+        id: waitingPause
+        property bool again: false
+        interval: 100
+        onTriggered: {
+            if (!again) return;
+            again = false;
+            root.waitingChanged();
+        }
+    }
+
+    // The notifications waiting for an answer that list leaves out, for their
+    // senders' sake: the history shows them above it.
     KItemModels.KSortFilterProxyModel {
         id: unlistedWaiting
         objectName: "temperance-unlisted-waiting"
         filterRowCallback: (sourceRow, sourceParent) => {
             const idx = sourceModel.index(sourceRow, 0, sourceParent);
-            return root.waitsForAnswer(sourceModel, idx) && !root.applicationKept(sourceModel, idx);
+            return root.waitingShown.has(root.priorityNotificationKey(sourceModel, idx));
         }
-        Component.onCompleted: sourceModel = notificationHistory
+        Component.onCompleted: {
+            sourceModel = notificationHistory;
+            root.waitingChanged();
+        }
     }
 
     // Whether a banner has an important notification up now.
@@ -2151,6 +2210,7 @@ ContainmentItem {
             onVisibleChanged: {
                 if (!visible) {
                     expandedSync.restart();
+                    root.waitingSteps = 0;
                 } else {
                     root.refreshPopupHeightLimit();
                     requestActivate();

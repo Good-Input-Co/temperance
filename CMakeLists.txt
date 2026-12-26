@@ -162,6 +162,7 @@ plasma_add_applet(co.goodinput.temperance
         qml/StatusIconButton.qml
         qml/StatusFace.qml
         qml/StatusGlyphs.js
+        qml/WaitingList.js
         qml/DisplayChoice.js
     RESOURCES
         main.xml

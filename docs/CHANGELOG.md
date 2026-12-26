@@ -16,6 +16,8 @@ This file records user-visible changes.
 - A notification sent as the desktop starts is kept. For about a second Status
   took them before it had a history to keep them in. A Status Bar made later, as
   for a monitor plugged in, lists what already waits.
+- One sender in a loop no longer fills the top of the history: the newest three
+  from each show, up to twelve in all, and a line counts the rest and shows more.
 - The history's cards take a reply where the application allows it, show the
   picture it sent, its icon and when it came, and open web and mail links in the message.
   Answering or opening a card removes it.

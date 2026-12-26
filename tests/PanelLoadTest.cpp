@@ -137,7 +137,7 @@ int main(int argc, char **argv)
     // ticker, one allowed through do not disturb still does, and the sound
     // is only for the applications named.
     QString ruleFunctions;
-    for (const auto &name : {"notifierListed", "applicationShows", "applicationBreaksQuiet", "applicationKept",
+    for (const auto &name : {"notifierOf", "notifierListed", "applicationShows", "applicationBreaksQuiet", "applicationKept",
                              "isImportant", "waitsForAnswer", "keptInHistory", "arrivesInView", "bannerAllowed", "isPastItsTurn", "applicationSounds", "addedDuringDoNotDisturb"}) {
         const auto begin = qml.indexOf(QStringLiteral("function ") + QString::fromLatin1(name) + QStringLiteral("("));
         const auto finish = qml.indexOf(QStringLiteral("\n    }"), begin);
@@ -165,10 +165,11 @@ int main(int argc, char **argv)
             // The history lists an important one whoever sent it.
             if (keptInHistory(model({5: 1}), 0) || !keptInHistory(model({5: 2}), 0)
                 || !keptInHistory(model({1: 'chat', 5: 2}), 0)) throw 'important kept';
-            // So is one sent to stay, by a system service with no application
-            // named; one with a time of its own, or Plasma's, is not.
+            // So is one sent to stay by a system service with no application
+            // named; not one with a time of its own, or Plasma's, and not one
+            // from an application left out by name.
             if (!keptInHistory(model({5: 1, 7: 0}), 0) || keptInHistory(model({5: 1, 7: 5000}), 0)
-                || keptInHistory(model({5: 1, 7: -1}), 0)) throw 'sent to stay kept';
+                || keptInHistory(model({5: 1, 7: -1}), 0) || keptInHistory(model({1: 'chat', 5: 1, 7: 0}), 0)) throw 'sent to stay kept';
             if (!applicationSounds(model({1: 'mail'}), 0) || applicationSounds(model({1: 'chat'}), 0)
                 || applicationSounds(model({}), 0)) throw 'sound';
             if (arrivesInView(model({1: 'chat', 3: true}), 0)) throw 'arrived during quiet';
@@ -317,6 +318,32 @@ int main(int argc, char **argv)
     if (!glyphMapper) {
         qCritical() << glyphMap.errors();
         return 23;
+    }
+    // One sender in a loop takes three places among those that wait, a flood
+    // of senders takes twelve, the newest first, and each step shows more.
+    QQmlComponent waitingComponent(&engine);
+    waitingComponent.setData(QByteArrayLiteral(
+        "import QtQuick\n"
+        "import \"qrc:/qt/qml/plasma/applet/co/goodinput/temperance/WaitingList.js\" as W\n"
+        "QtObject {\n"
+        "  function many(n, sender) { return Array.from({length: n}, (_, i) => ({key: sender(i) + i, sender: sender(i)})); }\n"
+        "  function told(entries, steps) { const c = W.choose(entries, steps); return [...c.shown].join(' ') + ' +' + c.hidden; }\n"
+        "  function check() {\n"
+        "    const loop = many(1000, () => 'a');\n"
+        "    const last = told(loop.concat({key: 'old', sender: 'b'}), 0);\n"
+        "    if (last !== 'a0 a1 a2 old +997') return last;\n"
+        "    const senders = W.choose(many(1000, i => 's' + i + '-'), 0);\n"
+        "    if (senders.shown.size !== 12 || !senders.shown.has('s0-0') || senders.hidden !== 988) return 'senders';\n"
+        "    if (W.choose(loop, 1).shown.size !== 23 || W.choose(loop, 60).hidden !== 0) return 'steps';\n"
+        "    return W.choose([], 0).hidden === 0 ? '' : 'none';\n"
+        "  }\n"
+        "}\n"), QUrl(QStringLiteral("qrc:/temperance-waiting-list-test.qml")));
+    std::unique_ptr<QObject> waitingList(waitingComponent.create());
+    QVariant waitingFault = QStringLiteral("not made");
+    if (waitingList) QMetaObject::invokeMethod(waitingList.get(), "check", Q_RETURN_ARG(QVariant, waitingFault));
+    if (!waitingFault.toString().isEmpty()) {
+        qCritical() << "Waiting list regression:" << waitingFault << waitingComponent.errors();
+        return 24;
     }
     QStringList networkStates;
     for (const QString &strength : {QStringLiteral("0"), QStringLiteral("20"), QStringLiteral("40"),

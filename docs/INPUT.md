@@ -31,15 +31,16 @@ documents cite this one.
 | Tap or click a notification | Opens it in its application and removes it. |
 | Tap or click one of its buttons | Runs only that, and removes it unless its application keeps it. |
 | Tap or click a link | Opens it. |
+| Tap or click “more waiting” | Shows more. |
 | Tap or click Reply | Shows a field; Enter or Send sends, Esc cancels. |
 | Tap or click Dismiss on a notification | Removes it. |
 | Tap or click Dismiss on an event | Removes it until tomorrow. |
 | Tap or click Clear beside an application | Removes its notifications. |
 | Tap or click Clear beside Recent | Removes all but today's events. |
 | Tap or click Expand or Collapse on an application | Opens or folds its group. |
-| Tap or click Show more or Show less | Opens or folds a long notification in place. |
+| Tap or click Show more or Show less | Opens or folds a long notification. |
 | Wheel over the history | Scrolls it. |
-| Tap or click Do not disturb | Turns it on or off. While on, the ticker stays still. |
+| Tap or click Do not disturb | Turns it on or off. |
 | Enter or Space on a focused notification | Same as tapping it. |
 
 ### Event ticker
@@ -139,7 +140,7 @@ documents cite this one.
 | Input | What happens |
 | --- | --- |
 | Tap or click the weather icon | Opens the weather page. |
-| Tap or click Open weather | Opens the chosen weather application. |
+| Tap or click Open weather | Opens your weather application. |
 
 ## Settings
 
