@@ -1032,13 +1032,15 @@ Item {
                                         // buttons wrap onto a second line.
                                         implicitHeight: historyItem.replying ? 44
                                             : Math.max(44, actionFlow.implicitHeight)
-                                                + (detailsBelow ? detailsButton.height : 0)
-                                        // Show more ends the buttons' row, unless one of
-                                        // them needs that room for its own words.
-                                        readonly property real widestAction: Array.from(actionFlow.children)
-                                            .reduce((widest, key) => key.visible ? Math.max(widest, key.implicitWidth) : widest, 0)
-                                        readonly property bool detailsBelow: detailsButton.visible
-                                            && widestAction + actionFlow.spacing + detailsButton.width > width
+                                                + actionFlow.anchors.topMargin
+                                        // Show more ends the buttons' row. Where they leave
+                                        // it no room it is a short line of its own, under
+                                        // the text, rather than send one to a second row.
+                                        readonly property real actionsWidth: Array.from(actionFlow.children)
+                                            .reduce((sum, key) => key.visible && key.implicitWidth > 0
+                                                ? sum + key.implicitWidth + actionFlow.spacing : sum, 0)
+                                        readonly property bool detailsAbove: detailsButton.visible
+                                            && actionsWidth + detailsButton.width - detailsButton.rightPadding > width
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: implicitHeight
                                         Layout.minimumHeight: implicitHeight
@@ -1095,14 +1097,31 @@ Item {
                                             }
                                         }
 
+                                        // Its words end where the time above them does.
+                                        QuietButton {
+                                            id: detailsButton
+                                            objectName: "notificationReadMore"
+                                            anchors.right: parent.right
+                                            anchors.rightMargin: -rightPadding
+                                            // Under the text it reaches up over the end of it
+                                            // and down behind the buttons, which come later.
+                                            y: cardActions.detailsAbove ? -12 : 0
+                                            colors: tone
+                                            visible: !historyItem.replying && (historyItem.detailsExpanded
+                                                || summaryLabel.truncated || bodyLabel.truncated)
+                                            text: historyItem.detailsExpanded
+                                                ? i18n("Show less") : i18n("Show more")
+                                            onClicked: historyItem.detailsExpanded
+                                                = !historyItem.detailsExpanded
+                                        }
+
                                         Flow {
                                             id: actionFlow
                                             objectName: "notificationActionFlow"
                                             anchors.left: parent.left
                                             anchors.right: parent.right
-                                            anchors.rightMargin: detailsButton.visible && !cardActions.detailsBelow
-                                                ? detailsButton.width + spacing : 0
                                             anchors.top: parent.top
+                                            anchors.topMargin: cardActions.detailsAbove ? 16 : 0
                                             visible: !historyItem.replying
                                             spacing: 8
                                             NotificationActionPill {
@@ -1134,22 +1153,6 @@ Item {
                                                 Accessible.name: i18n("Dismiss notification: %1", historyItem.summary)
                                                 onClicked: historyItem.dismiss()
                                             }
-                                        }
-
-                                        // Its words end where the time above them does.
-                                        QuietButton {
-                                            id: detailsButton
-                                            objectName: "notificationReadMore"
-                                            anchors.right: parent.right
-                                            anchors.rightMargin: -rightPadding
-                                            anchors.bottom: parent.bottom
-                                            colors: tone
-                                            visible: !historyItem.replying && (historyItem.detailsExpanded
-                                                || summaryLabel.truncated || bodyLabel.truncated)
-                                            text: historyItem.detailsExpanded
-                                                ? i18n("Show less") : i18n("Show more")
-                                            onClicked: historyItem.detailsExpanded
-                                                = !historyItem.detailsExpanded
                                         }
                                     }
                                 }

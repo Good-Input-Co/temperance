@@ -709,7 +709,7 @@ private Q_SLOTS:
 
     // Show more and Show less end the buttons' own row: no taller card for
     // them, no fill or ring at rest or after a tap, a ring from the keyboard,
-    // and a 44 px target. A button that needs that room sends them below.
+    // and a 44 px target. Buttons that need that room send them above.
     void quietShowMore() {
         QQmlEngine engine;
         engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
@@ -746,9 +746,12 @@ private Q_SLOTS:
         dismiss->forceActiveFocus(Qt::TabFocusReason);
         more->forceActiveFocus(Qt::TabFocusReason);
         QTRY_COMPARE(ring(), 1);
-        // As wide as the row, a button leaves no room beside it.
-        dismiss->setImplicitWidth(flow->width() + more->width());
-        QTRY_VERIFY(more->mapToScene(QPointF()).y() >= dismiss->mapToScene(QPointF(0, dismiss->height())).y() - 0.5);
+        // As wide as the row, a button leaves no room beside it: the words
+        // go above it, clear of its 30 px face and of the text.
+        dismiss->setImplicitWidth(flow->width());
+        QTRY_VERIFY(center(more).y() < center(dismiss).y() - 15 - 6);
+        auto *body = findItem(row, QStringLiteral("notificationBody"));
+        QVERIFY(center(more).y() > body->mapToScene(QPointF(0, body->height())).y() + 6);
         item->setParentItem(nullptr);
     }
 
