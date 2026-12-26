@@ -3,10 +3,10 @@
 ## The code is free
 
 Temperance is licensed under GPL-2.0-or-later, with LGPL-2.0-or-later
-components. This file does not change or restrict that licence in any way. You
+components. This file does not change or restrict that license in any way. You
 may use, study, modify, fork and redistribute the source under its terms.
 
-## The names and marks are not part of that licence
+## The names and marks are not part of that license
 
 The following are not licensed under the GPL. They belong to the copyright
 holder, Jared Carlson:

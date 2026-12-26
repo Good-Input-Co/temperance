@@ -1,16 +1,22 @@
 # Third-party notices
 
-## Lucide Bell geometry
+## Lucide icons
 
-The compact notification bell is adapted from Lucide's `bell` icon.
+The button icons in `assets/icons/lucide/` are copied from Lucide. The
+notification bell (`qml/BellGlyph.qml`) is adapted from Lucide's `bell` icon, and
+the wired connection's port (`qml/EthernetGlyph.qml`) from its `ethernet-port`
+icon.
 
 Copyright (c) 2026 Lucide Icons and Contributors.
 Licensed under the ISC License: https://github.com/lucide-icons/lucide/blob/main/LICENSE
+Icons that Lucide took from Feather are under the MIT License, copyright (c)
+2013-present Cole Bemis. Both texts are in `assets/icons/lucide/LICENSE` in the
+source.
 
 ## Colloid status icons
 
 The status icons in `assets/icons/colloid/` are copied from the Colloid icon
-theme (https://github.com/vinceliuice/Colloid-icon-theme), recoloured with
+theme (https://github.com/vinceliuice/Colloid-icon-theme), recolored with
 their geometry unchanged.
 
 Copyright the Colloid icon theme authors (vinceliuice).

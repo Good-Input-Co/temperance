@@ -1,50 +1,82 @@
 # Look
 
-Temperance draws with the suite's visual language, Itasca, whose one core sheet
-is Kadunce's `docs/ITASCA-VISUAL-LANGUAGE.md`: colour, type, space, shape,
-depth, states, motion and icons are set there and not repeated here. This page
-names only Temperance's own parts, each a pick from those layers.
-`qml/StatusColors.qml` holds the values and `qml/KeyFace.qml` draws raised,
-sunk and main faces as one flat shade and two hairlines.
+Sizes, colors and icons for the parts only Temperance has. Everything it shares
+with the other Good Input apps, such as type, color, spacing and motion, is in
+[Itasca](https://github.com/Good-Input-Co/kadunce/blob/main/docs/ITASCA-VISUAL-LANGUAGE.md),
+the shared visual language, in the Kadunce repository.
+
+`qml/StatusColors.qml` holds the color values. `qml/KeyFace.qml` draws raised, sunk
+and main buttons, each as one flat shade and two thin lines.
+
+Words used here:
+
+| Word | Meaning |
+| --- | --- |
+| Ghost | Ghost White, `#F8F8FF`, the main text color on a dark style. A light style uses the theme's text color |
+| Secondary | The dimmer text color |
+| Highlight | The highlight color chosen in the settings |
+| Raised, sunk | Raised is something to press. Sunk takes input, such as a level's track |
+| Chosen | A raised button drawn one step brighter |
 
 ## Status pop-ups
 
-- Every page of the pop-up is 384 px wide, a note with 12 px corners on Piano,
-  its bottom padding equal to its sides.
-- Control Center tiles are pills 44 px tall, laid flat on the pop-up with no
-  tray behind them. Content is left-aligned, 16 px in: an 18 px icon, 12 px
-  gap, the name in 13 Medium Ghost and a state line in 10 Regular.
-- A tile that is on is a chosen key: its icon and state line take the
-  Highlight, its name stays Ghost. Off, the state line is Secondary; a tile
-  with no state shows no line.
-- The tray's groups are headed in 12 DemiBold Secondary, 8 px above their
-  tiles and 24 px between groups; tile names are 12 and may wrap to two
-  lines. The window fits its tiles.
-- Levels (volume, brightness) are a sunk track with a raised knob and a
-  Highlight fill; the reading at the right end is 12 with even-width
-  figures. Each level's settings button beside it is a raised circle as tall
-  as the level, with a 12 px glyph. A switch is the same: sunk track, raised
-  knob, Highlight when on.
+| Part | Look |
+| --- | --- |
+| Temperance's own pages | 384 px wide, in a window with 12 px corners |
+| A widget's page | 384 px and the page's padding |
+| Calendar | Sets its own width |
+| Side margins | One line, 16 px in, for the title, the content and the header's last button |
+| Bottom padding | 24 px on Notifications and Calendar |
+| Spacing | 24 px between groups, less inside one |
+| Control Center tile | A pill 44 px high, lying flat on the page |
+| Inside a tile | From the left: 16 px, an 18 px icon, 12 px, then the text |
+| Tile name | 13 px Medium, Ghost |
+| Tile state line | 10 px Regular, Secondary. A tile with no state has none |
+| Tile that is on | Chosen, with its icon and state line in the Highlight and its name still Ghost |
+| Tray group heading | 12 px DemiBold, Secondary, 8 px above its tiles |
+| Tray tile name | 12 px, up to two lines |
+| Volume and brightness | A sunk pill with a Highlight fill and no knob. Press anywhere on it. The number at the right is 12 px, with figures of even width |
+| Button beside a level | A raised circle as high as the level, with a 12 px icon |
+| Performance's sliders | A thin sunk track, a Highlight fill and a raised 16 px knob |
+| Performance's switches | Plasma's own |
+| Header buttons | Grey pills. Back and More are grey circles. Do not disturb is filled with the Highlight while on |
+
+A page is as high as its content, up to the height of the screen. Notification
+cards, buttons and Control Center use the calendar's spacing and weights.
 
 ## Tooltips
 
-Every name shown over a control is the core sheet's one tooltip
-(`qml/StatusToolTip.qml`, `qml/ToolTipWords.qml`), above the bar and inside the
-pop-up alike. A tile with a name and a detail puts the detail under the name in
-Regular Secondary. A tooltip never repeats words its control already shows
-whole: such a line is left out, and with none left there is no tooltip. A
-widget that brings a tooltip of its own keeps it.
+Every tooltip uses the shared size and style (`qml/StatusToolTip.qml`,
+`qml/ToolTipWords.qml`), above the bar and inside the pop-up.
 
-## Rail and calendar
+- A detail goes under the name, in Regular Secondary.
+- A tooltip never repeats words its control already shows in full. That line is
+  left out. If no line is left, there is no tooltip.
+- A widget that brings its own tooltip keeps it.
 
-- The rail's icons sit close as one group, set 34 px apart (28 on a slim panel), and take the full
-  panel height as their touch target.
-- In the calendar the chosen day is a chosen key; today is marked in the
-  Highlight.
-- In the notification history, what came in during Do Not Disturb is edged in
-  the yellow signal, with its word beside it.
+## Bar, calendar and history
 
-## Protected marks
+- The bar's icons are 34 px apart, or 28 px on a slim panel. Each one's touch area
+  is the full height of the panel.
+- The bell and the wired port are outlines, 21 and 18 px, with a 1.75 px line. An
+  outline looks larger than a filled icon of the same size, so they are kept to
+  the size of the filled icons beside them.
+- In the calendar, the chosen day is drawn as chosen. Today is in the Highlight.
+- In the history, what came in during Do Not Disturb has an amber edge and a
+  heading.
 
-The animated Bell (Lucide's bell, redrawn for its clapper and slash) and the
-Weather glyph keep their own drawing.
+## Icons
+
+- Temperance's button icons come from Lucide Static 1.46.0, and its status icons
+  from Colloid. Both are copied into this repository.
+- Application, provider and weather icons stay with their sources.
+- **Protected marks:** don't replace the animated bell, the weather icon or the
+  tray's triangle when other icons change. The bell is Lucide's, redrawn so that
+  its clapper and slash can move.
+
+## Behavior
+
+- Each control looks different at rest, hovered, pressed, focused and selected.
+- An animation can be interrupted, and follows Plasma's animation setting. The
+  clock's change of minute is the exception.
+- When space is short, optional information goes before spacing gets tighter.
