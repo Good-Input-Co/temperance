@@ -146,6 +146,7 @@ KCMUtils.SimpleKCM {
                 Layout.fillWidth: true
                 Layout.minimumWidth: Kirigami.Units.gridUnit * 16
                 placeholderText: i18n("Paste a private calendar address")
+                placeholderTextColor: Qt.alpha(Kirigami.Theme.textColor, 0.62)
                 inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
                 onAccepted: page.addLink()
             }

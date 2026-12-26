@@ -332,14 +332,16 @@ Item {
 
             // A wheel turns one month a notch, down for later. A touchpad's
             // fine steps add up to a notch, and one turn per gesture keeps its
-            // momentum from running through the year.
+            // momentum from running through the year. Wayland names a mouse a
+            // touchpad and gives its notch a pixelDelta; only a gesture has a phase.
             WheelHandler {
                 target: null
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                 property real pending: 0
                 property bool fine: false
                 onWheel: event => {
                     const delta = event.angleDelta.y !== 0 ? event.angleDelta.y : event.angleDelta.x;
-                    fine = event.pixelDelta.y !== 0 || event.pixelDelta.x !== 0;
+                    fine = event.phase !== Qt.NoScrollPhase;
                     if (fine && settleTurn.running) {
                         settleTurn.restart();
                         return;
