@@ -1,0 +1,1211 @@
+# Polish translation of plasma_applet_co.goodinput.temperance.
+# No native speaker has read this yet. Made by machine; corrections are welcome.
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_co.goodinput.temperance\n"
+"Report-Msgid-Bugs-To: https://github.com/Good-Input-Co/temperance/issues\n"
+"POT-Creation-Date: 2026-12-26 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 12:00+0000\n"
+"Last-Translator: none yet\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: qml/AbstractItem.qml
+msgid "Disks & devices"
+msgstr "Dyski i urządzenia"
+
+#: qml/AbstractItem.qml
+msgid "Display configuration"
+msgstr "Ustawienia wyświetlania"
+
+#: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
+msgid "%1 more waiting"
+msgid_plural "%1 more waiting"
+msgstr[0] "Czeka jeszcze %1"
+msgstr[1] "Czekają jeszcze %1"
+msgstr[2] "Czeka jeszcze %1"
+
+#: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
+msgid "Dismiss"
+msgstr "Odrzuć"
+
+#: qml/AlertBanners.qml
+msgid "Keep for later"
+msgstr "Zachowaj na później"
+
+#: qml/AlertBanners.qml
+msgid "More"
+msgstr "Więcej"
+
+#: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
+msgid "Show more"
+msgstr "Pokaż więcej"
+
+#: qml/AlertBanners.qml
+msgid "System alert"
+msgstr "Alert systemowy"
+
+#: qml/AlertBanners.qml
+msgctxt "@info one important notification behind the ones showing"
+msgid "Waiting"
+msgstr "Czeka"
+
+#: qml/BackgroundAppItem.qml
+msgctxt "@action:inmenu"
+msgid "Quit %1"
+msgstr "Zakończ: %1"
+
+#: qml/CalendarPage.qml
+msgctxt "@info an event answered maybe; %1 is its title"
+msgid "%1 (maybe)"
+msgstr "%1 (może)"
+
+#: qml/CalendarPage.qml
+msgctxt "@info events not listed"
+msgid "%1 more"
+msgid_plural "%1 more"
+msgstr[0] "Jeszcze %1"
+msgstr[1] "Jeszcze %1"
+msgstr[2] "Jeszcze %1"
+
+#: qml/CalendarPage.qml
+msgctxt "@info an event that lasts the whole day"
+msgid "All day"
+msgstr "Cały dzień"
+
+#: qml/CalendarPage.qml
+msgid "No holidays"
+msgstr "Brak świąt"
+
+#: qml/CalendarPage.qml
+msgid "Nothing scheduled"
+msgstr "Nic w planach"
+
+#: qml/CalendarPage.qml
+msgid "Smaller calendar"
+msgstr "Mniejszy kalendarz"
+
+#: qml/ConfigAppearance.qml
+msgid "%1 px"
+msgstr "%1 px"
+
+#: qml/ConfigAppearance.qml
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 sekunda"
+msgstr[1] "%1 sekundy"
+msgstr[2] "%1 sekund"
+
+#: qml/ConfigAppearance.qml
+msgid "Banner lifetime:"
+msgstr "Czas wyświetlania baneru:"
+
+#: qml/ConfigAppearance.qml
+msgid "Celsius"
+msgstr "Celsjusz"
+
+#: qml/ConfigAppearance.qml
+msgid "Choose highlight color"
+msgstr "Wybierz kolor wyróżnienia"
+
+#: qml/ConfigAppearance.qml
+msgctxt "@action:button"
+msgid "Choose…"
+msgstr "Wybierz…"
+
+#: qml/ConfigAppearance.qml
+msgid "Clock font:"
+msgstr "Czcionka zegara:"
+
+#: qml/ConfigAppearance.qml
+msgid "Clock:"
+msgstr "Zegar:"
+
+#: qml/ConfigAppearance.qml
+msgid "Color a thin bar's count with the highlight"
+msgstr "Wyróżnij kolorem liczbę na cienkim pasku"
+
+#: qml/ConfigAppearance.qml
+msgid "Control Center:"
+msgstr "Centrum sterowania:"
+
+#: qml/ConfigAppearance.qml
+msgid "Count them under the bell"
+msgstr "Pokazuj ich liczbę pod dzwonkiem"
+
+#: qml/ConfigAppearance.qml
+msgid "Desktop entry name"
+msgstr "Nazwa wpisu pulpitu"
+
+#: qml/ConfigAppearance.qml
+msgid "Desktop entry name opened by the weather header button"
+msgstr "Nazwa wpisu pulpitu otwieranego przyciskiem w nagłówku pogody"
+
+#: qml/ConfigAppearance.qml
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+#: qml/ConfigAppearance.qml
+msgid "Hidden"
+msgstr "Ukryte"
+
+#: qml/ConfigAppearance.qml
+msgid "Highlight color:"
+msgstr "Kolor wyróżnienia:"
+
+#: qml/ConfigAppearance.qml
+msgid "In the menu"
+msgstr "W menu"
+
+#: qml/ConfigAppearance.qml
+msgid "In the row"
+msgstr "W rzędzie"
+
+#: qml/ConfigAppearance.qml
+msgid "Lock:"
+msgstr "Zablokuj:"
+
+#: qml/ConfigAppearance.qml
+msgid "Log out:"
+msgstr "Wyloguj:"
+
+#: qml/ConfigAppearance.qml
+msgid "Manual width:"
+msgstr "Szerokość ręczna:"
+
+#: qml/ConfigAppearance.qml
+msgctxt "@info"
+msgid "No font matches"
+msgstr "Brak pasujących czcionek"
+
+#: qml/ConfigAppearance.qml
+msgid "Notifications:"
+msgstr "Powiadomienia:"
+
+#: qml/ConfigAppearance.qml
+msgid "Plasma's own notifications show them instead."
+msgstr "Zamiast tego pokazuje je sama Plasma."
+
+#: qml/ConfigAppearance.qml
+msgid "Popup controls:"
+msgstr "Przyciski w okienku:"
+
+#: qml/ConfigAppearance.qml
+msgid "Responsive layout:"
+msgstr "Układ elastyczny:"
+
+#: qml/ConfigAppearance.qml
+msgid "Restart:"
+msgstr "Uruchom ponownie:"
+
+#: qml/ConfigAppearance.qml
+msgid "Same as the color scheme"
+msgstr "Jak w zestawie barw"
+
+#: qml/ConfigAppearance.qml
+msgid "Scroll notifications in the ticker"
+msgstr "Przewijaj powiadomienia na pasku"
+
+#: qml/ConfigAppearance.qml
+msgctxt "@info:placeholder"
+msgid "Search fonts"
+msgstr "Szukaj czcionek"
+
+#: qml/ConfigAppearance.qml
+msgid "Selected tray entries become pills and leave the organized tray."
+msgstr "Wybrane wpisy tacki stają się przyciskami i znikają z uporządkowanej tacki."
+
+#: qml/ConfigAppearance.qml
+msgid "Session controls:"
+msgstr "Przyciski sesji:"
+
+#: qml/ConfigAppearance.qml
+msgid "Show current conditions and temperature"
+msgstr "Pokazuj bieżącą pogodę i temperaturę"
+
+#: qml/ConfigAppearance.qml
+msgid "Show important notification banners"
+msgstr "Pokazuj banery ważnych powiadomień"
+
+#: qml/ConfigAppearance.qml
+msgid "Show keep open pin"
+msgstr "Pokazuj pinezkę „Nie zamykaj”"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the Keep awake button"
+msgstr "Pokazuj przycisk „Nie usypiaj”"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the bell alone"
+msgstr "Pokazuj sam dzwonek"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the date"
+msgstr "Pokazuj datę"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the notification ticker and bell"
+msgstr "Pokazuj pasek powiadomień i dzwonek"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the time"
+msgstr "Pokazuj godzinę"
+
+#: qml/ConfigAppearance.qml
+msgid "Shut down always shows. The others stand beside it as room allows, or wait in the menu."
+msgstr "„Wyłącz komputer” widać zawsze. Pozostałe są obok, jeśli starcza miejsca, albo w menu."
+
+#: qml/ConfigAppearance.qml
+msgid "Sleep:"
+msgstr "Uśpij:"
+
+#: qml/ConfigAppearance.qml
+msgid "Switch user:"
+msgstr "Przełącz użytkownika:"
+
+#: qml/ConfigAppearance.qml
+msgid "System alerts:"
+msgstr "Alerty systemowe:"
+
+#: qml/ConfigAppearance.qml
+msgctxt "@info the system font's family name follows"
+msgid "System font (%1)"
+msgstr "Czcionka systemowa (%1)"
+
+#: qml/ConfigAppearance.qml
+msgid "Temperature unit:"
+msgstr "Jednostka temperatury:"
+
+#: qml/ConfigAppearance.qml
+msgid "Until dismissed"
+msgstr "Do odrzucenia"
+
+#: qml/ConfigAppearance.qml
+msgid "Use an online fallback when the Weather widget has no temperature"
+msgstr "Pobieraj temperaturę z internetu, gdy nie ma jej w elemencie Pogoda"
+
+#: qml/ConfigAppearance.qml
+msgid "Use the live space between neighboring panel widgets"
+msgstr "Wykorzystuj wolne miejsce między sąsiednimi elementami panelu"
+
+#: qml/ConfigAppearance.qml
+msgid "Weather application:"
+msgstr "Aplikacja pogody:"
+
+#: qml/ConfigAppearance.qml
+msgid "Weather fallback:"
+msgstr "Zapasowe źródło pogody:"
+
+#: qml/ConfigAppearance.qml
+msgid "Weather widget setting"
+msgstr "Jak w elemencie Pogoda"
+
+#: qml/ConfigAppearance.qml
+msgid "Weather:"
+msgstr "Pogoda:"
+
+#: qml/ConfigAppearance.qml
+msgid "While notifications wait:"
+msgstr "Gdy czekają powiadomienia:"
+
+#: qml/ConfigAppearance.qml
+msgid "Your region's"
+msgstr "Jak w twoim regionie"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@action:button"
+msgid "Add"
+msgstr "Dodaj"
+
+#: qml/ConfigCalendar.qml
+msgid "Calendars:"
+msgstr "Kalendarze:"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@info a linked calendar's status"
+msgid "Checking…"
+msgstr "Sprawdzanie…"
+
+#: qml/ConfigCalendar.qml
+msgid "Choose this calendar's color"
+msgstr "Wybierz kolor tego kalendarza"
+
+#: qml/ConfigCalendar.qml
+msgid "Color of %1"
+msgstr "Kolor: %1"
+
+#: qml/ConfigCalendar.qml
+msgid "Google Calendar gives this address as the secret address in iCal format, iCloud when a calendar is shared publicly, and Outlook when a calendar is published. Temperance only reads the calendar and checks it every 10 minutes. The address stays in this computer's settings; anyone who has it can read the calendar."
+msgstr "W Kalendarzu Google jest to tajny adres w formacie iCal. iCloud podaje adres po publicznym udostępnieniu kalendarza, a Outlook po jego opublikowaniu. Temperance tylko odczytuje kalendarz i sprawdza go co 10 minut. Adres zostaje w ustawieniach tego komputera. Każdy, kto go ma, może czytać kalendarz."
+
+#: qml/ConfigCalendar.qml
+msgid "Link a calendar:"
+msgstr "Połącz kalendarz:"
+
+#: qml/ConfigCalendar.qml
+msgid "No calendars linked"
+msgstr "Brak połączonych kalendarzy"
+
+#: qml/ConfigCalendar.qml
+msgid "Paste a private calendar address"
+msgstr "Wklej prywatny adres kalendarza"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@info a calendar link not yet saved"
+msgid "Read once you apply"
+msgstr "Odczyt po zastosowaniu zmian"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "Usuń"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@info %1 is a time"
+msgid "Updated %1"
+msgstr "Uaktualniono: %1"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Always show this System Tray item"
+msgid "Always show"
+msgstr "Zawsze pokazuj"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@option:check, This is referring to system tray entries"
+msgid "Always show all"
+msgstr "Zawsze pokazuj wszystkie"
+
+#: qml/ConfigGeneral.qml
+msgid "Application Status"
+msgstr "Stan aplikacji"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@info:usagetip under a combobox when Touch Mode is on"
+msgid "Automatically set to Large when in Touch Mode"
+msgstr "W trybie dotykowym automatycznie ustawiane na „Duże”"
+
+#: qml/ConfigGeneral.qml
+msgid "Bottom-to-top"
+msgstr "Z dołu do góry"
+
+#: qml/ConfigGeneral.qml
+msgid "Communications"
+msgstr "Komunikacja"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@label:listbox Which direction system tray icons in the Panel emerge from the expander arrow"
+msgid "Direction:"
+msgstr "Kierunek:"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@info:usagetip"
+msgid "Disabling the Notifications widget is not recommended, as notifications sent by apps will no longer be shown.<nl/><nl/>Only do this if you’ve manually added a standalone Notifications widget somewhere else, or are intentionally using a 3rd-party notification manager to handle notifications."
+msgstr "Nie zaleca się wyłączania elementu Powiadomienia, bo powiadomienia z aplikacji przestaną się pojawiać.<nl/><nl/>Wyłącz go tylko wtedy, gdy masz osobny element Powiadomienia w innym miejscu albo celowo używasz innego programu do obsługi powiadomień."
+
+#: qml/ConfigGeneral.qml
+msgctxt "@info:usagetip"
+msgid "Disabling the clipboard is not recommended, as it will cause copied data to be lost when the application it was copied from is closed.<nl/><nl/>Only do this if you’ve manually added a standalone Clipboard widget somewhere else, or are using a 3rd-party clipboard manager. Also, instead consider configuring the clipboard to not save history, or to only remember one item at a time."
+msgstr "Nie zaleca się wyłączania schowka, bo skopiowane dane przepadną po zamknięciu aplikacji, z której pochodzą.<nl/><nl/>Wyłącz go tylko wtedy, gdy masz osobny element Schowek w innym miejscu albo używasz innego programu do obsługi schowka. Możesz też ustawić schowek tak, by nie zapisywał historii albo pamiętał tylko jedną rzecz naraz."
+
+#: qml/ConfigGeneral.qml
+msgctxt "@title:column"
+msgid "Entries"
+msgstr "Wpisy"
+
+#: qml/ConfigGeneral.qml
+msgid "Hardware Control"
+msgstr "Sterowanie sprzętem"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@action:button"
+msgid "I understand the risks"
+msgstr "Rozumiem ryzyko"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Large"
+msgstr "Duże"
+
+#: qml/ConfigGeneral.qml
+msgid "Left-to-right"
+msgstr "Od lewej do prawej"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@info:usagetip"
+msgid "Look for a setting in <application>%1</application> to disable its tray icon before doing it here. Some apps’ tray icons were not designed to be disabled, and using this setting may cause them to behave unexpectedly.<nl/><nl/>Use this setting at your own risk, and do not report issues to KDE or the app’s author."
+msgstr "Zanim wyłączysz ikonę tutaj, poszukaj odpowiedniego ustawienia w aplikacji <application>%1</application>. Ikon niektórych aplikacji nie przewidziano do wyłączania i po użyciu tego ustawienia aplikacje te mogą działać nieprawidłowo.<nl/><nl/>Używasz tego ustawienia na własne ryzyko. Nie zgłaszaj związanych z nim błędów do KDE ani autorom aplikacji."
+
+#: qml/ConfigGeneral.qml
+msgid "Miscellaneous"
+msgstr "Różne"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Never show this System Tray item; disable it"
+msgid "Never show (disabled)"
+msgstr "Nigdy nie pokazuj (wyłączone)"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Normal"
+msgstr "Zwykłe"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@label:listbox Whether the system tray icons in the Panel always stay small or scale with the Panel's size"
+msgid "Panel icon size:"
+msgstr "Rozmiar ikon na panelu:"
+
+#: qml/ConfigGeneral.qml
+msgid "Right-to-left"
+msgstr "Od prawej do lewej"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon size"
+msgid "Scale with Panel height"
+msgstr "Dopasuj do wysokości panelu"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon size"
+msgid "Scale with Panel width"
+msgstr "Dopasuj do szerokości panelu"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Show this System Tray item only in the expanded popup"
+msgid "Show only in popup"
+msgstr "Pokazuj tylko w okienku"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Show this System Tray item when relevant"
+msgid "Show when relevant"
+msgstr "Pokazuj, gdy to istotne"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon size"
+msgid "Small"
+msgstr "Małe"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Small"
+msgstr "Małe"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@label:listbox The spacing between system tray icons in the Panel"
+msgid "Spacing:"
+msgstr "Odstępy:"
+
+#: qml/ConfigGeneral.qml
+msgid "System Services"
+msgstr "Usługi systemowe"
+
+#: qml/ConfigGeneral.qml
+msgid "Top-to-bottom"
+msgstr "Z góry na dół"
+
+#: qml/ControlCenterPage.qml
+msgid "Brightness"
+msgstr "Jasność"
+
+#: qml/ControlCenterPage.qml
+msgid "Keep awake"
+msgstr "Nie usypiaj"
+
+#: qml/ControlCenterPage.qml
+msgid "Open brightness settings"
+msgstr "Otwórz ustawienia jasności"
+
+#: qml/ControlCenterPage.qml
+msgid "Open sound settings"
+msgstr "Otwórz ustawienia dźwięku"
+
+#: qml/ControlCenterPage.qml qml/ExpandedRepresentation.qml qml/PerformancePage.qml
+msgid "Performance"
+msgstr "Wydajność"
+
+#: qml/ControlCenterPage.qml
+msgid "The session action is unavailable or could not be started. Please try again."
+msgstr "Ta czynność jest niedostępna lub nie udało się jej rozpocząć. Spróbuj ponownie."
+
+#: qml/ControlCenterPage.qml
+msgctxt "@info keep awake ends at this time"
+msgid "Until %1"
+msgstr "Do %1"
+
+#: qml/ControlCenterPage.qml
+msgid "Until you sign out"
+msgstr "Do wylogowania"
+
+#: qml/ControlCenterPage.qml
+msgid "Volume"
+msgstr "Głośność"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Add new device"
+msgstr "Dodaj nowe urządzenie"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Back"
+msgstr "Wstecz"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Configure system tray icons"
+msgstr "Ustawienia ikon tacki systemowej"
+
+#: qml/ExpandedRepresentation.qml qml/main.qml
+msgid "Control Center"
+msgstr "Centrum sterowania"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Do not disturb"
+msgstr "Nie przeszkadzać"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Keep open"
+msgstr "Nie zamykaj"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Larger calendar"
+msgstr "Większy kalendarz"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Lock"
+msgstr "Zablokuj"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Log out"
+msgstr "Wyloguj"
+
+#: qml/ExpandedRepresentation.qml
+msgid "More session options"
+msgstr "Więcej opcji sesji"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Next month"
+msgstr "Następny miesiąc"
+
+#: qml/ExpandedRepresentation.qml
+msgid "No weather right now"
+msgstr "Brak danych o pogodzie"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Notifications & Events"
+msgstr "Powiadomienia i wydarzenia"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Open system settings"
+msgstr "Otwórz ustawienia systemowe"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Open weather"
+msgstr "Otwórz pogodę"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Previous month"
+msgstr "Poprzedni miesiąc"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Restart"
+msgstr "Uruchom ponownie"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Shut down"
+msgstr "Wyłącz komputer"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Sleep"
+msgstr "Uśpij"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Switch user"
+msgstr "Przełącz użytkownika"
+
+#: qml/ExpandedRepresentation.qml qml/main.qml
+msgid "System Tray"
+msgstr "Tacka systemowa"
+
+#: qml/ExpandedRepresentation.qml
+msgctxt "@action:button go to the current month"
+msgid "Today"
+msgstr "Dziś"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Weather comes back once you're online and the forecast service answers. Nothing for you to do."
+msgstr "Pogoda wróci, gdy będzie internet i odpowie usługa prognozy. Nie musisz nic robić."
+
+#: qml/ExpanderArrow.qml
+msgid "Close popup"
+msgstr "Zamknij okienko"
+
+#: qml/ExpanderArrow.qml
+msgid "Show all the items in the system tray in a popup"
+msgstr "Pokaż w okienku wszystkie elementy tacki systemowej"
+
+#: qml/ExpanderArrow.qml
+msgid "Show hidden icons"
+msgstr "Pokaż ukryte ikony"
+
+#: qml/HiddenItemsView.qml
+msgctxt "Some letters with tall characters, ascenders, descenders, etc"
+msgid "AILlmyjgGJP"
+msgstr "AILlmyjgGJPŻÓŁĄĘ"
+
+#: qml/HiddenItemsView.qml
+msgctxt "@info:whatsthis accessible description for popup grid"
+msgid "Grid with %1 items in %2 columns"
+msgstr "Siatka, elementy: %1, kolumny: %2"
+
+#: qml/LevelReading.qml
+msgid "Brightness %1%"
+msgstr "Jasność %1%"
+
+#: qml/LevelReading.qml
+msgid "Keyboard light %1%"
+msgstr "Podświetlenie klawiatury %1%"
+
+#: qml/LevelReading.qml
+msgid "Microphone muted"
+msgstr "Mikrofon wyciszony"
+
+#: qml/LevelReading.qml
+msgid "Microphone on"
+msgstr "Mikrofon włączony"
+
+#: qml/LevelReading.qml
+msgid "Volume %1%"
+msgstr "Głośność %1%"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info %1 is a program's vendor and name"
+msgid "%1 is showing notifications instead."
+msgstr "Powiadomienia pokazuje teraz %1."
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info how long ago a notification came"
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] "%1 min"
+msgstr[1] "%1 min"
+msgstr[2] "%1 min"
+
+#: qml/NotificationHistoryPage.qml
+msgid "%1 unread"
+msgid_plural "%1 unread"
+msgstr[0] "%1 nieprzeczytane"
+msgstr[1] "%1 nieprzeczytane"
+msgstr[2] "%1 nieprzeczytanych"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@label how many came in during Do Not Disturb, and when"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@label how many came in during Do Not Disturb, and from when to when"
+msgid "%1 · %2 to %3"
+msgstr "%1 · od %2 do %3"
+
+#: qml/NotificationHistoryPage.qml
+msgid "All caught up"
+msgstr "Wszystko przejrzane"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Another program is showing notifications instead."
+msgstr "Powiadomienia pokazuje teraz inny program."
+
+#: qml/NotificationHistoryPage.qml
+msgid "Clear"
+msgstr "Wyczyść"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Clear notifications from %1"
+msgstr "Wyczyść powiadomienia: %1"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Collapse"
+msgstr "Zwiń"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Demo notification"
+msgstr "Powiadomienie próbne"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Dismiss event: %1"
+msgstr "Odrzuć wydarzenie: %1"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Dismiss notification: %1"
+msgstr "Odrzuć powiadomienie: %1"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@title the notifications from before Do Not Disturb"
+msgid "Earlier"
+msgstr "Wcześniej"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Expand"
+msgstr "Rozwiń"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Notifications"
+msgstr "Powiadomienia"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Notifications aren't available"
+msgstr "Powiadomienia są niedostępne"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info a notification that came less than a minute ago"
+msgid "Now"
+msgstr "Teraz"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Recent"
+msgstr "Ostatnie"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@action:button answer a message"
+msgid "Reply"
+msgstr "Odpowiedz"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info:placeholder"
+msgid "Reply to %1"
+msgstr "Odpowiedz: %1"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@action:button send the reply"
+msgid "Send"
+msgstr "Wyślij"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Show less"
+msgstr "Pokaż mniej"
+
+#: qml/NotificationHistoryPage.qml
+msgid "The adaptive rail and notification history are working."
+msgstr "Pasek powiadomień i historia powiadomień działają."
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@title the day's calendar events"
+msgid "Today"
+msgstr "Dziś"
+
+#: qml/NotificationHistoryPage.qml
+msgid "While you were focused"
+msgstr "W czasie skupienia"
+
+#: qml/NotificationHistoryPage.qml
+msgid "While you were sharing"
+msgstr "W czasie udostępniania ekranu"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info when a notification came"
+msgid "Yesterday"
+msgstr "Wczoraj"
+
+#: qml/NotificationHistoryPage.qml
+msgid "this app"
+msgstr "ta aplikacja"
+
+#: qml/NotificationRail.qml
+msgctxt "@info:tooltip"
+msgid "Notifications"
+msgstr "Powiadomienia"
+
+#: qml/NotificationRail.qml
+msgctxt "@info:tooltip"
+msgid "Notifications, %1 unread"
+msgid_plural "Notifications, %1 unread"
+msgstr[0] "Powiadomienia, %1 nieprzeczytane"
+msgstr[1] "Powiadomienia, %1 nieprzeczytane"
+msgstr[2] "Powiadomienia, %1 nieprzeczytanych"
+
+#: qml/NotificationRail.qml
+msgid "Review all notifications"
+msgstr "Przejrzyj wszystkie powiadomienia"
+
+#: qml/OrganizedTrayPage.qml
+msgid "Apps"
+msgstr "Aplikacje"
+
+#: qml/OrganizedTrayPage.qml
+msgid "Devices"
+msgstr "Urządzenia"
+
+#: qml/OrganizedTrayPage.qml
+msgid "System"
+msgstr "System"
+
+#: qml/PerformancePage.qml
+msgid "%1 Hz refresh rate"
+msgstr "Odświeżanie %1 Hz"
+
+#: qml/PerformancePage.qml
+msgid "%1 W"
+msgstr "%1 W"
+
+#: qml/PerformancePage.qml
+msgid "%1 is already a profile"
+msgstr "Profil %1 już istnieje"
+
+#: qml/PerformancePage.qml
+msgid "%1 °C · fans at %2%"
+msgstr "%1 °C · wentylatory %2%"
+
+#: qml/PerformancePage.qml
+msgid "%1%"
+msgstr "%1%"
+
+#: qml/PerformancePage.qml
+msgid "%1% · Balanced"
+msgstr "%1% · Wyważony"
+
+#: qml/PerformancePage.qml
+msgid "%1% · Max life"
+msgstr "%1% · Najtrwalsza"
+
+#: qml/PerformancePage.qml
+msgid "%1% · Standard"
+msgstr "%1% · Zwykły"
+
+#: qml/PerformancePage.qml
+msgid "A limit above %1 W stays as it is until you move its slider."
+msgstr "Limit powyżej %1 W pozostaje bez zmian, dopóki nie przesuniesz jego suwaka."
+
+#: qml/PerformancePage.qml
+msgid "Balanced"
+msgstr "Zrównoważony"
+
+#: qml/PerformancePage.qml
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: qml/PerformancePage.qml
+msgid "Charge limit"
+msgstr "Limit ładowania"
+
+#: qml/PerformancePage.qml
+msgid "Couldn't create %1."
+msgstr "Nie udało się utworzyć profilu %1."
+
+#: qml/PerformancePage.qml
+msgid "Couldn't create %1: %2"
+msgstr "Nie udało się utworzyć profilu %1: %2"
+
+#: qml/PerformancePage.qml
+msgid "Couldn't save to %1, which is unchanged."
+msgstr "Nie udało się zapisać w profilu %1. Profil jest bez zmian."
+
+#: qml/PerformancePage.qml
+msgid "Couldn't save to %1, which is unchanged: %2"
+msgstr "Nie udało się zapisać w profilu %1. Profil jest bez zmian: %2"
+
+#: qml/PerformancePage.qml
+msgid "Create"
+msgstr "Utwórz"
+
+#: qml/PerformancePage.qml
+msgid "Create %1"
+msgstr "Utwórz: %1"
+
+#: qml/PerformancePage.qml
+msgid "Creating %1…"
+msgstr "Tworzenie: %1…"
+
+#: qml/PerformancePage.qml
+msgid "Drag a point to change it. Fans speed up as the chip warms."
+msgstr "Przeciągnij punkt, aby go zmienić. Im cieplejszy procesor, tym szybciej pracują wentylatory."
+
+#: qml/PerformancePage.qml
+msgid "Edit a profile"
+msgstr "Edytuj profil"
+
+#: qml/PerformancePage.qml
+msgid "Energy use"
+msgstr "Zużycie energii"
+
+#: qml/PerformancePage.qml
+msgid "Fan curve"
+msgstr "Krzywa wentylatorów"
+
+#: qml/PerformancePage.qml
+msgid "Fan curve · automatic"
+msgstr "Krzywa wentylatorów · automatyczna"
+
+#: qml/PerformancePage.qml
+msgid "Fast boost"
+msgstr "Szybki zryw"
+
+#: qml/PerformancePage.qml
+msgid "Fastest"
+msgstr "Najszybciej"
+
+#: qml/PerformancePage.qml
+msgid "Folds the profile editor away"
+msgstr "Zwija edytor profilu"
+
+#: qml/PerformancePage.qml
+msgid "Go back to editing %1"
+msgstr "Wróć do edycji: %1"
+
+#: qml/PerformancePage.qml
+msgid "Make a new profile from a copy of %1"
+msgstr "Utwórz nowy profil jako kopię profilu %1"
+
+#: qml/PerformancePage.qml
+msgid "Manual"
+msgstr "Ręcznie"
+
+#: qml/PerformancePage.qml
+msgid "Name"
+msgstr "Nazwa"
+
+#: qml/PerformancePage.qml
+msgid "New"
+msgstr "Nowy"
+
+#: qml/PerformancePage.qml
+msgid "New profile"
+msgstr "Nowy profil"
+
+#: qml/PerformancePage.qml
+msgid "New profile name"
+msgstr "Nazwa nowego profilu"
+
+#: qml/PerformancePage.qml
+msgid "On battery"
+msgstr "Na baterii"
+
+#: qml/PerformancePage.qml
+msgid "Performance profile"
+msgstr "Profil wydajności"
+
+#: qml/PerformancePage.qml
+msgid "Plugged in"
+msgstr "Podłączony"
+
+#: qml/PerformancePage.qml
+msgid "Power limits"
+msgstr "Limity mocy"
+
+#: qml/PerformancePage.qml
+msgid "Power limits · the profile's own"
+msgstr "Limity mocy · własne profilu"
+
+#: qml/PerformancePage.qml
+msgid "Profile"
+msgstr "Profil"
+
+#: qml/PerformancePage.qml
+msgid "Profile to edit"
+msgstr "Profil do edycji"
+
+#: qml/PerformancePage.qml
+msgid "Quiet"
+msgstr "Cichy"
+
+#: qml/PerformancePage.qml
+msgid "Reset"
+msgstr "Przywróć domyślne"
+
+#: qml/PerformancePage.qml
+msgid "Respond faster"
+msgstr "Szybsza reakcja"
+
+#: qml/PerformancePage.qml
+msgid "Return the fans to automatic"
+msgstr "Przywróć automatyczne sterowanie wentylatorami"
+
+#: qml/PerformancePage.qml
+msgid "Return the power limits to the profile's own"
+msgstr "Przywróć własne limity mocy profilu"
+
+#: qml/PerformancePage.qml
+msgid "Save most"
+msgstr "Oszczędzaj najwięcej"
+
+#: qml/PerformancePage.qml
+msgid "Save some"
+msgstr "Oszczędzaj trochę"
+
+#: qml/PerformancePage.qml
+msgid "Save to %1"
+msgstr "Zapisz w: %1"
+
+#: qml/PerformancePage.qml
+msgid "Saving to %1…"
+msgstr "Zapisywanie: %1…"
+
+#: qml/PerformancePage.qml
+msgid "Short boost"
+msgstr "Krótki zryw"
+
+#: qml/PerformancePage.qml
+msgid "Shows the profile editor"
+msgstr "Pokazuje edytor profilu"
+
+#: qml/PerformancePage.qml
+msgid "Starts as a copy of %1."
+msgstr "Na początku to kopia profilu %1."
+
+#: qml/PerformancePage.qml
+msgid "Sustained"
+msgstr "Moc ciągła"
+
+#: qml/PerformancePage.qml
+msgid "Switch when plugged in or unplugged"
+msgstr "Przełączaj po podłączeniu i odłączeniu zasilania"
+
+#: qml/PerformancePage.qml
+msgid "The battery stops charging here while %1 is in use. A lower limit keeps it healthy longer."
+msgstr "W profilu %1 bateria ładuje się tylko do tego poziomu. Niższy limit dłużej utrzymuje ją w dobrym stanie."
+
+#: qml/PerformancePage.qml
+msgid "The battery stops charging here. A lower limit keeps it healthy longer."
+msgstr "Bateria ładuje się tylko do tego poziomu. Niższy limit dłużej utrzymuje ją w dobrym stanie."
+
+#: qml/PerformancePage.qml
+msgid "The firmware runs the fans. Drag a point to set your own curve."
+msgstr "Wentylatorami steruje sprzęt. Przeciągnij punkt, aby ustawić własną krzywą."
+
+#: qml/PerformancePage.qml
+msgid "Your profile sets the rate. One switched here stays until the profile changes."
+msgstr "Odświeżanie ustala profil. Zmiana dokonana tutaj obowiązuje do zmiany profilu."
+
+#: qml/PlasmoidItem.qml
+msgid "Connected"
+msgstr "Połączono"
+
+#: qml/PlasmoidItem.qml
+msgid "No device"
+msgstr "Brak urządzenia"
+
+#: qml/PlasmoidItem.qml
+msgid "Not connected"
+msgstr "Brak połączenia"
+
+#: qml/PlasmoidItem.qml
+msgid "Not set up"
+msgstr "Nieskonfigurowane"
+
+#: qml/PlasmoidItem.qml
+msgid "Off"
+msgstr "Wyłączone"
+
+#: qml/PlasmoidItem.qml
+msgid "On"
+msgstr "Włączone"
+
+#: qml/PlasmoidItem.qml
+msgid "Weather report"
+msgstr "Prognoza pogody"
+
+#: qml/TodayEvents.qml
+msgctxt "@info an event starting soon"
+msgid "In %1 min"
+msgid_plural "In %1 min"
+msgstr[0] "Za %1 min"
+msgstr[1] "Za %1 min"
+msgstr[2] "Za %1 min"
+
+#: qml/TodayEvents.qml
+msgctxt "@info an event under way"
+msgid "Now"
+msgstr "Teraz"
+
+#: qml/config.qml
+msgid "Appearance"
+msgstr "Wygląd"
+
+#: qml/config.qml
+msgid "Calendar"
+msgstr "Kalendarz"
+
+#: qml/config.qml
+msgid "Tray Entries"
+msgstr "Wpisy tacki"
+
+#: qml/main.qml
+msgctxt "@info:status %1 is the widget's name"
+msgid "%1 needs an update"
+msgstr "%1 wymaga uaktualnienia"
+
+#: qml/main.qml
+msgctxt "@info:status more than ninety-nine unread"
+msgid "99+"
+msgstr "99+"
+
+#: qml/main.qml
+msgid "AC power · %1"
+msgstr "Zasilanie sieciowe · %1"
+
+#: qml/main.qml
+msgid "Battery"
+msgstr "Bateria"
+
+#: qml/main.qml
+msgid "Battery and Control Center"
+msgstr "Bateria i Centrum sterowania"
+
+#: qml/main.qml
+msgctxt "@label the clock's page"
+msgid "Calendar"
+msgstr "Kalendarz"
+
+#: qml/main.qml
+msgid "Downloads: Transfer completed"
+msgstr "Pobrane: przesyłanie ukończone"
+
+#: qml/main.qml
+msgid "FINAL SCROLL TEST: This message is intentionally much longer than the notification rail can display at once. Rest on the bell and keep reading while the remaining sentence glides cleanly into view."
+msgstr "OSTATNI TEST PRZEWIJANIA: ta wiadomość jest celowo znacznie dłuższa, niż pasek powiadomień może pokazać naraz. Zatrzymaj wskaźnik na dzwonku i czytaj dalej, a reszta zdania płynnie się przesunie."
+
+#: qml/main.qml
+msgid "System Update: Packages are ready"
+msgstr "Uaktualnienie systemu: pakiety są gotowe"
+
+#: qml/main.qml
+msgid "Weather"
+msgstr "Pogoda"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info a linked calendar's status"
+msgid "This link no longer opens the calendar"
+msgstr "Ten odnośnik nie otwiera już kalendarza"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info a linked calendar's status"
+msgid "Couldn't reach this calendar"
+msgstr "Nie udało się połączyć z tym kalendarzem"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info a linked calendar's status"
+msgid "This calendar is too large to read"
+msgstr "Ten kalendarz jest za duży, aby go odczytać"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info a linked calendar's status"
+msgid "This link isn't a calendar"
+msgstr "Ten odnośnik nie prowadzi do kalendarza"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info the calendar of events kept on this computer"
+msgid "This computer"
+msgstr "Ten komputer"
+
+#: src/keepawake.cpp
+msgid "Keep awake is on in Control Center"
+msgstr "W Centrum sterowania włączono „Nie usypiaj”"
+
+#: src/systemtray.cpp
+msgctxt "@action:inmenu %1 is the widget's name"
+msgid "Configure %1…"
+msgstr "Ustawienia: %1…"
+
+#: src/systemtray.cpp
+msgctxt "@title Shuffle's name for this widget"
+msgid "Status Bar"
+msgstr "Pasek stanu"

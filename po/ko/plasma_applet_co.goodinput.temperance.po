@@ -1,0 +1,1197 @@
+# Korean translation of plasma_applet_co.goodinput.temperance.
+# No native speaker has read this yet. Made by machine; corrections are welcome.
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_co.goodinput.temperance\n"
+"Report-Msgid-Bugs-To: https://github.com/Good-Input-Co/temperance/issues\n"
+"POT-Creation-Date: 2026-12-26 12:00+0000\n"
+"PO-Revision-Date: 2026-12-26 12:00+0000\n"
+"Last-Translator: none yet\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: qml/AbstractItem.qml
+msgid "Disks & devices"
+msgstr "디스크와 장치"
+
+#: qml/AbstractItem.qml
+msgid "Display configuration"
+msgstr "디스플레이 설정"
+
+#: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
+msgid "%1 more waiting"
+msgid_plural "%1 more waiting"
+msgstr[0] "%1개 더 대기 중"
+
+#: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
+msgid "Dismiss"
+msgstr "알림 끄기"
+
+#: qml/AlertBanners.qml
+msgid "Keep for later"
+msgstr "나중에 보기"
+
+#: qml/AlertBanners.qml
+msgid "More"
+msgstr "더 보기"
+
+#: qml/AlertBanners.qml qml/NotificationHistoryPage.qml
+msgid "Show more"
+msgstr "더 보기"
+
+#: qml/AlertBanners.qml
+msgid "System alert"
+msgstr "시스템 경고"
+
+#: qml/AlertBanners.qml
+msgctxt "@info one important notification behind the ones showing"
+msgid "Waiting"
+msgstr "대기 중"
+
+#: qml/BackgroundAppItem.qml
+msgctxt "@action:inmenu"
+msgid "Quit %1"
+msgstr "%1 끝내기"
+
+#: qml/CalendarPage.qml
+msgctxt "@info an event answered maybe; %1 is its title"
+msgid "%1 (maybe)"
+msgstr "%1 (미정)"
+
+#: qml/CalendarPage.qml
+msgctxt "@info events not listed"
+msgid "%1 more"
+msgid_plural "%1 more"
+msgstr[0] "%1개 더"
+
+#: qml/CalendarPage.qml
+msgctxt "@info an event that lasts the whole day"
+msgid "All day"
+msgstr "하루 종일"
+
+#: qml/CalendarPage.qml
+msgid "No holidays"
+msgstr "공휴일 없음"
+
+#: qml/CalendarPage.qml
+msgid "Nothing scheduled"
+msgstr "일정 없음"
+
+#: qml/CalendarPage.qml
+msgid "Smaller calendar"
+msgstr "작은 달력"
+
+#: qml/ConfigAppearance.qml
+msgid "%1 px"
+msgstr "%1 px"
+
+#: qml/ConfigAppearance.qml
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1초"
+
+#: qml/ConfigAppearance.qml
+msgid "Banner lifetime:"
+msgstr "배너 표시 시간:"
+
+#: qml/ConfigAppearance.qml
+msgid "Celsius"
+msgstr "섭씨"
+
+#: qml/ConfigAppearance.qml
+msgid "Choose highlight color"
+msgstr "강조 색 선택"
+
+#: qml/ConfigAppearance.qml
+msgctxt "@action:button"
+msgid "Choose…"
+msgstr "선택…"
+
+#: qml/ConfigAppearance.qml
+msgid "Clock font:"
+msgstr "시계 글꼴:"
+
+#: qml/ConfigAppearance.qml
+msgid "Clock:"
+msgstr "시계:"
+
+#: qml/ConfigAppearance.qml
+msgid "Color a thin bar's count with the highlight"
+msgstr "얇은 막대의 개수를 강조 색으로 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Control Center:"
+msgstr "제어 센터:"
+
+#: qml/ConfigAppearance.qml
+msgid "Count them under the bell"
+msgstr "종 아이콘 아래에 개수 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Desktop entry name"
+msgstr "데스크톱 항목 이름"
+
+#: qml/ConfigAppearance.qml
+msgid "Desktop entry name opened by the weather header button"
+msgstr "날씨 머리글 단추로 여는 데스크톱 항목 이름"
+
+#: qml/ConfigAppearance.qml
+msgid "Fahrenheit"
+msgstr "화씨"
+
+#: qml/ConfigAppearance.qml
+msgid "Hidden"
+msgstr "숨김"
+
+#: qml/ConfigAppearance.qml
+msgid "Highlight color:"
+msgstr "강조 색:"
+
+#: qml/ConfigAppearance.qml
+msgid "In the menu"
+msgstr "메뉴에"
+
+#: qml/ConfigAppearance.qml
+msgid "In the row"
+msgstr "줄에"
+
+#: qml/ConfigAppearance.qml
+msgid "Lock:"
+msgstr "잠금:"
+
+#: qml/ConfigAppearance.qml
+msgid "Log out:"
+msgstr "로그아웃:"
+
+#: qml/ConfigAppearance.qml
+msgid "Manual width:"
+msgstr "직접 지정한 너비:"
+
+#: qml/ConfigAppearance.qml
+msgctxt "@info"
+msgid "No font matches"
+msgstr "일치하는 글꼴 없음"
+
+#: qml/ConfigAppearance.qml
+msgid "Notifications:"
+msgstr "알림:"
+
+#: qml/ConfigAppearance.qml
+msgid "Plasma's own notifications show them instead."
+msgstr "대신 Plasma 자체 알림이 표시돼요."
+
+#: qml/ConfigAppearance.qml
+msgid "Popup controls:"
+msgstr "팝업 단추:"
+
+#: qml/ConfigAppearance.qml
+msgid "Responsive layout:"
+msgstr "반응형 레이아웃:"
+
+#: qml/ConfigAppearance.qml
+msgid "Restart:"
+msgstr "다시 시작:"
+
+#: qml/ConfigAppearance.qml
+msgid "Same as the color scheme"
+msgstr "색 구성표와 같게"
+
+#: qml/ConfigAppearance.qml
+msgid "Scroll notifications in the ticker"
+msgstr "티커에서 알림 스크롤"
+
+#: qml/ConfigAppearance.qml
+msgctxt "@info:placeholder"
+msgid "Search fonts"
+msgstr "글꼴 검색"
+
+#: qml/ConfigAppearance.qml
+msgid "Selected tray entries become pills and leave the organized tray."
+msgstr "선택한 트레이 항목은 알약 단추로 바뀌고 정리된 트레이에서 빠져요."
+
+#: qml/ConfigAppearance.qml
+msgid "Session controls:"
+msgstr "세션 단추:"
+
+#: qml/ConfigAppearance.qml
+msgid "Show current conditions and temperature"
+msgstr "현재 날씨와 기온 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Show important notification banners"
+msgstr "중요한 알림 배너 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Show keep open pin"
+msgstr "열어 두기 핀 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the Keep awake button"
+msgstr "절전 안 함 단추 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the bell alone"
+msgstr "종 아이콘만 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the date"
+msgstr "날짜 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the notification ticker and bell"
+msgstr "알림 티커와 종 아이콘 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Show the time"
+msgstr "시간 표시"
+
+#: qml/ConfigAppearance.qml
+msgid "Shut down always shows. The others stand beside it as room allows, or wait in the menu."
+msgstr "컴퓨터 끄기는 항상 보여요. 나머지는 자리가 있으면 옆에, 없으면 메뉴에 있어요."
+
+#: qml/ConfigAppearance.qml
+msgid "Sleep:"
+msgstr "절전:"
+
+#: qml/ConfigAppearance.qml
+msgid "Switch user:"
+msgstr "사용자 전환:"
+
+#: qml/ConfigAppearance.qml
+msgid "System alerts:"
+msgstr "시스템 경고:"
+
+#: qml/ConfigAppearance.qml
+msgctxt "@info the system font's family name follows"
+msgid "System font (%1)"
+msgstr "시스템 글꼴(%1)"
+
+#: qml/ConfigAppearance.qml
+msgid "Temperature unit:"
+msgstr "온도 단위:"
+
+#: qml/ConfigAppearance.qml
+msgid "Until dismissed"
+msgstr "끌 때까지"
+
+#: qml/ConfigAppearance.qml
+msgid "Use an online fallback when the Weather widget has no temperature"
+msgstr "날씨 위젯에 기온이 없으면 온라인에서 가져오기"
+
+#: qml/ConfigAppearance.qml
+msgid "Use the live space between neighboring panel widgets"
+msgstr "옆 패널 위젯 사이의 빈 공간 사용"
+
+#: qml/ConfigAppearance.qml
+msgid "Weather application:"
+msgstr "날씨 앱:"
+
+#: qml/ConfigAppearance.qml
+msgid "Weather fallback:"
+msgstr "날씨 대체 정보:"
+
+#: qml/ConfigAppearance.qml
+msgid "Weather widget setting"
+msgstr "날씨 위젯 설정 따르기"
+
+#: qml/ConfigAppearance.qml
+msgid "Weather:"
+msgstr "날씨:"
+
+#: qml/ConfigAppearance.qml
+msgid "While notifications wait:"
+msgstr "알림이 대기 중일 때:"
+
+#: qml/ConfigAppearance.qml
+msgid "Your region's"
+msgstr "내 지역 설정"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@action:button"
+msgid "Add"
+msgstr "추가"
+
+#: qml/ConfigCalendar.qml
+msgid "Calendars:"
+msgstr "캘린더:"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@info a linked calendar's status"
+msgid "Checking…"
+msgstr "확인 중…"
+
+#: qml/ConfigCalendar.qml
+msgid "Choose this calendar's color"
+msgstr "이 캘린더의 색 선택"
+
+#: qml/ConfigCalendar.qml
+msgid "Color of %1"
+msgstr "%1의 색"
+
+#: qml/ConfigCalendar.qml
+msgid "Google Calendar gives this address as the secret address in iCal format, iCloud when a calendar is shared publicly, and Outlook when a calendar is published. Temperance only reads the calendar and checks it every 10 minutes. The address stays in this computer's settings; anyone who has it can read the calendar."
+msgstr "Google 캘린더에서는 iCal 형식의 비공개 주소이고, iCloud는 캘린더를 공개로 공유할 때, Outlook은 캘린더를 게시할 때 이 주소를 알려 줘요. Temperance는 캘린더를 읽기만 하고 10분마다 확인해요. 주소는 이 컴퓨터의 설정에만 저장돼요. 주소를 아는 사람은 누구나 캘린더를 읽을 수 있어요."
+
+#: qml/ConfigCalendar.qml
+msgid "Link a calendar:"
+msgstr "캘린더 연결:"
+
+#: qml/ConfigCalendar.qml
+msgid "No calendars linked"
+msgstr "연결된 캘린더 없음"
+
+#: qml/ConfigCalendar.qml
+msgid "Paste a private calendar address"
+msgstr "비공개 캘린더 주소 붙여넣기"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@info a calendar link not yet saved"
+msgid "Read once you apply"
+msgstr "적용하면 읽어 와요"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@action:button"
+msgid "Remove"
+msgstr "제거"
+
+#: qml/ConfigCalendar.qml
+msgctxt "@info %1 is a time"
+msgid "Updated %1"
+msgstr "%1에 업데이트됨"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Always show this System Tray item"
+msgid "Always show"
+msgstr "항상 표시"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@option:check, This is referring to system tray entries"
+msgid "Always show all"
+msgstr "항상 모두 표시"
+
+#: qml/ConfigGeneral.qml
+msgid "Application Status"
+msgstr "앱 상태"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@info:usagetip under a combobox when Touch Mode is on"
+msgid "Automatically set to Large when in Touch Mode"
+msgstr "터치 모드에서는 자동으로 크게 설정돼요"
+
+#: qml/ConfigGeneral.qml
+msgid "Bottom-to-top"
+msgstr "아래에서 위로"
+
+#: qml/ConfigGeneral.qml
+msgid "Communications"
+msgstr "통신"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@label:listbox Which direction system tray icons in the Panel emerge from the expander arrow"
+msgid "Direction:"
+msgstr "방향:"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@info:usagetip"
+msgid "Disabling the Notifications widget is not recommended, as notifications sent by apps will no longer be shown.<nl/><nl/>Only do this if you’ve manually added a standalone Notifications widget somewhere else, or are intentionally using a 3rd-party notification manager to handle notifications."
+msgstr "알림 위젯은 끄지 않는 것이 좋아요. 끄면 앱이 보내는 알림이 더 이상 표시되지 않아요.<nl/><nl/>다른 곳에 알림 위젯을 따로 추가했거나 다른 알림 관리 프로그램을 일부러 쓰는 경우에만 끄세요."
+
+#: qml/ConfigGeneral.qml
+msgctxt "@info:usagetip"
+msgid "Disabling the clipboard is not recommended, as it will cause copied data to be lost when the application it was copied from is closed.<nl/><nl/>Only do this if you’ve manually added a standalone Clipboard widget somewhere else, or are using a 3rd-party clipboard manager. Also, instead consider configuring the clipboard to not save history, or to only remember one item at a time."
+msgstr "클립보드는 끄지 않는 것이 좋아요. 끄면 복사한 앱을 닫을 때 복사한 내용이 사라져요.<nl/><nl/>다른 곳에 클립보드 위젯을 따로 추가했거나 다른 클립보드 관리 프로그램을 쓰는 경우에만 끄세요. 대신 클립보드가 기록을 저장하지 않거나 한 번에 하나만 기억하도록 설정할 수도 있어요."
+
+#: qml/ConfigGeneral.qml
+msgctxt "@title:column"
+msgid "Entries"
+msgstr "항목"
+
+#: qml/ConfigGeneral.qml
+msgid "Hardware Control"
+msgstr "하드웨어 제어"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@action:button"
+msgid "I understand the risks"
+msgstr "위험을 이해했어요"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Large"
+msgstr "크게"
+
+#: qml/ConfigGeneral.qml
+msgid "Left-to-right"
+msgstr "왼쪽에서 오른쪽으로"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@info:usagetip"
+msgid "Look for a setting in <application>%1</application> to disable its tray icon before doing it here. Some apps’ tray icons were not designed to be disabled, and using this setting may cause them to behave unexpectedly.<nl/><nl/>Use this setting at your own risk, and do not report issues to KDE or the app’s author."
+msgstr "여기서 끄기 전에 <application>%1</application> 앱의 설정에서 트레이 아이콘을 끌 수 있는지 먼저 찾아보세요. 일부 앱의 트레이 아이콘은 끄도록 만들어지지 않아서, 이 설정을 쓰면 앱이 예상과 다르게 동작할 수 있어요.<nl/><nl/>이 설정으로 생기는 문제는 사용자 책임이에요. KDE나 앱 제작자에게 신고하지 마세요."
+
+#: qml/ConfigGeneral.qml
+msgid "Miscellaneous"
+msgstr "기타"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Never show this System Tray item; disable it"
+msgid "Never show (disabled)"
+msgstr "표시 안 함(사용 안 함)"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Normal"
+msgstr "보통"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@label:listbox Whether the system tray icons in the Panel always stay small or scale with the Panel's size"
+msgid "Panel icon size:"
+msgstr "패널 아이콘 크기:"
+
+#: qml/ConfigGeneral.qml
+msgid "Right-to-left"
+msgstr "오른쪽에서 왼쪽으로"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon size"
+msgid "Scale with Panel height"
+msgstr "패널 높이에 맞추기"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon size"
+msgid "Scale with Panel width"
+msgstr "패널 너비에 맞추기"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Show this System Tray item only in the expanded popup"
+msgid "Show only in popup"
+msgstr "팝업에만 표시"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Show this System Tray item when relevant"
+msgid "Show when relevant"
+msgstr "필요할 때 표시"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon size"
+msgid "Small"
+msgstr "작게"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Small"
+msgstr "좁게"
+
+#: qml/ConfigGeneral.qml
+msgctxt "@label:listbox The spacing between system tray icons in the Panel"
+msgid "Spacing:"
+msgstr "간격:"
+
+#: qml/ConfigGeneral.qml
+msgid "System Services"
+msgstr "시스템 서비스"
+
+#: qml/ConfigGeneral.qml
+msgid "Top-to-bottom"
+msgstr "위에서 아래로"
+
+#: qml/ControlCenterPage.qml
+msgid "Brightness"
+msgstr "밝기"
+
+#: qml/ControlCenterPage.qml
+msgid "Keep awake"
+msgstr "절전 안 함"
+
+#: qml/ControlCenterPage.qml
+msgid "Open brightness settings"
+msgstr "밝기 설정 열기"
+
+#: qml/ControlCenterPage.qml
+msgid "Open sound settings"
+msgstr "소리 설정 열기"
+
+#: qml/ControlCenterPage.qml qml/ExpandedRepresentation.qml qml/PerformancePage.qml
+msgid "Performance"
+msgstr "성능"
+
+#: qml/ControlCenterPage.qml
+msgid "The session action is unavailable or could not be started. Please try again."
+msgstr "세션 동작을 쓸 수 없거나 시작하지 못했어요. 다시 시도하세요."
+
+#: qml/ControlCenterPage.qml
+msgctxt "@info keep awake ends at this time"
+msgid "Until %1"
+msgstr "%1까지"
+
+#: qml/ControlCenterPage.qml
+msgid "Until you sign out"
+msgstr "로그아웃할 때까지"
+
+#: qml/ControlCenterPage.qml
+msgid "Volume"
+msgstr "음량"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Add new device"
+msgstr "새 장치 추가"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Back"
+msgstr "뒤로"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Configure system tray icons"
+msgstr "시스템 트레이 아이콘 설정"
+
+#: qml/ExpandedRepresentation.qml qml/main.qml
+msgid "Control Center"
+msgstr "제어 센터"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Do not disturb"
+msgstr "방해하지 않음"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Keep open"
+msgstr "열어 두기"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Larger calendar"
+msgstr "큰 달력"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Lock"
+msgstr "잠금"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Log out"
+msgstr "로그아웃"
+
+#: qml/ExpandedRepresentation.qml
+msgid "More session options"
+msgstr "세션 옵션 더 보기"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Next month"
+msgstr "다음 달"
+
+#: qml/ExpandedRepresentation.qml
+msgid "No weather right now"
+msgstr "지금은 날씨 정보가 없어요"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Notifications & Events"
+msgstr "알림과 일정"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Open system settings"
+msgstr "시스템 설정 열기"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Open weather"
+msgstr "날씨 열기"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Previous month"
+msgstr "이전 달"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Restart"
+msgstr "다시 시작"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Shut down"
+msgstr "컴퓨터 끄기"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Sleep"
+msgstr "절전"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Switch user"
+msgstr "사용자 전환"
+
+#: qml/ExpandedRepresentation.qml qml/main.qml
+msgid "System Tray"
+msgstr "시스템 트레이"
+
+#: qml/ExpandedRepresentation.qml
+msgctxt "@action:button go to the current month"
+msgid "Today"
+msgstr "오늘"
+
+#: qml/ExpandedRepresentation.qml
+msgid "Weather comes back once you're online and the forecast service answers. Nothing for you to do."
+msgstr "인터넷에 연결되고 예보 서비스가 응답하면 날씨가 다시 나와요. 따로 할 일은 없어요."
+
+#: qml/ExpanderArrow.qml
+msgid "Close popup"
+msgstr "팝업 닫기"
+
+#: qml/ExpanderArrow.qml
+msgid "Show all the items in the system tray in a popup"
+msgstr "시스템 트레이의 모든 항목을 팝업으로 표시"
+
+#: qml/ExpanderArrow.qml
+msgid "Show hidden icons"
+msgstr "숨은 아이콘 표시"
+
+#: qml/HiddenItemsView.qml
+msgctxt "Some letters with tall characters, ascenders, descenders, etc"
+msgid "AILlmyjgGJP"
+msgstr "AILlmyjgGJP가힣"
+
+#: qml/HiddenItemsView.qml
+msgctxt "@info:whatsthis accessible description for popup grid"
+msgid "Grid with %1 items in %2 columns"
+msgstr "항목 %1개, %2열 격자"
+
+#: qml/LevelReading.qml
+msgid "Brightness %1%"
+msgstr "밝기 %1%"
+
+#: qml/LevelReading.qml
+msgid "Keyboard light %1%"
+msgstr "키보드 조명 %1%"
+
+#: qml/LevelReading.qml
+msgid "Microphone muted"
+msgstr "마이크 음소거됨"
+
+#: qml/LevelReading.qml
+msgid "Microphone on"
+msgstr "마이크 켜짐"
+
+#: qml/LevelReading.qml
+msgid "Volume %1%"
+msgstr "음량 %1%"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info %1 is a program's vendor and name"
+msgid "%1 is showing notifications instead."
+msgstr "대신 다른 프로그램에서 알림을 표시하고 있어요: %1"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info how long ago a notification came"
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] "%1분"
+
+#: qml/NotificationHistoryPage.qml
+msgid "%1 unread"
+msgid_plural "%1 unread"
+msgstr[0] "읽지 않음 %1개"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@label how many came in during Do Not Disturb, and when"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@label how many came in during Do Not Disturb, and from when to when"
+msgid "%1 · %2 to %3"
+msgstr "%1 · %2~%3"
+
+#: qml/NotificationHistoryPage.qml
+msgid "All caught up"
+msgstr "모두 확인했어요"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Another program is showing notifications instead."
+msgstr "다른 프로그램이 대신 알림을 표시하고 있어요."
+
+#: qml/NotificationHistoryPage.qml
+msgid "Clear"
+msgstr "비우기"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Clear notifications from %1"
+msgstr "%1 알림 비우기"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Collapse"
+msgstr "접기"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Demo notification"
+msgstr "시범 알림"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Dismiss event: %1"
+msgstr "일정 끄기: %1"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Dismiss notification: %1"
+msgstr "알림 끄기: %1"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@title the notifications from before Do Not Disturb"
+msgid "Earlier"
+msgstr "이전"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Expand"
+msgstr "펴기"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Notifications"
+msgstr "알림"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Notifications aren't available"
+msgstr "알림을 쓸 수 없어요"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info a notification that came less than a minute ago"
+msgid "Now"
+msgstr "지금"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Recent"
+msgstr "최근"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@action:button answer a message"
+msgid "Reply"
+msgstr "답장"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info:placeholder"
+msgid "Reply to %1"
+msgstr "%1에 답장"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@action:button send the reply"
+msgid "Send"
+msgstr "보내기"
+
+#: qml/NotificationHistoryPage.qml
+msgid "Show less"
+msgstr "간단히 보기"
+
+#: qml/NotificationHistoryPage.qml
+msgid "The adaptive rail and notification history are working."
+msgstr "적응형 레일과 알림 기록이 작동 중이에요."
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@title the day's calendar events"
+msgid "Today"
+msgstr "오늘"
+
+#: qml/NotificationHistoryPage.qml
+msgid "While you were focused"
+msgstr "집중하는 동안"
+
+#: qml/NotificationHistoryPage.qml
+msgid "While you were sharing"
+msgstr "화면을 공유하는 동안"
+
+#: qml/NotificationHistoryPage.qml
+msgctxt "@info when a notification came"
+msgid "Yesterday"
+msgstr "어제"
+
+#: qml/NotificationHistoryPage.qml
+msgid "this app"
+msgstr "이 앱"
+
+#: qml/NotificationRail.qml
+msgctxt "@info:tooltip"
+msgid "Notifications"
+msgstr "알림"
+
+#: qml/NotificationRail.qml
+msgctxt "@info:tooltip"
+msgid "Notifications, %1 unread"
+msgid_plural "Notifications, %1 unread"
+msgstr[0] "알림, 읽지 않음 %1개"
+
+#: qml/NotificationRail.qml
+msgid "Review all notifications"
+msgstr "모든 알림 보기"
+
+#: qml/OrganizedTrayPage.qml
+msgid "Apps"
+msgstr "앱"
+
+#: qml/OrganizedTrayPage.qml
+msgid "Devices"
+msgstr "장치"
+
+#: qml/OrganizedTrayPage.qml
+msgid "System"
+msgstr "시스템"
+
+#: qml/PerformancePage.qml
+msgid "%1 Hz refresh rate"
+msgstr "화면 주사율 %1 Hz"
+
+#: qml/PerformancePage.qml
+msgid "%1 W"
+msgstr "%1 W"
+
+#: qml/PerformancePage.qml
+msgid "%1 is already a profile"
+msgstr "%1 프로필이 이미 있어요"
+
+#: qml/PerformancePage.qml
+msgid "%1 °C · fans at %2%"
+msgstr "%1 °C · 팬 %2%"
+
+#: qml/PerformancePage.qml
+msgid "%1%"
+msgstr "%1%"
+
+#: qml/PerformancePage.qml
+msgid "%1% · Balanced"
+msgstr "%1% · 균형"
+
+#: qml/PerformancePage.qml
+msgid "%1% · Max life"
+msgstr "%1% · 최대 수명"
+
+#: qml/PerformancePage.qml
+msgid "%1% · Standard"
+msgstr "%1% · 표준"
+
+#: qml/PerformancePage.qml
+msgid "A limit above %1 W stays as it is until you move its slider."
+msgstr "%1 W를 넘는 제한은 슬라이더를 움직이기 전까지 그대로 유지돼요."
+
+#: qml/PerformancePage.qml
+msgid "Balanced"
+msgstr "균형"
+
+#: qml/PerformancePage.qml
+msgid "Cancel"
+msgstr "취소"
+
+#: qml/PerformancePage.qml
+msgid "Charge limit"
+msgstr "충전 제한"
+
+#: qml/PerformancePage.qml
+msgid "Couldn't create %1."
+msgstr "%1 프로필을 만들지 못했어요."
+
+#: qml/PerformancePage.qml
+msgid "Couldn't create %1: %2"
+msgstr "%1 프로필을 만들지 못했어요: %2"
+
+#: qml/PerformancePage.qml
+msgid "Couldn't save to %1, which is unchanged."
+msgstr "%1 프로필에 저장하지 못했어요. 프로필은 그대로예요."
+
+#: qml/PerformancePage.qml
+msgid "Couldn't save to %1, which is unchanged: %2"
+msgstr "%1 프로필에 저장하지 못했어요. 프로필은 그대로예요: %2"
+
+#: qml/PerformancePage.qml
+msgid "Create"
+msgstr "만들기"
+
+#: qml/PerformancePage.qml
+msgid "Create %1"
+msgstr "%1 만들기"
+
+#: qml/PerformancePage.qml
+msgid "Creating %1…"
+msgstr "%1 만드는 중…"
+
+#: qml/PerformancePage.qml
+msgid "Drag a point to change it. Fans speed up as the chip warms."
+msgstr "점을 끌어서 바꾸세요. 칩이 뜨거워질수록 팬이 빨라져요."
+
+#: qml/PerformancePage.qml
+msgid "Edit a profile"
+msgstr "프로필 편집"
+
+#: qml/PerformancePage.qml
+msgid "Energy use"
+msgstr "에너지 사용"
+
+#: qml/PerformancePage.qml
+msgid "Fan curve"
+msgstr "팬 곡선"
+
+#: qml/PerformancePage.qml
+msgid "Fan curve · automatic"
+msgstr "팬 곡선 · 자동"
+
+#: qml/PerformancePage.qml
+msgid "Fast boost"
+msgstr "빠른 부스트"
+
+#: qml/PerformancePage.qml
+msgid "Fastest"
+msgstr "가장 빠르게"
+
+#: qml/PerformancePage.qml
+msgid "Folds the profile editor away"
+msgstr "프로필 편집기를 접어요"
+
+#: qml/PerformancePage.qml
+msgid "Go back to editing %1"
+msgstr "%1 편집으로 돌아가기"
+
+#: qml/PerformancePage.qml
+msgid "Make a new profile from a copy of %1"
+msgstr "%1 프로필을 복사해 새 프로필 만들기"
+
+#: qml/PerformancePage.qml
+msgid "Manual"
+msgstr "수동"
+
+#: qml/PerformancePage.qml
+msgid "Name"
+msgstr "이름"
+
+#: qml/PerformancePage.qml
+msgid "New"
+msgstr "새로 만들기"
+
+#: qml/PerformancePage.qml
+msgid "New profile"
+msgstr "새 프로필"
+
+#: qml/PerformancePage.qml
+msgid "New profile name"
+msgstr "새 프로필 이름"
+
+#: qml/PerformancePage.qml
+msgid "On battery"
+msgstr "배터리 사용 중"
+
+#: qml/PerformancePage.qml
+msgid "Performance profile"
+msgstr "성능 프로필"
+
+#: qml/PerformancePage.qml
+msgid "Plugged in"
+msgstr "전원 연결됨"
+
+#: qml/PerformancePage.qml
+msgid "Power limits"
+msgstr "전력 제한"
+
+#: qml/PerformancePage.qml
+msgid "Power limits · the profile's own"
+msgstr "전력 제한 · 프로필 기본값"
+
+#: qml/PerformancePage.qml
+msgid "Profile"
+msgstr "프로필"
+
+#: qml/PerformancePage.qml
+msgid "Profile to edit"
+msgstr "편집할 프로필"
+
+#: qml/PerformancePage.qml
+msgid "Quiet"
+msgstr "저소음"
+
+#: qml/PerformancePage.qml
+msgid "Reset"
+msgstr "기본값으로"
+
+#: qml/PerformancePage.qml
+msgid "Respond faster"
+msgstr "더 빠르게 반응"
+
+#: qml/PerformancePage.qml
+msgid "Return the fans to automatic"
+msgstr "팬을 자동으로 되돌리기"
+
+#: qml/PerformancePage.qml
+msgid "Return the power limits to the profile's own"
+msgstr "전력 제한을 프로필 기본값으로 되돌리기"
+
+#: qml/PerformancePage.qml
+msgid "Save most"
+msgstr "최대한 절약"
+
+#: qml/PerformancePage.qml
+msgid "Save some"
+msgstr "조금 절약"
+
+#: qml/PerformancePage.qml
+msgid "Save to %1"
+msgstr "%1에 저장"
+
+#: qml/PerformancePage.qml
+msgid "Saving to %1…"
+msgstr "%1에 저장하는 중…"
+
+#: qml/PerformancePage.qml
+msgid "Short boost"
+msgstr "짧은 부스트"
+
+#: qml/PerformancePage.qml
+msgid "Shows the profile editor"
+msgstr "프로필 편집기를 표시해요"
+
+#: qml/PerformancePage.qml
+msgid "Starts as a copy of %1."
+msgstr "%1의 복사본으로 시작해요."
+
+#: qml/PerformancePage.qml
+msgid "Sustained"
+msgstr "지속"
+
+#: qml/PerformancePage.qml
+msgid "Switch when plugged in or unplugged"
+msgstr "전원을 연결하거나 뽑을 때 전환"
+
+#: qml/PerformancePage.qml
+msgid "The battery stops charging here while %1 is in use. A lower limit keeps it healthy longer."
+msgstr "%1 사용 중에는 여기까지만 배터리를 충전해요. 제한이 낮을수록 배터리가 오래가요."
+
+#: qml/PerformancePage.qml
+msgid "The battery stops charging here. A lower limit keeps it healthy longer."
+msgstr "여기까지만 배터리를 충전해요. 제한이 낮을수록 배터리가 오래가요."
+
+#: qml/PerformancePage.qml
+msgid "The firmware runs the fans. Drag a point to set your own curve."
+msgstr "펌웨어가 팬을 조절해요. 점을 끌어서 직접 곡선을 정할 수 있어요."
+
+#: qml/PerformancePage.qml
+msgid "Your profile sets the rate. One switched here stays until the profile changes."
+msgstr "주사율은 프로필이 정해요. 여기서 바꾼 값은 프로필이 바뀔 때까지 유지돼요."
+
+#: qml/PlasmoidItem.qml
+msgid "Connected"
+msgstr "연결됨"
+
+#: qml/PlasmoidItem.qml
+msgid "No device"
+msgstr "장치 없음"
+
+#: qml/PlasmoidItem.qml
+msgid "Not connected"
+msgstr "연결 안 됨"
+
+#: qml/PlasmoidItem.qml
+msgid "Not set up"
+msgstr "설정 안 됨"
+
+#: qml/PlasmoidItem.qml
+msgid "Off"
+msgstr "꺼짐"
+
+#: qml/PlasmoidItem.qml
+msgid "On"
+msgstr "켜짐"
+
+#: qml/PlasmoidItem.qml
+msgid "Weather report"
+msgstr "날씨 정보"
+
+#: qml/TodayEvents.qml
+msgctxt "@info an event starting soon"
+msgid "In %1 min"
+msgid_plural "In %1 min"
+msgstr[0] "%1분 후"
+
+#: qml/TodayEvents.qml
+msgctxt "@info an event under way"
+msgid "Now"
+msgstr "지금"
+
+#: qml/config.qml
+msgid "Appearance"
+msgstr "모양"
+
+#: qml/config.qml
+msgid "Calendar"
+msgstr "캘린더"
+
+#: qml/config.qml
+msgid "Tray Entries"
+msgstr "트레이 항목"
+
+#: qml/main.qml
+msgctxt "@info:status %1 is the widget's name"
+msgid "%1 needs an update"
+msgstr "%1 업데이트 필요"
+
+#: qml/main.qml
+msgctxt "@info:status more than ninety-nine unread"
+msgid "99+"
+msgstr "99+"
+
+#: qml/main.qml
+msgid "AC power · %1"
+msgstr "전원 연결 · %1"
+
+#: qml/main.qml
+msgid "Battery"
+msgstr "배터리"
+
+#: qml/main.qml
+msgid "Battery and Control Center"
+msgstr "배터리와 제어 센터"
+
+#: qml/main.qml
+msgctxt "@label the clock's page"
+msgid "Calendar"
+msgstr "캘린더"
+
+#: qml/main.qml
+msgid "Downloads: Transfer completed"
+msgstr "다운로드: 전송 완료"
+
+#: qml/main.qml
+msgid "FINAL SCROLL TEST: This message is intentionally much longer than the notification rail can display at once. Rest on the bell and keep reading while the remaining sentence glides cleanly into view."
+msgstr "마지막 스크롤 시험: 이 메시지는 알림 레일이 한 번에 보여 줄 수 있는 길이보다 일부러 훨씬 길게 썼어요. 종 아이콘에 포인터를 올려 두고 계속 읽으면 나머지 문장이 부드럽게 흘러나와요."
+
+#: qml/main.qml
+msgid "System Update: Packages are ready"
+msgstr "시스템 업데이트: 패키지 준비됨"
+
+#: qml/main.qml
+msgid "Weather"
+msgstr "날씨"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info a linked calendar's status"
+msgid "This link no longer opens the calendar"
+msgstr "이 링크로는 더 이상 캘린더가 열리지 않아요"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info a linked calendar's status"
+msgid "Couldn't reach this calendar"
+msgstr "이 캘린더에 연결하지 못했어요"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info a linked calendar's status"
+msgid "This calendar is too large to read"
+msgstr "이 캘린더는 너무 커서 읽을 수 없어요"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info a linked calendar's status"
+msgid "This link isn't a calendar"
+msgstr "이 링크는 캘린더가 아니에요"
+
+#: src/calendarfeeds.cpp
+msgctxt "@info the calendar of events kept on this computer"
+msgid "This computer"
+msgstr "이 컴퓨터"
+
+#: src/keepawake.cpp
+msgid "Keep awake is on in Control Center"
+msgstr "제어 센터에서 절전 안 함을 켰어요"
+
+#: src/systemtray.cpp
+msgctxt "@action:inmenu %1 is the widget's name"
+msgid "Configure %1…"
+msgstr "%1 설정…"
+
+#: src/systemtray.cpp
+msgctxt "@title Shuffle's name for this widget"
+msgid "Status Bar"
+msgstr "상태 표시줄"
