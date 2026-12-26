@@ -1,11 +1,12 @@
 <p align="center">
-  <img src="assets/readme/hero-bar.jpg" alt="Control Center open under the Status Bar" width="100%">
+  <img src="assets/readme/hero-bar.jpg" alt="Control Center open under the bar on a Shuffle desktop, with volume, brightness and six buttons" width="100%">
 </p>
 
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/name-dark.png"><img src="assets/readme/name-light.png" alt="Temperance" width="404"></picture></h1>
 
-A Status Bar for KDE Plasma: notifications, weather, battery, common controls,
-the System Tray and the time, in one panel widget.
+Your notifications, quick settings, system tray, weather and clock in one KDE
+Plasma panel widget. Temperance takes the place of Plasma's System Tray and
+Digital Clock. Made for touch, and it works with a mouse too.
 
 <p>
   <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-install-dark.png"><img src="assets/readme/pill-install-light.png" alt="Install" width="88"></picture></a>
@@ -14,26 +15,29 @@ the System Tray and the time, in one panel widget.
   <a href="https://shuffleplasma.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/pill-shuffle-dark.png"><img src="assets/readme/pill-shuffle-light.png" alt="Shuffle for Plasma" width="189"></picture></a>
 </p>
 
-For KDE Plasma 6, tested on Plasma 6.8.3. Free and open source.
+Free and open source, for KDE Plasma 6.7 or newer. Tested on Plasma 6.8.3. Works
+on its own; part of Shuffle for Plasma.
 
 ## What you get
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="assets/readme/features/notifications-bar.jpg" alt="A notification passing through the Status Bar"><br><b>Notifications &amp; Events</b><br>Notifications pass through the bar, then wait in a history under today's events.</td>
-    <td width="50%" valign="top"><img src="assets/readme/features/control-bar.jpg" alt="Control Center opened from the Status Bar"><br><b>Control Center</b><br>Volume, brightness, connections, Keep awake and, where supported, performance profiles. Sleep, Restart and Shut down sit in its header.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/notifications-bar.jpg" alt="One line in the bar reading &quot;Recordbox, New album added: Road Trip&quot;, beside a count of 2"><br><b>Notifications &amp; Events</b><br>A new notification shows as a line in the bar, as here. Tap the bell, or its count, for the full list and today's events.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/control-bar.jpg" alt="Control Center with volume and brightness levels above buttons for Networks, Bluetooth, Cards, KDE Connect, Keyboard and Keep awake"><br><b>Control Center</b><br>Volume, brightness, networks, Bluetooth and Keep awake, with power buttons at the top. You choose which buttons show.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="assets/readme/features/calendar-bar.jpg" alt="The calendar opened from the clock in the Status Bar"><br><b>Clock and calendar</b><br>The time, and the date if you like. Tap for a month with holidays and your calendars.</td>
-    <td width="50%" valign="top"><b>System Tray</b><br>App and device icons, each shown in the bar, the popup, or nowhere.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/calendar-bar.jpg" alt="December beside three days of events, with Film night at 8:00 p.m."><br><b>Clock and calendar</b><br>Tap the time for a month with holidays, the calendars you link and the next few days.</td>
+    <td width="50%" valign="top"><img src="assets/readme/features/weather-1226.jpg" alt="The right end of the Status Bar, with a moon and 26 degrees beside the connection and battery icons"><br><b>Weather</b><br>The temperature in the bar, and the forecast a tap away. Off until you turn it on.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><b>Weather</b><br>Current conditions and temperature, off until you turn it on.</td>
-    <td width="50%" valign="top"><b>Fits the panel</b><br>Fills the free space, slims for thin panels and stops pages above a bottom dock.</td>
+    <td width="50%" valign="top"><b>System Tray</b><br>Your apps' and devices' icons, sorted into groups. Choose which stay in the bar and which stay hidden.</td>
+    <td width="50%" valign="top"><b>Fits your panel</b><br>Uses the free space beside your other widgets, and gets slimmer on a thin panel.</td>
   </tr>
 </table>
 
-It replaces Plasma's System Tray presentation and brings its own clock, which you can turn off.
+The pictures are from a Shuffle desktop, which draws its own clock. Elsewhere the
+clock is at Temperance's right end. Control Center's buttons look different now:
+one that's on is grey with a colored icon. **Cards** needs Kadunce, a separate app.
 
 ## Controls
 
@@ -46,28 +50,36 @@ It replaces Plasma's System Tray presentation and brings its own clock, which yo
   <tr><td><b>Weather</b></td><td>Tap the weather icon</td><td>—</td></tr>
 </table>
 
-Tap an open page's icon again to close it. Every other input is in [docs/INPUT.md](docs/INPUT.md).
+Tap the icon again to close its page. Every tap and key, and what happens, is in
+[docs/INPUT.md](docs/INPUT.md).
 
 ## Install
 
-**Quick start** for Arch Linux or CachyOS with Plasma 6, in Konsole:
+**Quick start** for Arch Linux or CachyOS with Plasma 6.7 or newer. Paste this
+into Konsole, Plasma's terminal:
 
 ```bash
-sudo pacman -Syu
+sudo pacman -Syu --needed base-devel git cmake ninja python dbus extra-cmake-modules qt6-base qt6-declarative qt6-tools kcalendarcore kconfig kcoreaddons kiconthemes ki18n kitemmodels kjobwidgets kio kservice kstatusnotifieritem kwindowsystem kxmlgui kpackage libplasma plasma-workspace pulseaudio-qt libkscreen layer-shell-qt powerdevil kdeclarative kcmutils kirigami ksvg breeze-icons kdeplasma-addons ttf-dejavu noto-fonts
 git clone https://github.com/Good-Input-Co/temperance.git
 cd temperance && ./packaging/build-release.sh
 cd release/Temperance-*/ && ./install-system.sh
 ```
 
-Then put Temperance on the panel (step 4). Every step, explained, is below.
+It builds the widget, runs its tests, asks for your password and restarts the
+panel. Then right-click the panel, choose **Add Widgets…** and drag
+**Temperance** onto it. Remove Plasma's System Tray and Digital Clock, so
+nothing shows twice. If the first line updated Plasma or the kernel, restart the
+computer.
+
+After every Plasma or Qt update, build and install it again (step 6). Until you
+do, Temperance shows only a message that it needs an update.
 
 <details>
 <summary>Step by step</summary>
 
-These steps are for Arch Linux or CachyOS running KDE Plasma 6.7 or newer in a
-Wayland session, the default on both. Temperance is built on your computer
-from this page's code, so you type a few commands into **Konsole**, Plasma's
-terminal. Open it from the application launcher.
+Temperance is built on your computer from the code on this page. Open **Konsole**
+from the application launcher to type the commands. You need a Wayland session,
+the default on Arch Linux and CachyOS.
 
 ### 1. What you need
 
@@ -77,31 +89,18 @@ Check your Plasma version. It must say 6.7 or higher:
 plasmashell --version
 ```
 
-Bring the computer up to date. If you just did this for another part of the
-suite, skip it:
+Then run the quick start's first line, from `sudo pacman` to `noto-fonts`. It
+updates the computer and installs what the build needs. Type your password when
+asked, and answer `Y`.
 
-```bash
-sudo pacman -Syu
-```
-
-Restart the computer only if that update installed a new `kwin`,
-`plasma-workspace` or kernel (`linux`, or `linux-cachyos` on CachyOS): Temperance is built against what is
-installed, so that has to be what is running.
-
-Then install what the build needs. Type your password when asked, and answer
-`Y`:
-
-```bash
-sudo pacman -S --needed base-devel git cmake ninja python dbus extra-cmake-modules qt6-base qt6-declarative qt6-tools kcalendarcore kconfig kcoreaddons kiconthemes ki18n kitemmodels kjobwidgets kio kservice kstatusnotifieritem kwindowsystem kxmlgui kpackage libplasma plasma-workspace pulseaudio-qt libkscreen layer-shell-qt powerdevil kdeclarative kcmutils kirigami ksvg breeze-icons kdeplasma-addons ttf-dejavu noto-fonts
-```
-
-If pacman says a package **is up to date -- skipping**, or **there is nothing
-to do**, that is normal: it is already installed.
+Restart if that updated `kwin`, `plasma-workspace` or the kernel (`linux` or
+`linux-cachyos`). Temperance is built for the versions you have
+installed, so those must be the ones running.
 
 ### 2. Download
 
 This puts the code in a folder called `temperance` in your home folder. Use
-`git`, not GitHub's Download ZIP: the build reads the download's history.
+`git`, not GitHub's Download ZIP, because the build reads the Git history.
 
 ```bash
 cd ~
@@ -111,49 +110,44 @@ cd temperance
 
 ### 3. Install
 
-Build it. It ends with **Built
-release/Temperance-…tar.gz**:
+Build it. This also runs the tests, and ends with **Built** and the path of a
+`Temperance-…tar.gz` file:
 
 ```bash
 ./packaging/build-release.sh
 ```
 
-Then install what it built. It asks for your password in Konsole (nothing
-shows as you type) and restarts the panel, which blinks out for a moment; your
-windows stay open:
+Then install what it built. Nothing shows as you type the password. The panel
+disappears for a moment as it restarts, and your windows stay open:
 
 ```bash
 cd release/Temperance-*/
 ./install-system.sh
 ```
 
-It ends with **Installed Temperance and restarted the panel**.
+It says **Installed Temperance and restarted the panel**. If it adds that the
+panel hasn't loaded it yet, sign out and back in.
 
 ### 4. Put it on the panel
 
-1. Right-click an empty part of the panel and choose **Add Widgets…**.
-2. Search for **Temperance** and drag it onto the panel. It needs a
-   horizontal panel, such as Plasma's own along the bottom.
-3. Temperance brings its own tray, notifications and clock. Remove Plasma's
-   **System Tray** and **Digital Clock** from that panel, so they don't show
-   twice: right-click each and choose **Remove**, or remove them in the
-   panel's edit mode.
+1. Right-click the panel and choose **Add Widgets…**.
+2. Search for **Temperance** and drag it onto a horizontal panel, such as
+   Plasma's own along the bottom.
+3. Right-click Plasma's **System Tray** and **Digital Clock** on that panel and
+   choose **Remove**, so nothing shows twice.
 
 ### 5. Check it worked
 
-- The bar shows a bell, a network icon, the battery where there is one, a tray
-  icon and the time.
-- Tap the clock: a month calendar opens. Tap it again to close it.
-- Tap the network icon: Control Center opens, with volume, brightness and
-  connections.
+- The bar shows a bell, a network icon, a tray icon and the time, and a battery
+  if your computer has one.
+- Tap the clock. A month calendar opens.
+- Tap the network icon. Control Center opens.
 
-**Configure Temperance**, in the widget's right-click menu, sets the highlight
-colour, which tray entries show, and linked calendars.
+Right-click Temperance and choose **Configure Temperance** to set it up.
 
 ### 6. Update
 
-After every Plasma or Qt update, the panel says Temperance needs an update.
-Build and install it again, which also brings in a newer Temperance:
+This also gets the newest Temperance:
 
 ```bash
 cd ~/temperance
@@ -163,9 +157,6 @@ cd release/Temperance-*/
 ./install-system.sh
 ```
 
-Upgrading from 1.0.0: remove the old widget from the panel first, then add
-Temperance as a new widget.
-
 ### 7. Uninstall
 
 ```bash
@@ -173,10 +164,9 @@ cd ~/temperance
 ./packaging/uninstall-system.sh
 ```
 
-It asks for your password, takes Temperance off every panel and puts Plasma's
-System Tray back in its place, so notifications show again. Put the clock back
-from **Add Widgets…**: **Digital Clock**. To delete the download too, run
-`rm -rf ~/temperance`.
+It asks for your password and takes Temperance off every panel. It puts Plasma's
+System Tray back, so notifications still show. Add the **Digital Clock** back
+from **Add Widgets…**. To delete the download too, run `rm -rf ~/temperance`.
 
 </details>
 
@@ -185,7 +175,7 @@ from **Add Widgets…**: **Digital Clock**. To delete the download too, run
 <details>
 <summary>Status Bar and notifications</summary>
 
-The bar shows recent notifications, weather, battery, tray entries, and the time over the optional date. If enabled, volume or brightness changes show briefly. Turned-off sections give their space to the rest.
+The bar shows recent notifications, weather, battery, tray icons and the time, with the date if you like. Turn a part off and the others use its space.
 
 An app's notifications group together and keep the app's own actions, such as reply. Critical and selected system alerts show as larger banners, timed or kept until dismissed. The bell shows how many are waiting, or just the bell.
 </details>
@@ -193,21 +183,23 @@ An app's notifications group together and keep the app's own actions, such as re
 <details>
 <summary>Calendar, Control Center and tray</summary>
 
-The calendar is a small card in the corner. Link calendars by pasting their private iCal address from Google, iCloud or Outlook; they are read-only and refresh every ten minutes. Today's next timed event shows in the bar.
+**Calendar:** link a Google, iCloud or Outlook calendar by pasting its private iCal address in the settings. Temperance reads it every ten minutes and can't change it.
 
-Control Center's header always shows Shut down and keeps Lock and Log out behind More. Each other control can stand, wait behind More, or hide. Controls the machine lacks are left out. Control Center and the tray work with notifications or weather off.
+**Control Center:** Sleep, Restart and Shut down are at the top, Lock and Log out under **More**. You can move or hide all but Shut down. Controls your computer doesn't have don't appear.
+
+**Performance:** on an ASUS ROG Flow Z13 with the `z13ctl-plus` helper, a Performance page sets power profiles, the fan curve and the charge limit.
 </details>
 
 <details>
 <summary>Settings and privacy</summary>
 
-**Configure Temperance**, in the widget's menu, opens Shuffle Settings where installed, otherwise:
+**Configure Temperance**, in the widget's right-click menu, has three pages. On a Shuffle desktop it opens Shuffle Settings instead.
 
-- **Tray Entries**: where each tray entry appears.
-- **Appearance**: session controls, highlight color, width, notification and weather sections, the bell, temperature unit, weather app, clock and font, important alerts, popup pin, Control Center entries.
+- **Tray Entries**: where each tray icon appears.
+- **Appearance**: highlight color, width, clock, weather, notifications, important alerts and Control Center's buttons.
 - **Calendar**: linked calendars and their colors.
 
-With the online weather fallback on, Temperance sends the configured station coordinates or location name to Open-Meteo hourly when Plasma's Weather widget has no temperature. Turn it off to keep weather local.
+**What goes online:** linked calendars are read from the addresses you paste. With the online weather fallback on, Temperance sends your weather station's coordinates or place name to Open-Meteo every hour when Plasma's Weather widget has no temperature. Turn the fallback off to keep weather local.
 </details>
 
 ## For developers
@@ -215,25 +207,28 @@ With the online weather fallback on, Temperance sends the configured station coo
 <details>
 <summary>Building, checks and attribution</summary>
 
-Read `AGENTS.md` first; `docs/README.md` indexes the docs.
+Start with [AGENTS.md](AGENTS.md), the rules for working here, and
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), how it works.
+[docs/README.md](docs/README.md) lists every other page.
 
-Building needs C++20, CMake, Ninja, ECM, Qt 6.9 and KDE Frameworks 6.20 or newer, with development files for Plasma, PlasmaQuick, Qt Concurrent/Core/DBus/Gui/Network/Quick/Widgets, KCalendarCore, PulseAudioQt, libkscreen, and Plasma Workspace's NotificationManager and KWorkspace; the tests add LayerShellQt.
+The build needs C++20, Qt 6.9 or newer and KDE Frameworks 6.20 or newer. The
+quick start lists the packages.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build
-tests/verify.sh                    # the repository checks
-./packaging/build-release.sh   # the release archive
+tests/verify.sh                 # every check, before you propose a change
+./packaging/build-release.sh    # the release archive
 ```
 
-The tray host in `src/`, `libdbusmenuqt/` and `qml/` derives from KDE Plasma Workspace 6.7.4; `tools/upstream.sh` records it file by file.
+The tray code in `src/`, `libdbusmenuqt/` and `qml/` comes from KDE Plasma Workspace 6.7.4. `tools/upstream.sh` lists each file.
 </details>
 
 ## Part of Shuffle
 
-Temperance works on its own. Shuffle calls it Status.
-[Shuffle for Plasma](https://shuffleplasma.com) is a touch-first desktop with
-the parts already set up to work together.
+Temperance works on any Plasma desktop.
+[Shuffle for Plasma](https://shuffleplasma.com) is a touch-first desktop with all
+the parts set up to work together. It calls Temperance **Status**.
 
 <p align="center">
 <a href="https://github.com/Good-Input-Co/kadunce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-kadunce-dark.png"><img src="assets/readme/dock-kadunce-light.png" alt="Kadunce" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/tettegouche"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-tettegouche-dark.png"><img src="assets/readme/dock-tettegouche-light.png" alt="Tettegouche" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/temperance"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-temperance-dark.png"><img src="assets/readme/dock-temperance-light.png" alt="Temperance" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/gooseberry"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-gooseberry-dark.png"><img src="assets/readme/dock-gooseberry-light.png" alt="Gooseberry" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/split-rock"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-split-rock-dark.png"><img src="assets/readme/dock-split-rock-light.png" alt="Split Rock" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/shuffle-keyboard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-shuffle-keyboard-dark.png"><img src="assets/readme/dock-shuffle-keyboard-light.png" alt="Shuffle Keyboard" width="112"></picture></a> <a href="https://github.com/Good-Input-Co/output-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dock-output-dark.png"><img src="assets/readme/dock-output-light.png" alt="Output Browser" width="112"></picture></a>
@@ -241,10 +236,17 @@ the parts already set up to work together.
 
 ## Help and bugs
 
-Report a bug in this repository's [Issues](../../issues).
+Report a bug in this repository's [Issues](../../issues). Say what you did, what
+happened, and your Plasma version (`plasmashell --version`).
 
 ## License
 
-Licensed GPL-2.0-or-later ([LICENSE](LICENSE)); see the SPDX headers, [LICENSES](LICENSES), and [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) for per-file terms and attribution. The project names and marks are not covered by that licence; see [docs/TRADEMARKS.md](docs/TRADEMARKS.md).
+Temperance is licensed under GPL-2.0-or-later. See [LICENSE](LICENSE). Some files
+have other licenses, named at the top of each. The texts are in
+[LICENSES](LICENSES), and the credits in
+[docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
+
+The project names and marks are not covered by that license. See
+[docs/TRADEMARKS.md](docs/TRADEMARKS.md).
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/good-input-white.png"><img src="assets/readme/good-input-ink.png" alt="Good Input" width="140"></picture><br><i>Good software starts with good input.</i></p>
