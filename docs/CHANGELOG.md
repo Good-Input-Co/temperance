@@ -4,6 +4,12 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- The download carries its translations and every drawing's own licence. Its
+  copy of the ISC licence held an error message, and only English was installed.
+- Weather asks again when an online answer never comes, reads temperatures
+  written in Arabic, Persian or Hindi digits, and sends nothing while Plasma's
+  Weather widget has no place set.
+- The number pad's Enter works on every row that Enter does.
 - Weather asks an online service only when Plasma's Weather widget has had no
   temperature for a minute, and sends the place rounded to about 11 km (7 miles).
   With a temperature unit set, it asked every hour though the widget had one, and sent

@@ -192,6 +192,7 @@ Item {
         Accessible.name: tileText
         Accessible.onPressAction: triggered()
         Keys.onReturnPressed: triggered()
+        Keys.onEnterPressed: triggered()
         Keys.onSpacePressed: triggered()
         TapHandler { id: actionTap; onTapped: actionTile.triggered() }
     }
@@ -523,6 +524,7 @@ Item {
                 Accessible.description: page.activePerformancePreset
                 Accessible.onPressAction: page.openPerformancePage()
                 Keys.onReturnPressed: page.openPerformancePage()
+                Keys.onEnterPressed: page.openPerformancePage()
                 Keys.onSpacePressed: page.openPerformancePage()
                 Keys.onMenuPressed: profileList.popup(0, performanceEntry.height + 4)
                 HoverHandler { id: performanceHover }
@@ -670,6 +672,7 @@ Item {
                 Accessible.description: switchedOn ? lasts : ""
                 Accessible.onPressAction: Plasmoid.keepAwake.toggle()
                 Keys.onReturnPressed: Plasmoid.keepAwake.toggle()
+                Keys.onEnterPressed: Plasmoid.keepAwake.toggle()
                 Keys.onSpacePressed: Plasmoid.keepAwake.toggle()
                 HoverHandler {
                     id: keepAwakeHover

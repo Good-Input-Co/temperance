@@ -12,6 +12,9 @@ mkdir -p "${package}" "${bin}" "${root}"
 cp "${here}/../packaging/install-system.sh" "${here}/../packaging/uninstall-system.sh" "${package}/"
 printf 'plugin' > "${package}/co.goodinput.temperance.so"
 printf 'icon' > "${package}/co.goodinput.temperance.png"
+words="locale/fr/LC_MESSAGES/plasma_applet_co.goodinput.temperance.mo"
+mkdir -p "${package}/${words%/*}"
+printf 'words' > "${package}/${words}"
 printf '#!/bin/sh\necho "libKF6CalendarCore.so.6 (libc6,x86-64) => /usr/lib/libKF6CalendarCore.so.6"\n' > "${bin}/ldconfig"
 printf '#!/bin/sh\nexit 0\n' > "${bin}/kbuildsycoca6"
 printf '#!/bin/sh\nexit 3\n' > "${bin}/systemctl"
@@ -35,6 +38,7 @@ run() {
 run >/dev/null
 cmp "${package}/co.goodinput.temperance.so" \
     "${root}/usr/lib/qt6/plugins/plasma/applets/co.goodinput.temperance.so"
+cmp "${package}/${words}" "${root}/usr/share/${words}"
 
 # A run whose copy never happens, over that earlier install, fails and says so.
 printf 'newer plugin' > "${package}/co.goodinput.temperance.so"
@@ -72,7 +76,8 @@ cmp "${package}/co.goodinput.temperance.so" \
 output="$(STUB_QT_PLUGINS=/usr/lib64/qt6/plugins TEMPERANCE_ROOT="${root}" PATH="${bin}:${PATH}" \
     bash "${package}/uninstall-system.sh" 2>&1)"
 if [[ -e "${root}/usr/lib64/qt6/plugins/plasma/applets/co.goodinput.temperance.so" \
-        || -e "${root}/usr/share/icons/hicolor/512x512/apps/co.goodinput.temperance.png" ]]; then
+        || -e "${root}/usr/share/icons/hicolor/512x512/apps/co.goodinput.temperance.png" \
+        || -e "${root}/usr/share/${words}" ]]; then
     printf '%s\n' "uninstaller: left Temperance's files in place" >&2
     exit 1
 fi
