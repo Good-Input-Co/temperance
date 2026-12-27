@@ -898,8 +898,9 @@ ContainmentItem {
         onlineFallback: Plasmoid.configuration.useOnlineWeatherFallback === true
     }
 
+    // The sky, drawn by Temperance as the network mark is.
     function weatherIcon() {
-        return appletIcon("org.kde.plasma.weather", "weather-clear-symbolic");
+        return StatusGlyphs.weather(appletIcon("org.kde.plasma.weather", "weather-clear-symbolic"));
     }
 
     // The visible status control whose column holds a scene x, for a touch
@@ -1975,7 +1976,7 @@ ContainmentItem {
                     hovered: weatherStatusHover.hovered
                     keyed: weatherStatusButton.activeFocus
 
-                    Kirigami.Icon {
+                    SuiteIcon {
                         id: weatherIcon
                         anchors.horizontalCenter: parent.horizontalCenter
                         // In the slim row, centred in the control's first pitch.
@@ -1984,10 +1985,7 @@ ContainmentItem {
                         anchors.verticalCenter: parent.verticalCenter
                         width: root.slim ? root.statusIconSize : 21
                         height: width
-                        // Kirigami would round 21 down to 16.
-                        roundToIconSize: false
-                        source: root.weatherIcon()
-                        color: tone.text
+                        glyph: root.weatherIcon()
                     }
 
                     // Below the icon, and inside the panel where the panel is

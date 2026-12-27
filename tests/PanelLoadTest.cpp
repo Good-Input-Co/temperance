@@ -297,7 +297,7 @@ int main(int argc, char **argv)
         QStringLiteral("volume-2"), QStringLiteral("volume-x"),
         QStringLiteral("gauge"), QStringLiteral("coffee"), QStringLiteral("nm-signal-100-symbolic"),
         QStringLiteral("nm-signal-50-secure-symbolic"), QStringLiteral("audio-volume-high-symbolic"),
-        QStringLiteral("bluetooth-active-symbolic")
+        QStringLiteral("bluetooth-active-symbolic"), QStringLiteral("weather-none-available-symbolic")
     };
     // Every state Plasma's network widget reports, and the icons Plasma's own
     // status widgets give, is drawn by a drawing Temperance ships: none falls
@@ -377,7 +377,23 @@ int main(int argc, char **argv)
         QStringLiteral("battery-100-charging-symbolic"), QStringLiteral("battery-060"), QStringLiteral("battery-missing"),
         QStringLiteral("speedometer"), QStringLiteral("redshift-status-on"), QStringLiteral("klipper-symbolic"),
         QStringLiteral("device-notifier-symbolic"), QStringLiteral("drive-removable-media-usb-pendrive"),
-        QStringLiteral("printer-symbolic"), QStringLiteral("notification-active"), QStringLiteral("network-wireless-60")
+        QStringLiteral("printer-symbolic"), QStringLiteral("notification-active"), QStringLiteral("network-wireless-60"),
+        // Every sky Plasma 6.8's Weather widget names, and one it may add.
+        QStringLiteral("weather-clear"), QStringLiteral("weather-clear-night"), QStringLiteral("weather-clear-wind"),
+        QStringLiteral("weather-clear-wind-night"), QStringLiteral("weather-clouds-symbolic"),
+        QStringLiteral("weather-clouds-night"), QStringLiteral("weather-clouds-wind"),
+        QStringLiteral("weather-clouds-wind-night"), QStringLiteral("weather-few-clouds"),
+        QStringLiteral("weather-few-clouds-night"), QStringLiteral("weather-few-clouds-wind"),
+        QStringLiteral("weather-few-clouds-wind-night"), QStringLiteral("weather-fog"),
+        QStringLiteral("weather-freezing-rain"), QStringLiteral("weather-hail"),
+        QStringLiteral("weather-none-available-symbolic"), QStringLiteral("weather-overcast"),
+        QStringLiteral("weather-overcast-wind"), QStringLiteral("weather-showers"),
+        QStringLiteral("weather-showers-scattered"), QStringLiteral("weather-showers-scattered-day"),
+        QStringLiteral("weather-showers-scattered-night"), QStringLiteral("weather-snow"),
+        QStringLiteral("weather-snow-rain"), QStringLiteral("weather-snow-scattered"),
+        QStringLiteral("weather-snow-scattered-day"), QStringLiteral("weather-snow-scattered-night"),
+        QStringLiteral("weather-storm"), QStringLiteral("weather-storm-day"), QStringLiteral("weather-storm-night"),
+        QStringLiteral("weather-something-new")
     };
     const auto everyGlyphShipped = [&](const QStringList &names, bool network) {
         QVariant result;

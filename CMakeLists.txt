@@ -254,6 +254,24 @@ plasma_add_applet(co.goodinput.temperance
         assets/icons/colloid/printer-symbolic.svg
         assets/icons/colloid/drive-harddisk-symbolic.svg
         assets/icons/colloid/drive-removable-media-usb-symbolic.svg
+        assets/icons/colloid/weather-clear-night-symbolic.svg
+        assets/icons/colloid/weather-clear-symbolic.svg
+        assets/icons/colloid/weather-clouds-night-symbolic.svg
+        assets/icons/colloid/weather-clouds-symbolic.svg
+        assets/icons/colloid/weather-few-clouds-night-symbolic.svg
+        assets/icons/colloid/weather-few-clouds-symbolic.svg
+        assets/icons/colloid/weather-fog-symbolic.svg
+        assets/icons/colloid/weather-freezing-rain-symbolic.svg
+        assets/icons/colloid/weather-none-available-symbolic.svg
+        assets/icons/colloid/weather-overcast-night-symbolic.svg
+        assets/icons/colloid/weather-overcast-symbolic.svg
+        assets/icons/colloid/weather-showers-scattered-symbolic.svg
+        assets/icons/colloid/weather-showers-symbolic.svg
+        assets/icons/colloid/weather-snow-night-symbolic.svg
+        assets/icons/colloid/weather-snow-rain-symbolic.svg
+        assets/icons/colloid/weather-snow-symbolic.svg
+        assets/icons/colloid/weather-storm-symbolic.svg
+        assets/icons/colloid/weather-windy-symbolic.svg
 )
 
 # Translations, as po/<language>/plasma_applet_co.goodinput.temperance.po;
