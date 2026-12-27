@@ -290,7 +290,7 @@ Item {
         textFormat: Text.PlainText
         Layout.fillWidth: true
         opacity: 0.65
-        font.pixelSize: Letters.size(11)
+        font.pixelSize: Letters.size(10)
         wrapMode: Text.Wrap
     }
 

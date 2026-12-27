@@ -207,7 +207,7 @@ Item {
             text: pill.text
             textFormat: Text.PlainText
             color: tone.text
-            font.pixelSize: Letters.size(11)
+            font.pixelSize: Letters.size(10)
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             wrapMode: Text.Wrap

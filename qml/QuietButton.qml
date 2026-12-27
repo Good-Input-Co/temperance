@@ -29,7 +29,7 @@ PlasmaComponents.AbstractButton {
         text: quiet.text
         textFormat: Text.PlainText
         color: quiet.hovered || quiet.down || quiet.visualFocus ? quiet.colors.text : quiet.colors.secondaryText
-        font.pixelSize: Letters.size(11)
+        font.pixelSize: Letters.size(10)
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
     }
