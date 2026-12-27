@@ -4,6 +4,12 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- The download carries its translations and every drawing's own licence. Its
+  copy of the ISC licence held an error message, and only English was installed.
+- Weather asks again when an online answer never comes, reads temperatures
+  written in Arabic, Persian or Hindi digits, and sends nothing while Plasma's
+  Weather widget has no place set.
+- The number pad's Enter works on every row that Enter does.
 - A thin bar's count of what is unread wears the highlight colour, as a ring round
   a disc tinted with it. It was plain grey unless set otherwise, and still can be.
 - Show more and Show less are plain words, at the end of the buttons' row or

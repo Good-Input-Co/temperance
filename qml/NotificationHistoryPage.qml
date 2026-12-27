@@ -815,6 +815,7 @@ Item {
                                 : historyItem.body
                             Accessible.onPressAction: historyItem.openNotification()
                             Keys.onReturnPressed: historyItem.openNotification()
+                            Keys.onEnterPressed: historyItem.openNotification()
                             Keys.onSpacePressed: historyItem.openNotification()
                             MouseArea {
                                 id: notificationCardArea

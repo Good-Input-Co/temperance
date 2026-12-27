@@ -36,13 +36,15 @@ int main(int argc, char **argv)
     QGuiApplication app(argc, argv);
     QTcpServer server;
     QStringList asked;
+    bool silent = false;
     QObject::connect(&server, &QTcpServer::newConnection, &server, [&] {
         QTcpSocket *socket = server.nextPendingConnection();
-        QObject::connect(socket, &QTcpSocket::readyRead, socket, [&asked, socket] {
+        QObject::connect(socket, &QTcpSocket::readyRead, socket, [&asked, &silent, socket] {
             const QString line = QString::fromUtf8(socket->readLine());
             socket->readAll();
             if (!line.startsWith(QStringLiteral("GET "))) return;
             asked.append(line.section(QLatin1Char(' '), 1, 1));
+            if (silent) return;
             const QByteArray body = !asked.last().startsWith(QStringLiteral("/search"))
                 ? QByteArray("{\"current\":{\"temperature_2m\":10.0}}")
                 : asked.last().endsWith(QStringLiteral("name=Minneapolis"))
@@ -96,6 +98,20 @@ int main(int argc, char **argv)
     const auto cold = make(QStringLiteral("{ displayTemperatureUnit: 6001, toolTipSubText: 'Snow \u22125 °C' }"), true, celsius);
     check(text(cold) == QStringLiteral("-5°"), QStringLiteral("five below shows as ") + text(cold));
 
+    // Digits and degree signs as other languages write them.
+    for (const QString &said : {QStringLiteral("٢٢ °C"), QStringLiteral("۲۲ °C"), QStringLiteral("२२ °C"), QStringLiteral("22 ℃"),
+                                QStringLiteral("٢١٫٧ °C")}) {
+        const auto other = make(QStringLiteral("{ displayTemperatureUnit: 6001, toolTipSubText: '%1' }").arg(said), true, celsius);
+        check(text(other) == QStringLiteral("22°"), said + QStringLiteral(" shows as ") + text(other));
+    }
+
+    // A widget with no place set asks for one in its tooltip; that is no place
+    // and is not sent.
+    const auto unset = make(QStringLiteral("{ displayTemperatureUnit: 6002, toolTipMainText: 'Please Configure', toolTipSubText: '', "
+        "Plasmoid: { configuration: { placeDisplayName: '' } } }"), true, fahrenheit);
+    settle(400);
+    check(asked.isEmpty(), QStringLiteral("no place is set, yet sent ") + asked.join(QLatin1Char(' ')));
+
     // It has none: asked only after the wait, only for a rounded place, and the
     // place's name only once.
     const QString none = QStringLiteral("{ displayTemperatureUnit: 6002, toolTipSubText: '', %1 }").arg(place);
@@ -117,6 +133,15 @@ int main(int argc, char **argv)
     check(text(lost) == QStringLiteral("61°"), QStringLiteral("the widget's new reading shows as ") + text(lost));
     settle(300);
     check(asked.isEmpty(), QStringLiteral("asked after the reading came back"));
+
+    // A question nobody answers is given up on, and asked again.
+    silent = true;
+    const auto dropped = make(none, true, fahrenheit);
+    settle(150);
+    check(asked.size() == 1, QStringLiteral("waiting on an answer, sent ") + asked.join(QLatin1Char(' ')));
+    silent = false;
+    settle(600);
+    check(text(dropped) == QStringLiteral("50°"), QStringLiteral("after a dropped question it shows ") + text(dropped));
 
     // Switched off, nothing is sent at all.
     const auto off = make(none, false, fahrenheit);

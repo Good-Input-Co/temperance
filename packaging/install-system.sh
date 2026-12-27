@@ -21,6 +21,8 @@ qt_plugins() {
 plugin_dir="$(qt_plugins)"
 plugin_target="${root}${plugin_dir}/plasma/applets/${plugin_name}"
 icon_name="co.goodinput.temperance.png"
+# The translations, one file for each language the package carries.
+words_name="plasma_applet_co.goodinput.temperance.mo"
 icon_target="${root}/usr/share/icons/hicolor/512x512/apps/${icon_name}"
 
 # File managers launch scripts without a terminal, which makes sudo fail out of
@@ -72,7 +74,7 @@ if differs "${built_plasma:-}" "${running_plasma}" || differs "${built_qt:-}" "$
         "It installs, and the panel shows that it needs an update until a build for this system is installed." >&2
 fi
 
-# Shuffle's install key, where it is set up, places both files with no
+# Shuffle's install key, where it is set up, places the plugin and icon with no
 # password: a root-owned helper takes them as a stream and puts them only in
 # the usual folder, so it serves only a Qt that looks there.
 install_key=/usr/local/libexec/shuffle/install-step
@@ -83,6 +85,10 @@ if [[ -z "${root}" && -x "${install_key}" && "${plugin_dir}" == /usr/lib/qt6/plu
 else
     sudo install -Dm755 "${package_dir}/${plugin_name}" "${plugin_target}"
     sudo install -Dm644 "${package_dir}/${icon_name}" "${icon_target}"
+    for words in "${package_dir}"/locale/*/LC_MESSAGES/"${words_name}"; do
+        [[ -f "${words}" ]] || continue
+        sudo install -Dm644 "${words}" "${root}/usr/share${words#"${package_dir}"}"
+    done
 fi
 kbuildsycoca6
 
