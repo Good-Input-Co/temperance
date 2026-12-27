@@ -355,7 +355,7 @@ Rectangle {
                     text: bar.bellPages > 0 ? bar.bellPages : "✓"
                     // Larger than the clock's date, so the count
                     // reads at arm's length under the smaller bell.
-                    font.pixelSize: 14
+                    font.pixelSize: Letters.size(14)
                     font.weight: Font.Medium
                     color: tone.text
                 }

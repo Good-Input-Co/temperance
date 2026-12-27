@@ -316,6 +316,7 @@ PlasmaCore.ToolTipArea {
         }
         PlasmaComponents3.Label {
             id: label
+            font.pointSize: 10 * Letters.scale
 
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignHCenter
@@ -382,7 +383,7 @@ PlasmaCore.ToolTipArea {
                 textFormat: Text.PlainText
                 text: abstractItem.inlineName
                 color: tone.text
-                font.pixelSize: abstractItem.nameSize
+                font.pixelSize: Letters.size(abstractItem.nameSize)
                 font.weight: Font.Medium
                 // A long name, such as a tray application's, takes a
                 // second line when the tile has no state to show.
@@ -397,7 +398,7 @@ PlasmaCore.ToolTipArea {
                 visible: text !== ""
                 textFormat: Text.PlainText
                 text: abstractItem.inlineState
-                font.pixelSize: 10
+                font.pixelSize: Letters.size(10)
                 color: abstractItem.filledOn ? root.accentColor : tone.secondaryText
                 maximumLineCount: 1
                 elide: Text.ElideRight

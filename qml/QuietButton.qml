@@ -14,7 +14,7 @@ PlasmaComponents.AbstractButton {
     id: quiet
     required property QtObject colors
     implicitWidth: label.implicitWidth + leftPadding + rightPadding
-    implicitHeight: 44
+    implicitHeight: Letters.room(44)
     leftPadding: 10
     rightPadding: 10
     topPadding: 0
@@ -29,7 +29,7 @@ PlasmaComponents.AbstractButton {
         text: quiet.text
         textFormat: Text.PlainText
         color: quiet.hovered || quiet.down || quiet.visualFocus ? quiet.colors.text : quiet.colors.secondaryText
-        font.pixelSize: Kirigami.Theme.smallFont.pixelSize
+        font.pixelSize: Letters.size(11)
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
     }
@@ -37,7 +37,7 @@ PlasmaComponents.AbstractButton {
         Rectangle {
             anchors.centerIn: parent
             width: parent.width
-            height: 28
+            height: Letters.room(28)
             radius: height / 2
             color: quiet.down ? quiet.colors.wash(0.20) : quiet.hovered ? quiet.colors.hoverWash : "transparent"
             border.width: quiet.visualFocus ? 1 : 0

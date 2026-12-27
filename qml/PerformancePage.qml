@@ -290,7 +290,7 @@ Item {
         textFormat: Text.PlainText
         Layout.fillWidth: true
         opacity: 0.65
-        font.pixelSize: Kirigami.Theme.smallFont.pixelSize
+        font.pixelSize: Letters.size(11)
         wrapMode: Text.Wrap
     }
 
@@ -305,7 +305,7 @@ Item {
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         Layout.preferredWidth: 0
-        Layout.preferredHeight: 36
+        Layout.preferredHeight: Letters.room(36)
         radius: height / 2
         opacity: enabled ? 1 : 0.5
         // A raised key; the chosen one a step brighter.
@@ -326,6 +326,7 @@ Item {
             anchors.rightMargin: 10
             textFormat: Text.PlainText
             text: choice.label
+            font.pointSize: 10 * Letters.scale
             color: tone.text
             font.weight: choice.selected ? Font.DemiBold : Font.Normal
             horizontalAlignment: Text.AlignHCenter
@@ -348,7 +349,7 @@ Item {
     component ProfileCombo: PlasmaComponents.ComboBox {
         id: profileCombo
         Layout.preferredWidth: Kirigami.Units.gridUnit * 9
-        Layout.preferredHeight: 36
+        Layout.preferredHeight: Letters.room(36)
         // Its own words and arrow too: Plasma's place them by its frame's
         // margins, which a plain background does not have.
         topPadding: 0
@@ -358,6 +359,7 @@ Item {
         contentItem: PlasmaComponents.Label {
             textFormat: Text.PlainText
             text: profileCombo.displayText
+            font.pointSize: 10 * Letters.scale
             color: tone.text
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
@@ -379,7 +381,7 @@ Item {
             // Under its chooser, or over it where the page has no room below.
             // Its height comes from the number of profiles, so it is known
             // from the first click, before the rows are built.
-            readonly property real rowsHeight: profileCombo.count * 36 + Math.max(0, profileCombo.count - 1) * 2
+            readonly property real rowsHeight: profileCombo.count * Letters.room(36) + Math.max(0, profileCombo.count - 1) * 2
             property bool above: false
             y: above ? -height - 4 : profileCombo.height + 4
             width: profileCombo.width
@@ -402,13 +404,14 @@ Item {
                     required property string modelData
                     readonly property bool current: index === profileCombo.currentIndex
                     width: ListView.view.width
-                    implicitHeight: 36
+                    implicitHeight: Letters.room(36)
                     leftPadding: 10
                     rightPadding: 10
                     text: modelData
                     contentItem: PlasmaComponents.Label {
                         textFormat: Text.PlainText
                         text: profileOption.text
+                        font.pointSize: 10 * Letters.scale
                         color: tone.text
                         font.weight: profileOption.current ? Font.DemiBold : Font.Normal
                         verticalAlignment: Text.AlignVCenter
@@ -453,12 +456,13 @@ Item {
     // A small grey pill for an action beside a section's name.
     component TextPill: PlasmaComponents.ToolButton {
         id: textPill
-        Layout.preferredHeight: 30
+        Layout.preferredHeight: Letters.room(30)
         leftPadding: 12
         rightPadding: 12
         contentItem: PlasmaComponents.Label {
             textFormat: Text.PlainText
             text: textPill.text
+            font.pointSize: 10 * Letters.scale
             color: tone.text
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -535,11 +539,13 @@ Item {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
                 text: limitRow.label
+                font.pointSize: 10 * Letters.scale
                 elide: Text.ElideRight
             }
             PlasmaComponents.Label {
                 textFormat: Text.PlainText
                 text: i18n("%1 W", page.limitAt(limitRow.limitIndex))
+                font.pointSize: 10 * Letters.scale
                 font.features: { "tnum": 1 }
             }
         }
@@ -583,6 +589,7 @@ Item {
                 PlasmaComponents.Label {
                     Layout.fillWidth: true
                     text: i18n("Profile")
+                    font.pointSize: 10 * Letters.scale
                     font.weight: Font.Medium
                 }
                 ProfileCombo {
@@ -614,9 +621,11 @@ Item {
                 PlasmaComponents.Label {
                     Layout.fillWidth: true
                     text: i18n("Charge limit")
+                    font.pointSize: 10 * Letters.scale
                     font.weight: Font.Medium
                 }
                 PlasmaComponents.Label {
+                    font.pointSize: 10 * Letters.scale
                     readonly property int percent: Math.round(chargeSlider.value)
                     textFormat: Text.PlainText
                     text: percent === 100 ? i18n("%1% · Standard", percent)
@@ -669,12 +678,14 @@ Item {
                     Layout.fillWidth: true
                     textFormat: Text.PlainText
                     text: i18n("%1 Hz refresh rate", page.fastestRate)
+                    font.pointSize: 10 * Letters.scale
                     font.weight: Font.Medium
                     wrapMode: Text.Wrap
                 }
                 PlasmaComponents.Label {
                     visible: page.refreshHeld
                     text: i18n("Manual")
+                    font.pointSize: 10 * Letters.scale
                     opacity: 0.65
                 }
                 PlasmaComponents.Switch {
@@ -695,6 +706,7 @@ Item {
                 PlasmaComponents.Label {
                     Layout.fillWidth: true
                     text: i18n("Switch when plugged in or unplugged")
+                    font.pointSize: 10 * Letters.scale
                     font.weight: Font.Medium
                     wrapMode: Text.Wrap
                 }
@@ -719,6 +731,7 @@ Item {
                         Layout.fillWidth: true
                         textFormat: Text.PlainText
                         text: sourceRow.modelData.label
+                        font.pointSize: 10 * Letters.scale
                     }
                     ProfileCombo {
                         model: page.presets
@@ -751,6 +764,7 @@ Item {
                             Layout.fillWidth: true
                             textFormat: Text.PlainText
                             text: page.creating ? i18n("New profile") : i18n("Edit a profile")
+                            font.pointSize: 10 * Letters.scale
                             font.weight: Font.Medium
                         }
                         SuiteIcon {
@@ -798,11 +812,12 @@ Item {
                     id: newNameField
                     objectName: "temperance-performance-new-name"
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 36
+                    Layout.preferredHeight: Letters.room(36)
                     leftPadding: 16
                     rightPadding: 16
                     text: page.newName
                     placeholderText: i18n("Name")
+                    font.pointSize: 10 * Letters.scale
                     maximumLength: 32
                     enabled: !page.saving
                     color: tone.text
@@ -843,6 +858,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.topMargin: page.compactSpacing
                     text: i18n("Performance profile")
+                    font.pointSize: 10 * Letters.scale
                     opacity: 0.8
                 }
                 RowLayout {
@@ -863,6 +879,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.topMargin: page.compactSpacing
                     text: i18n("Energy use")
+                    font.pointSize: 10 * Letters.scale
                     opacity: 0.8
                 }
                 GridLayout {
@@ -888,6 +905,7 @@ Item {
                         Layout.fillWidth: true
                         textFormat: Text.PlainText
                         text: page.limitsDefault ? i18n("Power limits · the profile's own") : i18n("Power limits")
+                        font.pointSize: 10 * Letters.scale
                         opacity: 0.8
                         elide: Text.ElideRight
                     }
@@ -913,6 +931,7 @@ Item {
                         Layout.fillWidth: true
                         textFormat: Text.PlainText
                         text: page.fanAuto ? i18n("Fan curve · automatic") : i18n("Fan curve")
+                        font.pointSize: 10 * Letters.scale
                         opacity: 0.8
                         elide: Text.ElideRight
                     }
@@ -1101,6 +1120,7 @@ Item {
                     Layout.topMargin: page.compactSpacing
                     textFormat: Text.PlainText
                     text: page.saveError
+                    font.pointSize: 10 * Letters.scale
                     color: tone.errorText
                     wrapMode: Text.Wrap
                 }
@@ -1114,7 +1134,7 @@ Item {
                         : page.saving ? i18n("Saving to %1…", page.editName) : i18n("Save to %1", page.editName)
                     Layout.fillWidth: true
                     Layout.topMargin: page.compactSpacing
-                    Layout.preferredHeight: 44
+                    Layout.preferredHeight: Letters.room(44)
                     radius: height / 2
                     opacity: ready || page.saving ? 1 : 0.45
                     // The page's main button: Ghost White; not ready, a raised key.
@@ -1134,6 +1154,7 @@ Item {
                         anchors.rightMargin: 18
                         textFormat: Text.PlainText
                         text: saveButton.words
+                        font.pointSize: 10 * Letters.scale
                         color: saveButton.ready ? tone.mainText : tone.text
                         font.weight: Font.Medium
                         horizontalAlignment: Text.AlignHCenter

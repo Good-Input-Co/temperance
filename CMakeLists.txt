@@ -113,6 +113,7 @@ target_link_libraries(temperance_core PUBLIC
     Plasma::Plasma Plasma::PlasmaQuick temperance_dbusmenu
 )
 
+set_source_files_properties(qml/Letters.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 plasma_add_applet(co.goodinput.temperance
     CPP_SOURCES src/systemtray.cpp src/audiostatus.cpp src/calendarfeeds.cpp src/clockextent.cpp
         src/performancecontroller.cpp src/screenrefresh.cpp src/sessionactions.cpp src/keepawake.cpp src/corefocus.cpp
@@ -135,6 +136,7 @@ plasma_add_applet(co.goodinput.temperance
         qml/ExpanderArrow.qml
         qml/HiddenItemsView.qml
         qml/LevelReading.qml
+        qml/Letters.qml
         qml/ItemLoader.qml
         qml/NotificationHistoryPage.qml
         qml/OrganizedTrayPage.qml
