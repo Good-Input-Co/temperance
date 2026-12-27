@@ -17,6 +17,17 @@
 #include <QQuickWindow>
 #include <QTest>
 #include <KLocalizedContext>
+#include "noticepicture.h"
+
+// The Status Bar's own, which the page asks for each icon and picture.
+class Pictures : public QObject {
+    Q_OBJECT
+public:
+    using QObject::QObject;
+    Q_INVOKABLE QVariant readable(const QVariant &source, const QColor &ground, const QColor &ink, int pixels) const {
+        return NoticePicture::readable(source, ground, ink, pixels);
+    }
+};
 
 class SystemActionReceiver : public QObject {
     Q_OBJECT
@@ -181,6 +192,7 @@ class NotificationInteractionTest : public QObject {
             {QStringLiteral("notificationModel"), QVariant::fromValue(&model)},
             {QStringLiteral("clearHistory"), QVariant::fromValue(engine.evaluate(QStringLiteral("(function(){})")))},
             {QStringLiteral("resolveApplicationIcon"), QVariant::fromValue(engine.evaluate(QStringLiteral("(function(){return '';})")))},
+            {QStringLiteral("readablePicture"), QVariant::fromValue(engine.newQObject(new Pictures).property(QStringLiteral("readable")))},
             {QStringLiteral("launchApplication"), QVariant::fromValue(engine.evaluate(launch))},
             {QStringLiteral("demoNotificationVisible"), false}, {QStringLiteral("maximumHeight"), maxHeight}
         };
@@ -412,6 +424,61 @@ private Q_SLOTS:
         QCOMPARE(model.replied, QStringLiteral("ys"));
         QCOMPARE(model.behavior, int(HistoryFixture::Roles::Close));
         QTRY_VERIFY(part("notificationReply")->isVisible());
+        item->setParentItem(nullptr);
+    }
+
+    // A mark the application drew in one colour shows in the card's ink where
+    // its own would be lost, in a dark look and a light one; a picture in
+    // colours reaches the card untouched.
+    void sentMarkStandsOut_data() {
+        QTest::addColumn<QColor>("ground");
+        QTest::addColumn<QColor>("text");
+        QTest::addColumn<QColor>("sent");
+        QTest::addColumn<bool>("redrawn");
+        const QColor dark(0x14, 0x14, 0x14), light(0xF8, 0xF8, 0xFF);
+        QTest::newRow("black-on-dark") << dark << light << QColor(Qt::black) << true;
+        QTest::newRow("white-on-dark") << dark << light << QColor(Qt::white) << false;
+        QTest::newRow("white-on-light") << light << dark << QColor(Qt::white) << true;
+        QTest::newRow("black-on-light") << light << dark << QColor(Qt::black) << false;
+        QTest::newRow("red-on-dark") << dark << light << QColor(0xE5, 0x39, 0x35) << false;
+    }
+    void sentMarkStandsOut() {
+        QFETCH(QColor, ground);
+        QFETCH(QColor, text);
+        QFETCH(QColor, sent);
+        QFETCH(bool, redrawn);
+        QQmlEngine engine;
+        engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
+        HistoryFixture model;
+        model.append(false);
+        QImage mark(48, 48, QImage::Format_ARGB32);
+        mark.fill(Qt::transparent);
+        for (int y = 12; y < 36; ++y)
+            for (int x = 12; x < 36; ++x) mark.setPixelColor(x, y, sent);
+        model.rows[0][QStringLiteral("image")] = mark;
+        QQmlComponent component(&engine, QUrl::fromLocalFile(QStringLiteral(HISTORY_QML)));
+        QScopedPointer<QObject> page(createHistoryPage(engine, component, model, 600));
+        QVERIFY2(page, qPrintable(component.errorString()));
+        auto *item = qobject_cast<QQuickItem *>(page.data());
+        QQuickWindow window;
+        showInWindow(item, window, 600);
+        QQuickItem *picture = nullptr;
+        QTRY_VERIFY((picture = findItem(item, QStringLiteral("notificationSentPicture"))) && picture->isVisible());
+        const auto shown = [&] { return picture->property("image").value<QImage>(); };
+        auto *tone = item->findChild<QObject *>(QStringLiteral("temperanceStatusColors"));
+        QVERIFY(tone);
+        QQmlComponent lookComponent(&engine);
+        lookComponent.setData("import QtQuick\nQtObject { property color backgroundColor; property color textColor }", QUrl());
+        QScopedPointer<QObject> look(lookComponent.createWithInitialProperties({
+            {QStringLiteral("backgroundColor"), ground}, {QStringLiteral("textColor"), text}}));
+        QVERIFY(look);
+        tone->setProperty("theme", QVariant::fromValue(look.data()));
+        QCOMPARE(tone->property("dark").toBool(), ground.lightness() < 128);
+        QTRY_COMPARE(shown().pixelColor(24, 24).rgb(), redrawn ? tone->property("text").value<QColor>().rgb() : sent.rgb());
+        QCOMPARE(shown().pixelColor(2, 2).alpha(), 0);
+        mark.setPixelColor(20, 20, QColor(0x1E, 0x88, 0xE5));
+        model.change(0, QStringLiteral("image"), mark);
+        QTRY_COMPARE(shown().pixelColor(24, 24).rgb(), sent.rgb());
         item->setParentItem(nullptr);
     }
 

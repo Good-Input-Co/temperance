@@ -819,6 +819,8 @@ Item {
             clearHistory: () => root.clearNotificationHistory()
             resolveApplicationIcon: (applicationName, desktopEntry, fallbackIcon) =>
                 Plasmoid.resolveApplicationIcon(applicationName, desktopEntry, fallbackIcon)
+            readablePicture: (source, ground, ink, pixels) =>
+                Plasmoid.readablePicture(source, ground, ink, pixels)
             events: root.todayEvents
             dismissEvent: key => root.dismissEvent(key)
             // The owner is read only when the service is not Temperance's,

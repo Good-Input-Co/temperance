@@ -177,6 +177,9 @@ public:
     Q_INVOKABLE QString resolveApplicationIcon(const QString &applicationName,
                                                const QString &desktopEntry,
                                                const QString &fallbackIcon) const;
+    // A notification's icon or picture, as it can be seen on its card.
+    Q_INVOKABLE QVariant readablePicture(const QVariant &source, const QColor &ground,
+                                         const QColor &ink, int pixels) const;
 
     PerformanceController *performance() const;
     AudioStatus *audio() const;

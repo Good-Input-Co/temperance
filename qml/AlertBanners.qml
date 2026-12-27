@@ -197,6 +197,11 @@ PlasmaCore.Dialog {
             id: bannerTone
             theme: bannerStack.Kirigami.Theme
         }
+        // An icon in one colour that this ground would hide is drawn in the ink.
+        function readableIcon(name) {
+            return name.length > 0 ? Plasmoid.readablePicture(name, bannerTone.surface, bannerTone.text,
+                Math.ceil(Kirigami.Units.iconSizes.small * Screen.devicePixelRatio)) : "";
+        }
         readonly property real heightLimit: bar.notificationPopupHeightLimit
         clip: true
 
@@ -394,7 +399,7 @@ PlasmaCore.Dialog {
                         Layout.rightMargin: 8
                         implicitWidth: Kirigami.Units.iconSizes.small
                         implicitHeight: implicitWidth
-                        source: criticalCard.applicationIconName
+                        source: bannerStack.readableIcon(criticalCard.applicationIconName)
                     }
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
@@ -540,7 +545,7 @@ PlasmaCore.Dialog {
                     visible: bannerStack.waitingIcon.length > 0
                     implicitWidth: Kirigami.Units.iconSizes.small
                     implicitHeight: implicitWidth
-                    source: bannerStack.waitingIcon
+                    source: bannerStack.readableIcon(bannerStack.waitingIcon)
                 }
                 PlasmaComponents.Label {
                     Layout.fillWidth: true

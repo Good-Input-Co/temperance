@@ -4,6 +4,9 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- A notification's icon in one colour is drawn in the card's text colour where
+  the card would hide it, such as the black icon a phone sends for messages.
+  Photos and icons in several colours are never changed.
 - The download carries its translations and every drawing's own licence. Its
   copy of the ISC licence held an error message, and only English was installed.
 - Weather asks again when an online answer never comes, reads temperatures
