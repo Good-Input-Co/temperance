@@ -507,10 +507,9 @@ Item {
                     Layout.bottomMargin: 8
                     spacing: 8
 
-                    Kirigami.Heading {
+                    PageHeading {
                         objectName: "temperance-calendar-day-heading"
                         Layout.fillWidth: true
-                        level: 1
                         font.pointSize: 13.5 * Letters.scale
                         textFormat: Text.PlainText
                         text: dayGroup.modelData.date.toLocaleDateString(Qt.locale(), "dddd, MMMM d")

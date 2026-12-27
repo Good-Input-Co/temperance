@@ -140,6 +140,7 @@ plasma_add_applet(co.goodinput.temperance
         qml/ItemLoader.qml
         qml/NotificationHistoryPage.qml
         qml/OrganizedTrayPage.qml
+        qml/PageHeading.qml
         qml/PanelPopupAnchor.qml
         qml/PerformancePage.qml
         qml/PlasmoidItem.qml

@@ -706,11 +706,10 @@ Item {
                                     implicitHeight: implicitWidth
                                 }
 
-                                Kirigami.Heading {
+                                PageHeading {
                                     Layout.fillWidth: true
                                     textFormat: Text.PlainText
                                     text: historyItem.applicationName || i18n("Notifications")
-                                    level: 3
                                     font.pointSize: 11.5 * Letters.scale
                                     elide: Text.ElideRight
                                 }

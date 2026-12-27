@@ -491,12 +491,11 @@ Item {
                     }
                 }
 
-                Kirigami.Heading {
+                PageHeading {
                     id: pageHeading
                     objectName: "temperance-page-heading"
                     Layout.fillWidth: true
                     leftPadding: Kirigami.Units.largeSpacing
-                    level: 1
                     font.pointSize: 13.5 * Letters.scale
                     textFormat: Text.PlainText
                     text: popup.pageTitle()
