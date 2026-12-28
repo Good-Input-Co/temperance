@@ -22,6 +22,7 @@
 #include "clockextent.h"
 #include "performancecontroller.h"
 #include "controlcenterdoor.h"
+#include "weatherdoor.h"
 #include "corefocus.h"
 #include "keepawake.h"
 #include "sessionactions.h"
@@ -459,6 +460,26 @@ static ControlCenterDoor *controlCenterDoor()
     return door;
 }
 
+// The one door to the temperature. Every bar reads the same weather, so the
+// first that has one to share speaks for all.
+static QHash<SystemTray *, QString> s_sharedTemperatures;
+static void sayTemperature()
+{
+    static QPointer<WeatherDoor> door;
+    if (!door) {
+        door = new WeatherDoor(QCoreApplication::instance());
+        if (!door->open())
+            qCWarning(SYSTEM_TRAY) << "The temperature could not be offered on the session bus";
+    }
+    QString shared;
+    for (SystemTray *bar : std::as_const(statusBars())) {
+        shared = s_sharedTemperatures.value(bar);
+        if (!shared.isEmpty())
+            break;
+    }
+    door->setTemperature(shared);
+}
+
 static void sayControlCenterOpen()
 {
     for (SystemTray *bar : std::as_const(statusBars())) {
@@ -495,6 +516,7 @@ SystemTray::SystemTray(QObject *parent, const KPluginMetaData &data, const QVari
     m_session->start();
     sharedKeepAwake(true);
     controlCenterDoor();
+    sayTemperature();
     m_coreFocus->start();
     setHasConfigurationInterface(true);
 }
@@ -508,6 +530,8 @@ SystemTray::~SystemTray()
     statusBars().removeAll(this);
     if (s_controlCentersOpen.removeAll(this) > 0 && s_controlCentersOpen.isEmpty())
         sayControlCenterOpen();
+    if (s_sharedTemperatures.remove(this))
+        sayTemperature();
     // When the applet is about to be deleted, delete now to avoid calling loadConfig()
     delete m_settings;
     // The applets outlive this part of the object; none may call back into it.
@@ -1107,6 +1131,14 @@ void SystemTray::setControlCenterOpen(bool open)
 void SystemTray::sayVolumePlace(const QRectF &place)
 {
     controlCenterDoor()->setVolumePlace(place.toRect());
+}
+
+void SystemTray::shareTemperature(const QString &temperature)
+{
+    if (s_sharedTemperatures.value(this) == temperature)
+        return;
+    s_sharedTemperatures.insert(this, temperature);
+    sayTemperature();
 }
 
 // Both read the same notifications from the one server in this process, so

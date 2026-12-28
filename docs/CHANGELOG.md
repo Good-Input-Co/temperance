@@ -4,6 +4,8 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- Other programs on the computer, such as Shuffle's Core, can show the
+  temperature the bar reads, also while the bar itself hides it.
 - The download carries its translations and every drawing's own licence. Its
   copy of the ISC licence held an error message, and only English was installed.
 - Weather asks again when an online answer never comes, reads temperatures

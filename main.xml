@@ -165,6 +165,10 @@
       <label>Temperature unit shown in the compact weather readout: weather, fahrenheit or celsius; empty follows the region</label>
       <default></default>
     </entry>
+    <entry name="temperatureShared" type="String">
+      <label>Whether other programs on this computer may show the temperature: on or off; empty follows showWeather</label>
+      <default></default>
+    </entry>
     <entry name="useOnlineWeatherFallback" type="Bool">
       <label>Whether an online service may supply temperature when the Weather widget does not</label>
       <default>true</default>

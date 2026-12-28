@@ -150,6 +150,17 @@ level's x, y, width and height on the desktop, empty while closed; and
 `Changed(b shown)` follows every open and close. Shuffle's tour uses it; nothing needs it to be there
 (`src/controlcenterdoor.h`).
 
+### The weather's door
+
+Other programs show the temperature the bar reads as they reach Keep awake: at
+`/Weather`, interface `co.goodinput.Temperance.Weather`. `Temperature() → s` is
+the reading as the bar writes it, such as `24°`, empty while there is none or it
+isn't shared; `Changed(s temperature)` follows it. The setting
+`temperatureShared` turns it `on` or `off` apart from the bar's own weather;
+unset, it goes by `showWeather`. Shared, the temperature is read while the bar
+hides it. Shuffle's Core page uses the door; nothing needs it to be there
+(`src/weatherdoor.h`).
+
 ### Split Rock's Core
 
 When Do Not Disturb ends, Temperance counts the notifications the server marked

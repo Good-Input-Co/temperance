@@ -208,6 +208,13 @@ ContainmentItem {
         NotificationManager.Server.inhibited = on;
     }
     readonly property bool weatherEnabled: Plasmoid.configuration.showWeather === true
+    // Other programs may show the temperature whether or not the bar does;
+    // unset, they go by the bar.
+    readonly property bool temperatureShared: Plasmoid.configuration.temperatureShared === "on"
+        || (Plasmoid.configuration.temperatureShared !== "off" && weatherEnabled)
+    readonly property string sharedTemperature: temperatureShared && /[0-9]/.test(weatherReading.text)
+        ? weatherReading.text : ""
+    onSharedTemperatureChanged: if (!needsUpdate) Plasmoid.shareTemperature(sharedTemperature)
     readonly property bool timeEnabled: Plasmoid.configuration.showTime !== false
     readonly property bool dateEnabled: Plasmoid.configuration.showDate === true
     readonly property bool clockEnabled: timeEnabled || dateEnabled
@@ -893,7 +900,7 @@ ContainmentItem {
     WeatherReading {
         id: weatherReading
         applet: root.appletsById["org.kde.plasma.weather"] ?? null
-        active: root.weatherEnabled
+        active: root.weatherEnabled || root.temperatureShared
         unit: root.temperatureUnit
         onlineFallback: Plasmoid.configuration.useOnlineWeatherFallback === true
     }
