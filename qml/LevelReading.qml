@@ -48,9 +48,13 @@ Item {
         ? (audio && !audio.muted ? Math.max(0, audio.percent) : 0)
         : Math.round(level * 100)
 
-    // The microphone has no level, so it takes its mark alone. The number
-    // always has room for three figures, so the row holds still as it changes.
-    implicitWidth: kind === "microphone" ? pitch : pitch + 34 + 6 + Math.ceil(widest.advanceWidth) + 8
+    // The microphone has no level, so it takes its mark alone. The room ends
+    // as far past the number as the weather's does past its temperature, so
+    // the next mark stands the row's own distance away whatever the figures.
+    // They are even in width: only gaining or losing one moves the row, and it
+    // slides.
+    implicitWidth: kind === "microphone" ? pitch
+        : Math.ceil(number.x + number.implicitWidth) + 5
     // The room it takes in the row, opening and closing with it so its
     // neighbours slide rather than jump.
     property real room: showing ? implicitWidth : 0
@@ -255,12 +259,6 @@ Item {
         }
     }
 
-    TextMetrics {
-        id: widest
-        font: number.font
-        text: "100%"
-    }
-
     // How full, on a track as long as two of the row's marks.
     Rectangle {
         id: trackBar
@@ -288,7 +286,7 @@ Item {
         id: number
         objectName: "temperance-level-number"
         anchors.left: trackBar.right
-        anchors.leftMargin: 6
+        anchors.leftMargin: 5
         anchors.verticalCenter: parent.verticalCenter
         visible: reading.kind !== "microphone"
         textFormat: Text.PlainText

@@ -586,20 +586,28 @@ int main(int argc, char **argv)
             qCritical() << "The level reading does not show a change of volume" << kind();
             return 22;
         }
-        // The number is the real volume, past 100% too, and changes without
-        // moving the row; muted, it is 0.
+        // The number is the real volume, past 100% too, and the row ends the
+        // same distance after it whatever its figures; muted, it is 0.
         auto *number = reading->findChild<QQuickItem *>(QStringLiteral("temperance-level-number"));
         const auto says = [&](int percent, const char *words) {
             change(percent);
+            const qreal after = number ? reading->property("room").toReal() - number->x() - number->width() : 0;
             return number && number->isVisible() && number->property("text").toString() == QLatin1String(words)
-                && number->x() + number->width() <= reading->property("room").toReal();
+                && after >= 5 && after < 6;
         };
-        const qreal room = reading->property("room").toReal();
         for (const auto &[percent, words] : {std::pair{5, "5%"}, {60, "60%"}, {100, "100%"}, {150, "150%"}}) {
-            if (!says(percent, words) || reading->property("room").toReal() != room) {
-                qCritical() << "The level reading does not say" << words << "in the same room";
+            if (!says(percent, words)) {
+                qCritical() << "The level reading does not say" << words << "with even space after it";
                 return 22;
             }
+        }
+        // Figures of one count hold the row still.
+        says(11, "11%");
+        const qreal room = reading->property("room").toReal();
+        says(98, "98%");
+        if (reading->property("room").toReal() != room) {
+            qCritical() << "The level reading moves the row between two-figure numbers";
+            return 22;
         }
         audio->setProperty("muted", true);
         if (!says(150, "0%")) {
