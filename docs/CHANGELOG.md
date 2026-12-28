@@ -24,6 +24,9 @@ This file records user-visible changes.
   scheme.
 - The weather icon is Status's own, like the others beside it. It came from the
   icon pack in use, so it changed with the pack.
+- The volume, brightness and keyboard light shown in the bar as they change say
+  their percentage beside the short track. A small step was hard to see on the
+  track alone. A volume above 100% says its true number.
 - An app whose tray icon says it is larger than the picture it sent no longer
   closes the panels: the icon goes without that picture.
 - An important notification shows its application's own buttons and stays

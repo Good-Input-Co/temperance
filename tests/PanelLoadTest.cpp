@@ -568,6 +568,7 @@ int main(int argc, char **argv)
             qCritical() << readingComponent.errors();
             return 22;
         }
+        qobject_cast<QQuickItem *>(reading.get())->setParentItem(iconWindow.contentItem());
         const auto kind = [&] { return reading->property("kind").toString(); };
         const auto change = [&](int percent) {
             audio->setProperty("percent", percent);
@@ -585,6 +586,27 @@ int main(int argc, char **argv)
             qCritical() << "The level reading does not show a change of volume" << kind();
             return 22;
         }
+        // The number is the real volume, past 100% too, and changes without
+        // moving the row; muted, it is 0.
+        auto *number = reading->findChild<QQuickItem *>(QStringLiteral("temperance-level-number"));
+        const auto says = [&](int percent, const char *words) {
+            change(percent);
+            return number && number->isVisible() && number->property("text").toString() == QLatin1String(words)
+                && number->x() + number->width() <= reading->property("room").toReal();
+        };
+        const qreal room = reading->property("room").toReal();
+        for (const auto &[percent, words] : {std::pair{5, "5%"}, {60, "60%"}, {100, "100%"}, {150, "150%"}}) {
+            if (!says(percent, words) || reading->property("room").toReal() != room) {
+                qCritical() << "The level reading does not say" << words << "in the same room";
+                return 22;
+            }
+        }
+        audio->setProperty("muted", true);
+        if (!says(150, "0%")) {
+            qCritical() << "The level reading gives a muted volume a number";
+            return 22;
+        }
+        audio->setProperty("muted", false);
         reading->setProperty("kind", QString());
         reading->setProperty("quiet", true);
         change(60);
