@@ -71,7 +71,15 @@ Item {
         if (measured !== undefined && measured !== null && measured !== "" && Number.isFinite(Number(measured))
                 && [kelvin, celsius, fahrenheit].includes(measuredUnit))
             return toCelsius(Number(measured), measuredUnit);
-        const tooltip = String(applet.toolTipSubText || "").replace(/<[^>]*>/g, " ");
+        // Arabic, Persian and Hindi write their own digits, and some fonts'
+        // ℃ and ℉ are one letter.
+        const tooltip = String(applet.toolTipSubText || "").replace(/<[^>]*>/g, " ")
+            .replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]/g, digit => {
+                const code = digit.charCodeAt(0);
+                return String(code - (code >= 0x0966 ? 0x0966 : code >= 0x06F0 ? 0x06F0 : 0x0660));
+            })
+            .replace(/\u066B/g, ".").replace(/[\u200E\u200F\u061C]/g, "")
+            .replace(/\u2103/g, "°C").replace(/\u2109/g, "°F");
         const match = tooltip.match(/([-\u2212]?)([0-9]+(?:[.,][0-9]+)?)\s*(?:°\s*([CF])?|(K)\b)/);
         if (!match) return NaN;
         const value = Number(match[2].replace(",", ".")) * (match[1] ? -1 : 1);
@@ -79,12 +87,12 @@ Item {
             : match[4] ? kelvin : widgetUnit);
     }
 
-    // The place the Weather widget is set to: its saved setting first, then
-    // the name its tooltip gives.
+    // The place the Weather widget is set to, from its saved setting. Its
+    // tooltip is not asked: with no place set, that asks for one, in words
+    // that would be sent as if they were a place.
     readonly property string place: {
         const settings = applet && applet.Plasmoid ? applet.Plasmoid.configuration : null;
-        const saved = settings ? String(settings.placeDisplayName || "").trim() : "";
-        return saved || String(applet ? applet.toolTipMainText || "" : "").trim();
+        return settings ? String(settings.placeDisplayName || "").trim() : "";
     }
     // Where that name was found, kept so that it is sent only once.
     property var found: null
@@ -218,6 +226,12 @@ Item {
         onTriggered: {
             reading.last = NaN;
             reading.attempts += 1;
+            // One still unanswered a minute or more later never will be: a
+            // network that dropped it says nothing. Its late answer is dropped.
+            if (reading.pending) {
+                reading.round += 1;
+                reading.pending = false;
+            }
             reading.request();
         }
     }

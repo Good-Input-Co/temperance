@@ -49,7 +49,8 @@ if [[ -z "${root}" && -x "${install_key}" && "${plugin_dir}" == /usr/lib/qt6/plu
         && sudo -n -l "${install_key}" temperance remove >/dev/null 2>&1; then
     sudo -n "${install_key}" temperance remove
 else
-    sudo rm -f -- "${plugin_target}" "${icon_target}"
+    sudo rm -f -- "${plugin_target}" "${icon_target}" \
+        "${root}"/usr/share/locale/*/LC_MESSAGES/plasma_applet_co.goodinput.temperance.mo
 fi
 kbuildsycoca6
 

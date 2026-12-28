@@ -67,9 +67,9 @@ Every tooltip uses the shared size and style (`qml/StatusToolTip.qml`,
 
 ## Icons
 
-- Temperance's button icons come from Lucide Static 1.46.0, and its status icons
-  from Colloid. Both are copied into this repository.
-- Application, provider and weather icons stay with their sources.
+- Temperance's button icons come from Lucide Static 1.46.0, and its status and
+  weather icons from Colloid. All are copied into this repository.
+- Application and provider icons stay with their sources.
 - **Protected marks:** don't replace the animated bell, the weather icon or the
   tray's triangle when other icons change. The bell is Lucide's, redrawn so that
   its clapper and slash can move.

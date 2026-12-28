@@ -138,7 +138,8 @@ endif()
 # Status draws its status icons from its own copies, never the icon theme's.
 if(NOT EXISTS "${SOURCE_DIR}/assets/icons/colloid/nm-signal-100-symbolic.svg"
    OR NOT EXISTS "${SOURCE_DIR}/LICENSES/GPL-3.0-only.txt"
-   OR NOT main_qml MATCHES "StatusGlyphs.network\\(network.Plasmoid.icon\\)")
+   OR NOT main_qml MATCHES "StatusGlyphs.network\\(network.Plasmoid.icon\\)"
+   OR NOT main_qml MATCHES "StatusGlyphs.weather\\(")
     message(FATAL_ERROR "Status icons must come from the Colloid copies Temperance carries")
 endif()
 

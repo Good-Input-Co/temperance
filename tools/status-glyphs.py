@@ -45,6 +45,11 @@ NAMES = [
     "power-profile-balanced-symbolic", "night-light-symbolic", "edit-paste-symbolic",
     "notification-symbolic", "notification-disabled-symbolic",
     "printer-symbolic", "drive-harddisk-symbolic", "drive-removable-media-usb-symbolic",
+    # The weather beside the temperature.
+    *[f"weather-{sky}{night}-symbolic" for sky in ("clear", "few-clouds", "clouds", "overcast", "snow")
+      for night in ("", "-night")],
+    *[f"weather-{sky}-symbolic" for sky in ("windy", "fog", "showers-scattered", "showers", "freezing-rain",
+      "snow-rain", "storm", "none-available")],
 ]
 
 

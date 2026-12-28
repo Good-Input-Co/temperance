@@ -35,34 +35,17 @@ What changed in each release, newest first.
 - **Fixed:** Esc closes the history after you dismiss or answer a card with a tap.
 - **Fixed:** the faint words in the settings' empty fields are readable on every
   color scheme.
-- An app whose tray icon says it is larger than the picture it sent no longer
-  closes the panels: the icon goes without that picture.
-- An important notification shows its application's own buttons and stays
-  until it is answered. It had only × and –, and left after 20 seconds. At most
-  two show at once, with the rest in one line, and a new one never moves those
-  up already or takes the keyboard. A banner lifetime can still be set.
-- An important notification, or one its sender gave no time limit, is always in
-  the history until it is answered. One sent by a script or a system service was
-  left out, so the history said "All caught up" while it still waited.
-- A notification sent as the desktop starts is kept. For about a second Status
-  took them before it had a history to keep them in. A Status Bar made later, as
-  for a monitor plugged in, lists what already waits.
-- One sender in a loop no longer fills the top of the history: the newest three
-  from each show, up to twelve in all, and a line counts the rest and shows more.
-  Important ones are not counted among those twelve.
-- The history's cards take a reply where the application allows it, show the
-  picture it sent, its icon and when it came, and open web and mail links in the message.
-  Answering or opening a card removes it.
-- Buttons in the history work for as long as the application runs, unless it
-  gave the notification a time. They went about three minutes after it came.
-- Plasma's settings for important notifications in do not disturb, and for
-  notifications with one picture on two displays, are followed.
-- A banner's – and × do only what they say. A tap on either also counted as a
-  tap on the banner, which opened its notification or the history. Both marks
-  can be seen in the light look.
-- Esc closes the history after a card was dismissed or answered with a tap.
-- The slim bar's unread count matches the badges in Shuffle's dock: the same
-  disc, and the same number, up to 99 and then 99+.
+- **Fixed:** a tray icon that says it's larger than the picture it sent no longer
+  closes the panels.
+- **Fixed:** if the weather's online source never answers, Temperance asks again.
+- **Fixed:** weather reads temperatures written in Arabic, Persian or Hindi digits,
+  and sends nothing if Plasma's Weather widget has no place set.
+- **Fixed:** Enter on the number pad works on every row where Enter does.
+- **Fixed:** the download has its translations. Before, only English was installed.
+- **Changed:** the weather icon is Temperance's own, like the others beside it. It used
+  to change with your icon theme.
+- **Changed:** the slim bar's unread count matches the badges in Shuffle's dock: the
+  same disc, and the same number, up to 99 and then 99+.
 - **Changed:** the bell keeps the color of the icons beside it. Under the pointer
   it grows a little, as they do.
 - **Changed:** tooltips are one size. One that would only repeat its button's
