@@ -214,7 +214,8 @@ A desktop that turns off Plasma's own popups can turn on `showLevels`, off by
 default. Temperance then shows a change of volume, screen brightness, keyboard
 light or microphone mute in the row, before Control Center's icon.
 
-- Volume, brightness and keyboard light show an icon and a short track. The
+- Volume, brightness and keyboard light show an icon, a short track and the
+  percentage. It reads 0% while muted, and goes past 100% if the volume can. The
   microphone shows its icon alone, struck through while muted.
 - The reading stays for a second and a half after the last change. It opens and
   closes in 160 ms, or at once with animations off.

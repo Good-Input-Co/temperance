@@ -19,6 +19,9 @@ What changed in each release, newest first.
   Before, with a temperature unit set, it asked every hour and sent the exact place.
 - **Changed:** on a thin bar, the unread count is ringed and tinted in the highlight
   color. You can set it back to gray.
+- **Changed:** the volume, brightness and keyboard light in the bar show their
+  percentage beside the track as they change. A volume above 100% shows its true
+  number.
 - **Changed:** Show more and Show less are plain words beside the buttons or under
   the text.
 - **Fixed:** an important notification, or one with no time limit, always stays in
@@ -35,6 +38,9 @@ What changed in each release, newest first.
 - **Fixed:** Esc closes the history after you dismiss or answer a card with a tap.
 - **Fixed:** the faint words in the settings' empty fields are readable on every
   color scheme.
+- **Fixed:** a notification's one-color icon takes the card's text color if the card
+  would hide it, such as the black icon a phone sends for messages. Photos and icons
+  in several colors never change.
 - **Fixed:** a tray icon that says it's larger than the picture it sent no longer
   closes the panels.
 - **Fixed:** if the weather's online source never answers, Temperance asks again.
