@@ -4,6 +4,15 @@ This file records user-visible changes.
 
 ## Unreleased
 
+- A notification's icon in one colour is drawn in the card's text colour where
+  the card would hide it, such as the black icon a phone sends for messages.
+  Photos and icons in several colours are never changed.
+- The download carries its translations and every drawing's own licence. Its
+  copy of the ISC licence held an error message, and only English was installed.
+- Weather asks again when an online answer never comes, reads temperatures
+  written in Arabic, Persian or Hindi digits, and sends nothing while Plasma's
+  Weather widget has no place set.
+- The number pad's Enter works on every row that Enter does.
 - A thin bar's count of what is unread wears the highlight colour, as a ring round
   a disc tinted with it. It was plain grey unless set otherwise, and still can be.
 - Show more and Show less are plain words, at the end of the buttons' row or
@@ -16,6 +25,11 @@ This file records user-visible changes.
   the exact place.
 - The faint words in the settings' empty fields read clearly on every colour
   scheme.
+- The weather icon is Status's own, like the others beside it. It came from the
+  icon pack in use, so it changed with the pack.
+- The volume, brightness and keyboard light shown in the bar as they change say
+  their percentage beside the short track. A small step was hard to see on the
+  track alone. A volume above 100% says its true number.
 - An app whose tray icon says it is larger than the picture it sent no longer
   closes the panels: the icon goes without that picture.
 - An important notification shows its application's own buttons and stays

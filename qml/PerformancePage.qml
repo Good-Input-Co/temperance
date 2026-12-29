@@ -338,6 +338,7 @@ Item {
         Accessible.checked: selected
         Accessible.onPressAction: triggered()
         Keys.onReturnPressed: triggered()
+        Keys.onEnterPressed: triggered()
         Keys.onSpacePressed: triggered()
         HoverHandler { id: choiceHover }
         TapHandler { id: choiceTap; onTapped: choice.triggered() }
@@ -1145,6 +1146,7 @@ Item {
                     Accessible.name: saveButton.words
                     Accessible.onPressAction: page.save()
                     Keys.onReturnPressed: page.save()
+                    Keys.onEnterPressed: page.save()
                     Keys.onSpacePressed: page.save()
                     TapHandler { id: saveTap; enabled: saveButton.ready; onTapped: page.save() }
                 }

@@ -34,6 +34,16 @@ install -m755 "${repo_dir}/packaging/install-system.sh" \
 install -m644 "${repo_dir}/packaging/README.md" "${repo_dir}/docs/CHANGELOG.md" \
     "${repo_dir}/docs/THIRD_PARTY_NOTICES.md" "${package_dir}/"
 cmake -E copy_directory "${repo_dir}/LICENSES" "${package_dir}/LICENSES"
+# The drawings' own terms, as their makers wrote them.
+install -d "${package_dir}/assets/icons/lucide"
+install -m644 "${repo_dir}/assets/icons/THIRD_PARTY.md" "${package_dir}/assets/icons/"
+install -m644 "${repo_dir}/assets/icons/lucide/LICENSE" "${package_dir}/assets/icons/lucide/"
+# The translations, laid out as the system keeps them.
+for po in "${repo_dir}"/po/*/plasma_applet_co.goodinput.temperance.po; do
+    language="$(basename "$(dirname "${po}")")"
+    install -d "${package_dir}/locale/${language}/LC_MESSAGES"
+    msgfmt --check-format -o "${package_dir}/locale/${language}/LC_MESSAGES/plasma_applet_co.goodinput.temperance.mo" "${po}"
+done
 
 release_epoch="${SOURCE_DATE_EPOCH:-$(git -C "${repo_dir}" log -1 --format=%ct)}"
 tar --sort=name --mtime="@${release_epoch}" --owner=0 --group=0 --numeric-owner \

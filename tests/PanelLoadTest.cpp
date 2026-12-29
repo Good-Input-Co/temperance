@@ -297,7 +297,7 @@ int main(int argc, char **argv)
         QStringLiteral("volume-2"), QStringLiteral("volume-x"),
         QStringLiteral("gauge"), QStringLiteral("coffee"), QStringLiteral("nm-signal-100-symbolic"),
         QStringLiteral("nm-signal-50-secure-symbolic"), QStringLiteral("audio-volume-high-symbolic"),
-        QStringLiteral("bluetooth-active-symbolic")
+        QStringLiteral("bluetooth-active-symbolic"), QStringLiteral("weather-none-available-symbolic")
     };
     // Every state Plasma's network widget reports, and the icons Plasma's own
     // status widgets give, is drawn by a drawing Temperance ships: none falls
@@ -377,7 +377,23 @@ int main(int argc, char **argv)
         QStringLiteral("battery-100-charging-symbolic"), QStringLiteral("battery-060"), QStringLiteral("battery-missing"),
         QStringLiteral("speedometer"), QStringLiteral("redshift-status-on"), QStringLiteral("klipper-symbolic"),
         QStringLiteral("device-notifier-symbolic"), QStringLiteral("drive-removable-media-usb-pendrive"),
-        QStringLiteral("printer-symbolic"), QStringLiteral("notification-active"), QStringLiteral("network-wireless-60")
+        QStringLiteral("printer-symbolic"), QStringLiteral("notification-active"), QStringLiteral("network-wireless-60"),
+        // Every sky Plasma 6.8's Weather widget names, and one it may add.
+        QStringLiteral("weather-clear"), QStringLiteral("weather-clear-night"), QStringLiteral("weather-clear-wind"),
+        QStringLiteral("weather-clear-wind-night"), QStringLiteral("weather-clouds-symbolic"),
+        QStringLiteral("weather-clouds-night"), QStringLiteral("weather-clouds-wind"),
+        QStringLiteral("weather-clouds-wind-night"), QStringLiteral("weather-few-clouds"),
+        QStringLiteral("weather-few-clouds-night"), QStringLiteral("weather-few-clouds-wind"),
+        QStringLiteral("weather-few-clouds-wind-night"), QStringLiteral("weather-fog"),
+        QStringLiteral("weather-freezing-rain"), QStringLiteral("weather-hail"),
+        QStringLiteral("weather-none-available-symbolic"), QStringLiteral("weather-overcast"),
+        QStringLiteral("weather-overcast-wind"), QStringLiteral("weather-showers"),
+        QStringLiteral("weather-showers-scattered"), QStringLiteral("weather-showers-scattered-day"),
+        QStringLiteral("weather-showers-scattered-night"), QStringLiteral("weather-snow"),
+        QStringLiteral("weather-snow-rain"), QStringLiteral("weather-snow-scattered"),
+        QStringLiteral("weather-snow-scattered-day"), QStringLiteral("weather-snow-scattered-night"),
+        QStringLiteral("weather-storm"), QStringLiteral("weather-storm-day"), QStringLiteral("weather-storm-night"),
+        QStringLiteral("weather-something-new")
     };
     const auto everyGlyphShipped = [&](const QStringList &names, bool network) {
         QVariant result;
@@ -552,6 +568,7 @@ int main(int argc, char **argv)
             qCritical() << readingComponent.errors();
             return 22;
         }
+        qobject_cast<QQuickItem *>(reading.get())->setParentItem(iconWindow.contentItem());
         const auto kind = [&] { return reading->property("kind").toString(); };
         const auto change = [&](int percent) {
             audio->setProperty("percent", percent);
@@ -569,6 +586,35 @@ int main(int argc, char **argv)
             qCritical() << "The level reading does not show a change of volume" << kind();
             return 22;
         }
+        // The number is the real volume, past 100% too, and the row ends the
+        // same distance after it whatever its figures; muted, it is 0.
+        auto *number = reading->findChild<QQuickItem *>(QStringLiteral("temperance-level-number"));
+        const auto says = [&](int percent, const char *words) {
+            change(percent);
+            const qreal after = number ? reading->property("room").toReal() - number->x() - number->width() : 0;
+            return number && number->isVisible() && number->property("text").toString() == QLatin1String(words)
+                && after >= 5 && after < 6;
+        };
+        for (const auto &[percent, words] : {std::pair{5, "5%"}, {60, "60%"}, {100, "100%"}, {150, "150%"}}) {
+            if (!says(percent, words)) {
+                qCritical() << "The level reading does not say" << words << "with even space after it";
+                return 22;
+            }
+        }
+        // Figures of one count hold the row still.
+        says(11, "11%");
+        const qreal room = reading->property("room").toReal();
+        says(98, "98%");
+        if (reading->property("room").toReal() != room) {
+            qCritical() << "The level reading moves the row between two-figure numbers";
+            return 22;
+        }
+        audio->setProperty("muted", true);
+        if (!says(150, "0%")) {
+            qCritical() << "The level reading gives a muted volume a number";
+            return 22;
+        }
+        audio->setProperty("muted", false);
         reading->setProperty("kind", QString());
         reading->setProperty("quiet", true);
         change(60);

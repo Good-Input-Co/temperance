@@ -15,6 +15,13 @@ ARCHIVE_INDEX = ROOT / "docs" / "archive" / "README.md"
 errors: list[str] = []
 
 
+def check_licence_texts() -> None:
+    """A copy that failed once left its error message here, and shipped."""
+    for path in sorted((ROOT / "LICENSES").glob("*.txt")):
+        if not re.search(r"permission|license", path.read_text(encoding="utf-8")[:4000], re.I) or path.stat().st_size < 500:
+            errors.append(f"LICENSES/{path.name} is not a licence's text")
+
+
 def tracked_documents() -> list[str]:
     result = subprocess.run(
         ["git", "ls-files", "--", "*.md", "*.txt"],
@@ -154,6 +161,7 @@ def check_input_shape() -> None:
                 errors.append(f"{path} § {title} has a row that is not two cells: {row}")
 
 
+check_licence_texts()
 check_index_coverage()
 check_archive_authority()
 check_live_hygiene()

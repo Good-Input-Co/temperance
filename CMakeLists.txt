@@ -254,6 +254,24 @@ plasma_add_applet(co.goodinput.temperance
         assets/icons/colloid/printer-symbolic.svg
         assets/icons/colloid/drive-harddisk-symbolic.svg
         assets/icons/colloid/drive-removable-media-usb-symbolic.svg
+        assets/icons/colloid/weather-clear-night-symbolic.svg
+        assets/icons/colloid/weather-clear-symbolic.svg
+        assets/icons/colloid/weather-clouds-night-symbolic.svg
+        assets/icons/colloid/weather-clouds-symbolic.svg
+        assets/icons/colloid/weather-few-clouds-night-symbolic.svg
+        assets/icons/colloid/weather-few-clouds-symbolic.svg
+        assets/icons/colloid/weather-fog-symbolic.svg
+        assets/icons/colloid/weather-freezing-rain-symbolic.svg
+        assets/icons/colloid/weather-none-available-symbolic.svg
+        assets/icons/colloid/weather-overcast-night-symbolic.svg
+        assets/icons/colloid/weather-overcast-symbolic.svg
+        assets/icons/colloid/weather-showers-scattered-symbolic.svg
+        assets/icons/colloid/weather-showers-symbolic.svg
+        assets/icons/colloid/weather-snow-night-symbolic.svg
+        assets/icons/colloid/weather-snow-rain-symbolic.svg
+        assets/icons/colloid/weather-snow-symbolic.svg
+        assets/icons/colloid/weather-storm-symbolic.svg
+        assets/icons/colloid/weather-windy-symbolic.svg
 )
 
 # Translations, as po/<language>/plasma_applet_co.goodinput.temperance.po;
@@ -285,6 +303,7 @@ if(BUILD_TESTING)
     add_executable(temperance-notification-interaction-test tests/NotificationInteractionTest.cpp)
     target_link_libraries(temperance-notification-interaction-test PRIVATE
         Qt6::Widgets Qt6::Quick Qt6::Test Qt6::DBus KF6::I18n PW::LibNotificationManager)
+    target_include_directories(temperance-notification-interaction-test PRIVATE src)
     target_compile_definitions(temperance-notification-interaction-test PRIVATE
         HISTORY_QML="${CMAKE_CURRENT_SOURCE_DIR}/qml/NotificationHistoryPage.qml")
     add_test(NAME temperance_notification_interaction
@@ -351,6 +370,11 @@ if(BUILD_TESTING)
     add_executable(temperance-tray-picture-test tests/TrayPictureTest.cpp src/traypicture.h)
     target_include_directories(temperance-tray-picture-test PRIVATE src)
     target_link_libraries(temperance-tray-picture-test PRIVATE Qt6::Core Qt6::Test)
+    add_executable(temperance-notice-picture-test tests/NoticePictureTest.cpp src/noticepicture.h)
+    target_include_directories(temperance-notice-picture-test PRIVATE src)
+    target_link_libraries(temperance-notice-picture-test PRIVATE Qt6::Gui Qt6::Test)
+    add_test(NAME temperance_notice_picture COMMAND temperance-notice-picture-test)
+    set_tests_properties(temperance_notice_picture PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     add_test(NAME temperance_tray_picture COMMAND temperance-tray-picture-test)
     add_executable(temperance-control-center-door-test tests/ControlCenterDoorTest.cpp src/controlcenterdoor.cpp)
     target_include_directories(temperance-control-center-door-test PRIVATE src)

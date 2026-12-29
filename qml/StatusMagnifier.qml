@@ -196,14 +196,12 @@ Item {
                 }
             }
 
-            Kirigami.Icon {
+            SuiteIcon {
                 visible: face.key === "weather"
                 anchors.centerIn: parent
                 width: strip.iconSize
                 height: strip.iconSize
-                roundToIconSize: false
-                source: face.key === "weather" ? strip.status.weatherIcon() : ""
-                color: tone.text
+                glyph: face.key === "weather" ? strip.status.weatherIcon() : "weather-clear-symbolic"
             }
             SuiteIcon {
                 visible: face.key === "control" && !face.control.ethernet
