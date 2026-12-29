@@ -27,7 +27,7 @@ Item {
     readonly property int marginInset: 12
     readonly property int tileInset: 4
 
-    implicitWidth: 384
+    implicitWidth: Letters.room(384)
     // The window fits its tiles: 12 under the popup heading, and below the
     // last tile the same 12 as the sides, so no spare room is left.
     implicitHeight: trayContent.implicitHeight + standardSpacing + marginInset
@@ -98,7 +98,7 @@ Item {
                         Layout.fillWidth: true
                         textFormat: Text.PlainText
                         text: section.modelData.title
-                        font.pixelSize: 12
+                        font.pixelSize: Letters.size(12)
                         font.weight: Font.DemiBold
                         color: tone.secondaryText
                     }
@@ -114,7 +114,7 @@ Item {
                             anchors.fill: parent
                             readonly property int columns: 2
                             readonly property int rows: Math.ceil(count / columns)
-                            readonly property int tileHeight: 44
+                            readonly property int tileHeight: Letters.room(44)
                             readonly property int rowGap: page.compactSpacing
                             implicitHeight: rows * tileHeight + Math.max(0, rows - 1) * rowGap
                             cellWidth: Math.floor(width / columns)

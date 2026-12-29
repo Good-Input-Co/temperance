@@ -47,12 +47,15 @@ Item {
     property int revision: 0
 
     readonly property int sideInset: 8
+    // A date needs less room than a word: the month grows by two fifths
+    // at most, so six weeks still fit the screen.
+    readonly property real markScale: Math.min(1.4, Letters.roomScale)
     readonly property int textInset: sideInset + (cellSize - markSize) / 2
-    readonly property int cellSize: 42
-    readonly property int markSize: 34
+    readonly property int cellSize: Math.round(42 * markScale)
+    readonly property int markSize: Math.round(34 * markScale)
     // A day's mark is a circle; one carrying a dot is a pill as tall as
     // its date and the dot beneath it, so today's fill holds its dot.
-    readonly property int markHeight: 38
+    readonly property int markHeight: Math.round(38 * markScale)
     readonly property int topSpacing: 12
     readonly property int bottomSpacing: 24
 
@@ -61,7 +64,7 @@ Item {
     // heading shares the header's line.
     property real headerReach: 0
     readonly property int columnGap: 20
-    readonly property int dayColumnWidth: 293
+    readonly property int dayColumnWidth: Letters.room(293)
     // The month's last circle ends here; a header over the month alone ends
     // on the same line.
     readonly property int monthRight: sideInset + cellSize * 7 - (cellSize - markSize) / 2
@@ -203,7 +206,7 @@ Item {
                     textFormat: Text.PlainText
                     text: Qt.locale().dayName((page.firstWeekday + index) % 7, Locale.NarrowFormat)
                     font.family: Kirigami.Theme.defaultFont.family
-                    font.pixelSize: 12
+                    font.pixelSize: Letters.size(12)
                     font.weight: Font.Medium
                     color: tone.secondaryText
                 }
@@ -303,7 +306,7 @@ Item {
                             textFormat: Text.PlainText
                             text: cell.modelData
                             font.family: Kirigami.Theme.defaultFont.family
-                            font.pixelSize: 16
+                            font.pixelSize: Letters.size(16)
                             font.weight: cell.isToday ? Font.Medium : Font.Normal
                             font.features: { "tnum": 1 }
                             color: cell.isToday ? page.onAccent : tone.text
@@ -388,7 +391,7 @@ Item {
                 textFormat: Text.PlainText
                 text: page.selectedDate.toLocaleDateString(Qt.locale(), "dddd, MMMM d")
                 font.family: Kirigami.Theme.defaultFont.family
-                font.pixelSize: 14
+                font.pixelSize: Letters.size(14)
                 font.weight: Font.Medium
                 color: tone.secondaryText
                 elide: Text.ElideRight
@@ -397,7 +400,7 @@ Item {
             TextMetrics {
                 id: widestStart
                 font.family: Kirigami.Theme.defaultFont.family
-                font.pixelSize: 14
+                font.pixelSize: Letters.size(14)
                 text: page.formatTime(new Date(2026, 0, 5, 22, 58))
             }
             TextMetrics {
@@ -435,7 +438,7 @@ Item {
                         textFormat: Text.PlainText
                         text: eventRow.modelData.title
                         font.family: Kirigami.Theme.defaultFont.family
-                        font.pixelSize: 16
+                        font.pixelSize: Letters.size(16)
                         color: tone.text
                         elide: Text.ElideRight
                     }
@@ -458,7 +461,7 @@ Item {
                 textFormat: Text.PlainText
                 text: page.hasLinks ? i18n("Nothing scheduled") : i18n("No holidays")
                 font.family: Kirigami.Theme.defaultFont.family
-                font.pixelSize: 16
+                font.pixelSize: Letters.size(16)
                 color: tone.faintText
             }
         }
@@ -500,14 +503,14 @@ Item {
                 RowLayout {
                     visible: dayGroup.index === 0
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 30
+                    Layout.preferredHeight: Letters.room(30)
                     Layout.bottomMargin: 8
                     spacing: 8
 
-                    Kirigami.Heading {
+                    PageHeading {
                         objectName: "temperance-calendar-day-heading"
                         Layout.fillWidth: true
-                        level: 1
+                        font.pointSize: 13.5 * Letters.scale
                         textFormat: Text.PlainText
                         text: dayGroup.modelData.date.toLocaleDateString(Qt.locale(), "dddd, MMMM d")
                         maximumLineCount: 1
@@ -518,7 +521,7 @@ Item {
                         id: smaller
                         objectName: "temperance-calendar-smaller"
                         Layout.preferredWidth: 30
-                        Layout.preferredHeight: 30
+                        Layout.preferredHeight: Letters.room(30)
                         padding: 6
                         display: PlasmaComponents.AbstractButton.IconOnly
                         text: i18n("Smaller calendar")
@@ -552,7 +555,7 @@ Item {
                     textFormat: Text.PlainText
                     text: dayGroup.modelData.date.toLocaleDateString(Qt.locale(), "dddd, MMMM d")
                     font.family: Kirigami.Theme.defaultFont.family
-                    font.pixelSize: 14
+                    font.pixelSize: Letters.size(14)
                     font.weight: Font.Medium
                     color: tone.secondaryText
                     elide: Text.ElideRight
@@ -597,7 +600,7 @@ Item {
                                 ? i18nc("@info an event answered maybe; %1 is its title", "%1 (maybe)", dayEvent.modelData.title)
                                 : dayEvent.modelData.title
                             font.family: Kirigami.Theme.defaultFont.family
-                            font.pixelSize: 16
+                            font.pixelSize: Letters.size(16)
                             color: dayEvent.modelData.tentative ? tone.secondaryText : tone.text
                             elide: Text.ElideRight
                         }
@@ -617,7 +620,7 @@ Item {
                     visible: dayGroup.events.length === 0
                     text: i18n("Nothing scheduled")
                     font.family: Kirigami.Theme.defaultFont.family
-                    font.pixelSize: 16
+                    font.pixelSize: Letters.size(16)
                     color: tone.faintText
                 }
             }

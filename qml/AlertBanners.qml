@@ -122,7 +122,7 @@ PlasmaCore.Dialog {
         property bool armed: true
         signal answered()
         implicitWidth: keyLabel.implicitWidth + 28
-        implicitHeight: 44
+        implicitHeight: Letters.room(44)
         activeFocusOnTab: true
         Accessible.role: Accessible.Button
         Accessible.name: text
@@ -140,7 +140,7 @@ PlasmaCore.Dialog {
                 textFormat: Text.PlainText
                 text: bannerKey.text
                 color: bannerTone.text
-                font.pixelSize: 13
+                font.pixelSize: Letters.size(13)
                 font.weight: Font.Medium
                 elide: Text.ElideRight
             }
@@ -185,7 +185,7 @@ PlasmaCore.Dialog {
 
     mainItem: Item {
         id: bannerStack
-        width: 360
+        width: Letters.room(360)
         // Wayland rejects zero-size window geometry, even briefly
         // during a show/hide transition. Animate cards, not this host.
         height: Math.max(1, stackHeight)
@@ -218,7 +218,7 @@ PlasmaCore.Dialog {
         // Two banners at most, and the second only while both leave the
         // screen its better part. The rest wait in one line under them.
         readonly property int mostShown: 2
-        readonly property int waitingHeight: 44
+        readonly property int waitingHeight: Letters.room(44)
         // The banners up now, by notification, oldest first. A new one goes
         // behind them rather than pushing them from under a finger.
         property var shownIds: []
@@ -405,6 +405,7 @@ PlasmaCore.Dialog {
                         Layout.fillWidth: true
                         textFormat: Text.PlainText
                         text: criticalCard.applicationName || i18n("System alert")
+                        font.pointSize: 10 * Letters.scale
                         color: bannerTone.secondaryText
                         elide: Text.ElideRight
                     }
@@ -428,6 +429,7 @@ PlasmaCore.Dialog {
                     Layout.fillWidth: true
                     text: criticalCard.summary
                     textFormat: Text.PlainText
+                    font.pointSize: 10 * Letters.scale
                     color: bannerTone.text
                     font.weight: Font.DemiBold
                     wrapMode: Text.Wrap
@@ -441,6 +443,7 @@ PlasmaCore.Dialog {
                     visible: text.length > 0
                     text: criticalCard.body
                     textFormat: Text.StyledText
+                    font.pointSize: 10 * Letters.scale
                     Accessible.name: bar.plainNotificationText(text)
                     color: bannerTone.text
                     opacity: 0.78
@@ -551,6 +554,7 @@ PlasmaCore.Dialog {
                     Layout.fillWidth: true
                     textFormat: Text.PlainText
                     text: bannerStack.waitingSummary
+                    font.pointSize: 10 * Letters.scale
                     color: bannerTone.text
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight
@@ -558,6 +562,7 @@ PlasmaCore.Dialog {
                 PlasmaComponents.Label {
                     id: waitingCount
                     textFormat: Text.PlainText
+                    font.pointSize: 10 * Letters.scale
                     text: bannerStack.waiting > 1
                         ? i18np("%1 more waiting", "%1 more waiting", bannerStack.waiting - 1)
                         : i18nc("@info one important notification behind the ones showing", "Waiting")

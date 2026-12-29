@@ -57,6 +57,7 @@ Item {
     readonly property int sessionSpacing: 4
     readonly property int sessionPillWidth: 42
     readonly property int sessionMoreWidth: 30
+    readonly property int sessionLineHeight: Letters.room(36)
     function sessionShown(id) {
         const config = Plasmoid.configuration;
         switch (id) {
@@ -117,7 +118,7 @@ Item {
 
     // Itasca 2.0: as wide as the longest tile line needs (two 176 tiles), one
     // width for every page so the pop-up does not jump between them.
-    readonly property real pageWidth: 384
+    readonly property real pageWidth: Letters.room(384)
     readonly property real desiredWidth: calendarShown
         ? calendarPage.implicitWidth + contentSafety * 2
         : pageWidth
@@ -128,7 +129,7 @@ Item {
     // battery or brightness, would otherwise push it up over the row. The
     // items, the padding, the gap above and 8 px of window below.
     readonly property real sessionMenuRoom: sessionLayout.menu.length > 0
-        ? sessionLayout.menu.length * 36 + 2 * 6 + 4 + 8 : 0
+        ? sessionLayout.menu.length * popup.sessionLineHeight + 2 * 6 + 4 + 8 : 0
     readonly property real desiredHeight: {
         if (systemTrayState.activeApplet) {
             return Kirigami.Units.gridUnit * 22 + nativePagePadding * 2
@@ -406,12 +407,12 @@ Item {
         required property string actionId
         objectName: "temperance-session-menu-" + actionId
         visible: popup.inSessionMenu(actionId)
-        y: popup.sessionMenuLine(actionId) * 36
+        y: popup.sessionMenuLine(actionId) * popup.sessionLineHeight
         text: popup.sessionText(actionId)
         Accessible.role: Accessible.MenuItem
         Accessible.name: text
-        implicitWidth: 150 - 2 * 6
-        implicitHeight: visible ? 36 : 0
+        implicitWidth: Letters.room(150) - 2 * 6
+        implicitHeight: visible ? popup.sessionLineHeight : 0
         focusPolicy: Qt.StrongFocus
         // Lit by a pointer moving over it since the menu opened, not by one
         // left over from before, and by focus only when it came from the
@@ -421,6 +422,7 @@ Item {
         contentItem: PlasmaComponents.Label {
             textFormat: Text.PlainText
             text: sessionOption.text
+            font.pointSize: 10 * Letters.scale
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }
@@ -489,12 +491,12 @@ Item {
                     }
                 }
 
-                Kirigami.Heading {
+                PageHeading {
                     id: pageHeading
                     objectName: "temperance-page-heading"
                     Layout.fillWidth: true
                     leftPadding: Kirigami.Units.largeSpacing
-                    level: 1
+                    font.pointSize: 13.5 * Letters.scale
                     textFormat: Text.PlainText
                     text: popup.pageTitle()
                     maximumLineCount: 1
@@ -509,14 +511,14 @@ Item {
                     PlasmaComponents.ToolButton {
                         id: calendarToday
                         visible: !calendarPage.showingCurrentMonth
-                        Layout.preferredHeight: 30
+                        Layout.preferredHeight: Letters.room(30)
                         leftPadding: 12
                         rightPadding: 12
                         text: i18nc("@action:button go to the current month", "Today")
                         contentItem: PlasmaComponents.Label {
                             textFormat: Text.PlainText
                             text: calendarToday.text
-                            font.pixelSize: 14
+                            font.pixelSize: Letters.size(14)
                             font.weight: Font.Medium
                             color: tone.text
                             horizontalAlignment: Text.AlignHCenter
@@ -628,9 +630,10 @@ Item {
                             textFormat: Text.PlainText
                             text: addBluetoothDevice.text
                             anchors.verticalCenter: parent.verticalCenter
+                            font.pointSize: 10 * Letters.scale
                         }
                     }
-                    Layout.minimumHeight: 44
+                    Layout.minimumHeight: Letters.room(44)
                     leftPadding: 12
                     rightPadding: 12
                     background: Item {
@@ -638,7 +641,7 @@ Item {
                             objectName: "bluetoothPairingPill"
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width
-                            height: 30
+                            height: Letters.room(30)
                             radius: height / 2
                             color: "transparent"
                             border.width: addBluetoothDevice.visualFocus ? 1 : 0
@@ -686,8 +689,8 @@ Item {
                     Layout.preferredWidth: doNotDisturbContent.implicitWidth + 22
                     Layout.minimumWidth: Layout.preferredWidth
                     Layout.maximumWidth: Layout.preferredWidth
-                    Layout.preferredHeight: 30
-                    Layout.maximumHeight: 30
+                    Layout.preferredHeight: Letters.room(30)
+                    Layout.maximumHeight: Letters.room(30)
                     radius: height / 2
                     clip: true
                     color: checked
@@ -734,7 +737,7 @@ Item {
                         PlasmaComponents.Label {
                             anchors.verticalCenter: parent.verticalCenter
                             text: i18n("Do not disturb")
-                            font.pixelSize: 14
+                            font.pixelSize: Letters.size(14)
                             font.weight: Font.Medium
                             color: doNotDisturbPill.ink
                         }
@@ -875,7 +878,7 @@ Item {
                 MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }
                 Column {
                     anchors.centerIn: parent
-                    width: Math.min(parent.width - 48, 320)
+                    width: Math.min(parent.width - 48, Letters.room(320))
                     spacing: 10
                     SuiteIcon {
                         glyph: "cloud-sun"
@@ -889,7 +892,7 @@ Item {
                         wrapMode: Text.Wrap
                         text: i18n("No weather right now")
                         color: tone.text
-                        font.pixelSize: 16
+                        font.pixelSize: Letters.size(16)
                         font.weight: Font.DemiBold
                     }
                     Text {
@@ -898,7 +901,7 @@ Item {
                         wrapMode: Text.Wrap
                         text: i18n("Weather comes back once you're online and the forecast service answers. Nothing for you to do.")
                         color: tone.secondaryText
-                        font.pixelSize: 14
+                        font.pixelSize: Letters.size(14)
                     }
                 }
             }
@@ -946,7 +949,7 @@ Item {
         z: 101
         x: popup.sessionMoreX + sessionMore.width - width
         y: popup.sessionMoreY + sessionMore.height + 4
-        width: 150
+        width: Letters.room(150)
         height: sessionMenuItems.height + 2 * 6
         Accessible.role: Accessible.PopupMenu
         function shownItems() {
@@ -1009,7 +1012,7 @@ Item {
             x: 6
             y: 6
             width: sessionMenu.width - 2 * 6
-            height: popup.sessionLayout.menu.length * 36
+            height: popup.sessionLayout.menu.length * popup.sessionLineHeight
             SessionMenuItem { actionId: "sleep" }
             SessionMenuItem { actionId: "lock" }
             SessionMenuItem { actionId: "restart" }

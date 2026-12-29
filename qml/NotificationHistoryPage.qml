@@ -202,7 +202,7 @@ Item {
         readonly property real visualOutlineWidth: actionBackground.border.width
         readonly property real visualOpacity: actionBackground.opacity
         display: PlasmaComponents.AbstractButton.TextOnly
-        implicitHeight: 44
+        implicitHeight: Letters.room(44)
         leftPadding: 14
         rightPadding: 14
         Accessible.name: text
@@ -214,7 +214,7 @@ Item {
             text: pill.text
             textFormat: Text.PlainText
             color: tone.text
-            font.pixelSize: Kirigami.Theme.smallFont.pixelSize
+            font.pixelSize: Letters.size(10)
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             wrapMode: Text.Wrap
@@ -225,7 +225,7 @@ Item {
                 objectName: "notificationActionBackground"
                 anchors.centerIn: parent
                 width: parent.width
-                height: 30
+                height: Letters.room(30)
                 radius: height / 2
                 // A raised key; focus draws a ring of the text colour.
                 color: "transparent"
@@ -266,7 +266,7 @@ Item {
             PlasmaComponents.Label {
                 Layout.fillWidth: true
                 text: i18nc("@title the day's calendar events", "Today")
-                font.pixelSize: 14
+                font.pixelSize: Letters.size(14)
                 font.weight: Font.Medium
                 color: tone.secondaryText
             }
@@ -308,7 +308,7 @@ Item {
                                     visible: text.length > 0
                                     textFormat: Text.PlainText
                                     text: eventCard.modelData.calendar || ""
-                                    font.pixelSize: 14
+                                    font.pixelSize: Letters.size(14)
                                     font.weight: Font.Medium
                                     color: tone.secondaryText
                                     elide: Text.ElideRight
@@ -316,6 +316,7 @@ Item {
                                 PlasmaComponents.Label {
                                     visible: (eventCard.modelData.calendar || "").length > 0
                                     text: "·"
+                                    font.pointSize: 10 * Letters.scale
                                     opacity: 0.42
                                 }
                                 PlasmaComponents.Label {
@@ -323,7 +324,7 @@ Item {
                                     Layout.fillWidth: true
                                     text: eventCard.modelData.title
                                     textFormat: Text.PlainText
-                                    font.pixelSize: 16
+                                    font.pixelSize: Letters.size(16)
                                     font.weight: Font.Medium
                                     elide: Text.ElideRight
                                 }
@@ -334,11 +335,11 @@ Item {
                                 textFormat: Text.PlainText
                                 text: page.formatTime(eventCard.modelData.start)
                                     + " – " + page.formatTime(eventCard.modelData.end)
-                                font.pixelSize: 14
+                                font.pixelSize: Letters.size(14)
                                 color: tone.secondaryText
                             }
                             Item {
-                                implicitHeight: 44
+                                implicitHeight: Letters.room(44)
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: implicitHeight
                                 Layout.topMargin: 4
@@ -370,7 +371,7 @@ Item {
                     : page.notificationModel.unreadNotificationsCount > 0
                     ? i18np("%1 unread", "%1 unread", page.notificationModel.unreadNotificationsCount)
                     : i18n("Recent")
-                font.pixelSize: 14
+                font.pixelSize: Letters.size(14)
                 font.weight: Font.Medium
                 color: page.focusArrivals ? tone.text : tone.secondaryText
             }
@@ -395,13 +396,14 @@ Item {
                         : i18nc("@label how many came in during Do Not Disturb, and from when to when", "%1 · %2 to %3",
                             page.focusArrivals.count, from, to);
                 }
-                font.pixelSize: 14
+                font.pixelSize: Letters.size(14)
                 color: tone.secondaryText
                 elide: Text.ElideRight
                 maximumLineCount: 1
             }
             PlasmaComponents.ToolButton {
                 text: i18n("Clear")
+                font.pointSize: 10 * Letters.scale
                 display: PlasmaComponents.AbstractButton.TextOnly
                 onClicked: page.clearHistory()
             }
@@ -433,17 +435,18 @@ Item {
                         Layout.fillWidth: true
                         textFormat: Text.PlainText
                         text: Plasmoid.title
-                        font.pixelSize: 16
+                        font.pixelSize: Letters.size(16)
                         font.weight: Font.Medium
                     }
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: i18n("Demo notification")
+                        font.pointSize: 10 * Letters.scale
                     }
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: i18n("The adaptive rail and notification history are working.")
-                        font.pixelSize: 14
+                        font.pixelSize: Letters.size(14)
                         color: tone.secondaryText
                         wrapMode: Text.Wrap
                     }
@@ -679,7 +682,7 @@ Item {
                             topPadding: 8
                             bottomPadding: 12
                             text: i18nc("@title the notifications from before Do Not Disturb", "Earlier")
-                            font.pixelSize: 14
+                            font.pixelSize: Letters.size(14)
                             font.weight: Font.Medium
                             color: tone.secondaryText
                         }
@@ -688,7 +691,7 @@ Item {
                             objectName: "notificationGroupHeading"
                             visible: historyItem.isGroup
                             width: parent.width
-                            height: 44
+                            height: Letters.room(44)
 
                             RowLayout {
                                 id: groupHeading
@@ -710,17 +713,18 @@ Item {
                                     implicitHeight: implicitWidth
                                 }
 
-                                Kirigami.Heading {
+                                PageHeading {
                                     Layout.fillWidth: true
                                     textFormat: Text.PlainText
                                     text: historyItem.applicationName || i18n("Notifications")
-                                    level: 3
+                                    font.pointSize: 11.5 * Letters.scale
                                     elide: Text.ElideRight
                                 }
 
                                 PlasmaComponents.Label {
                                     textFormat: Text.PlainText
                                     text: historyItem.groupChildrenCount
+                                    font.pointSize: 10 * Letters.scale
                                     opacity: 0.58
                                     horizontalAlignment: Text.AlignHCenter
                                     Layout.minimumWidth: 20
@@ -730,6 +734,7 @@ Item {
                                     id: clearGroupButton
                                     objectName: "notificationClearGroup"
                                     text: i18n("Clear")
+                                    font.pointSize: 10 * Letters.scale
                                     icon.source: "qrc:/qt/qml/plasma/applet/co/goodinput/temperance/trash-2.svg"
                                     icon.color: tone.text
                                     // The row's controls share one size: a 16 px glyph in a 30 px
@@ -913,7 +918,7 @@ Item {
                                             visible: historyItem.showsApplication
                                             textFormat: Text.PlainText
                                             text: historyItem.applicationName
-                                            font.pixelSize: 14
+                                            font.pixelSize: Letters.size(14)
                                             font.weight: Font.Medium
                                             color: tone.secondaryText
                                             elide: Text.ElideRight
@@ -925,6 +930,7 @@ Item {
                                             Layout.topMargin: summaryLabel.wrapped ? 1 : 0
                                             visible: historyItem.showsApplication && historyItem.showsSummary
                                             text: "·"
+                                            font.pointSize: 10 * Letters.scale
                                             opacity: 0.42
                                         }
 
@@ -938,7 +944,7 @@ Item {
                                             visible: historyItem.showsSummary
                                             text: historyItem.summary
                                             textFormat: Text.PlainText
-                                            font.pixelSize: 16
+                                            font.pixelSize: Letters.size(16)
                                             font.weight: Font.Medium
                                             wrapMode: Text.Wrap
                                             maximumLineCount: historyItem.showsWhole ? 1000 : 2
@@ -954,7 +960,7 @@ Item {
                                             visible: text.length > 0
                                             textFormat: Text.PlainText
                                             text: page.whenText(page.arrivedAt(historyItem.updated, historyItem.created))
-                                            font.pixelSize: 13
+                                            font.pixelSize: Letters.size(13)
                                             color: tone.secondaryText
                                         }
                                     }
@@ -982,7 +988,7 @@ Item {
                                             // StyledText supports bounded lines/truncation;
                                             // AutoText may choose RichText, which does not.
                                             textFormat: Text.StyledText
-                                            font.pixelSize: 14
+                                            font.pixelSize: Letters.size(14)
                                             color: tone.secondaryText
                                             wrapMode: Text.Wrap
                                             maximumLineCount: historyItem.showsWhole ? 1000 : 2
@@ -1039,8 +1045,8 @@ Item {
                                         id: cardActions
                                         // At least the 44 px touch row; more when the
                                         // buttons wrap onto a second line.
-                                        implicitHeight: historyItem.replying ? 44
-                                            : Math.max(44, actionFlow.implicitHeight)
+                                        implicitHeight: historyItem.replying ? Letters.room(44)
+                                            : Math.max(Letters.room(44), actionFlow.implicitHeight)
                                                 + actionFlow.anchors.topMargin
                                         // Show more ends the buttons' row. Where they leave
                                         // it no room it is a short line of its own, under
@@ -1067,10 +1073,10 @@ Item {
                                                 id: replyField
                                                 objectName: "notificationReplyField"
                                                 Layout.fillWidth: true
-                                                Layout.preferredHeight: 40
+                                                Layout.preferredHeight: Letters.room(40)
                                                 leftPadding: 14
                                                 rightPadding: 14
-                                                font.pixelSize: 14
+                                                font.pixelSize: Letters.size(14)
                                                 color: tone.text
                                                 placeholderTextColor: tone.faintText
                                                 placeholderText: historyItem.replyPlaceholderText
@@ -1199,13 +1205,14 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
                     font.weight: Font.DemiBold
-                    font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.2
+                    font.pixelSize: Letters.size(15.6)
                 }
                 PlasmaComponents.Label {
                     objectName: "notificationEmptyDetail"
                     Layout.fillWidth: true
                     visible: !page.serviceAvailable
                     textFormat: Text.PlainText
+                    font.pointSize: 10 * Letters.scale
                     text: page.serviceOwner
                         ? i18nc("@info %1 is a program's vendor and name", "%1 is showing notifications instead.", page.serviceOwner)
                         : i18n("Another program is showing notifications instead.")
