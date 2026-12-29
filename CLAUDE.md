@@ -1,5 +1,5 @@
-# Temperance — Claude Code entry point
+# Temperance: Claude Code entry point
 
-`AGENTS.md` is this repository's working contract and applies unchanged to Claude
-Code. Read it first and follow its startup set. A cloud session cannot run
-`tests/verify.sh`; say so rather than claiming verification.
+`AGENTS.md` has the rules for this repository. Read it first, with the pages it
+lists. A cloud session can't run `tests/verify.sh`. Say so, and don't claim the
+change is verified.

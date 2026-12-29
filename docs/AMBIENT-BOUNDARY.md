@@ -1,37 +1,35 @@
 # Temperance boundary with Tettegouche's Ambient
 
-Which status Temperance shows, and which Tettegouche's Ambient shows.
+What Temperance shows and what Ambient shows. Ambient is the strip beside
+Tettegouche's search dot.
 
-Temperance shows **what changed**. It receives and presents notifications:
-the ticker, priority banners, grouped history, dismissal, and the sender's own
-actions. It does not turn continuous status into made-up events.
+- **Temperance shows what changed:** notifications, in the ticker, important
+  banners and the history, with the sender's own buttons.
+- **Ambient shows what is going on now:** media playing, transfers and their
+  progress, with live controls.
 
-Ambient shows **what matters now**. It shows ongoing context on its own
-side of the dock, including media sessions, transfers, their progress, and their
-live actions.
+Both follow these rules:
 
-Both sides follow these rules:
-
-- The source application or service holds the real state and actions.
-- Temperance does not read progress out of notification text, track jobs of its
-  own, or keep repeating live media state.
-- Ambient removes an activity when its source says it has ended. It does not
-  guess completion because the filesystem went quiet or the source disappeared.
-- A finished activity's outcome may reach Temperance through the shared
-  notification path, but the user sees it only once.
-- A transfer's end (`transfer.complete`, `transfer.error`) and a drive plugged
-  in (`device.added`) go to the history, not the ticker or a banner: Ambient
-  already showed each for a minute.
-- Temperance changes for Ambient are limited to a proven handoff, hiding
-  duplicates, or shared geometry. Ambient itself is built in Tettegouche.
+- The app or service that does the work holds its state and actions.
+- Temperance never makes up a notification about something still in progress. It
+  doesn't read progress out of notification text, track jobs, or keep repeating
+  what media is playing.
+- Ambient removes an activity when its source says it has ended. A quiet
+  filesystem or a missing source doesn't mean it finished.
+- A finished activity may also arrive as a notification, but the person sees the
+  outcome only once.
+- The end of a transfer (`transfer.complete`, `transfer.error`) and a drive
+  plugged in (`device.added`) go only to the history. Ambient has already shown
+  each for a minute.
+- Change Temperance for Ambient only for a handoff proven to work, to hide
+  duplicates, or to share the panel's space. Ambient is built in Tettegouche.
 
 ## Panel geometry
 
-The application dock stays centered on the panel. Temperance measures and
-resizes only within its own share of the panel, on whichever side the panel
-gives it; Tettegouche has its launcher and Ambient strip on the other. Each side
-responds to panel geometry without moving, sizing or configuring the other.
+The task manager stays centered on the panel. Temperance measures and resizes only
+within its own side. Tettegouche's launcher and Ambient are on the other side.
+Neither moves, sizes or configures the other.
 
-Temperance updates its geometry on events. It does not poll the panel, write
-spacer configuration or take the center space. Spare width goes outside whole
-activity and control groups, never between the items inside one.
+Temperance updates its size on events. It never polls the panel, writes spacer
+settings or takes the center. Spare width goes outside whole groups of controls,
+never between the items in one.
