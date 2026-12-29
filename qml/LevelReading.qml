@@ -10,7 +10,8 @@ import org.kde.plasma.private.brightnesscontrolplugin as Brightness
 // The volume, the screen's brightness, the keyboard's light or the
 // microphone's mute, shown in the row for a moment as it changes, for a
 // desktop that turns Plasma's own popups off (`showLevels`). The speaker, the
-// sun or the keyboard, then how full; the microphone, struck through while
+// sun or the keyboard, then how full, as a bar and as a number, so a press that
+// moves the bar by a hair still reads; the microphone, struck through while
 // muted: nothing more. It says nothing at start, nothing for a level that is
 // only read again, and nothing while Control Center is open, whose sliders
 // already say it.
@@ -28,6 +29,7 @@ Item {
     property color track: Qt.rgba(1, 1, 1, 0.24)
     property int pitch: 28
     property int iconSize: 16
+    property int textSize: 12
     property bool motionEnabled: true
 
     // What it shows now: "volume", "brightness", "keyboard", "microphone" or
@@ -40,9 +42,19 @@ Item {
         : kind === "keyboard"
         ? Math.max(0, Math.min(1, keyboardMax > 0 ? keyboard / keyboardMax : 0))
         : Math.max(0, Math.min(1, brightnessMax > 0 ? brightness / brightnessMax : 0))
+    // The same in words. A volume let past 100% says so, though the bar is
+    // full; muted, it is 0, as the bar is empty.
+    readonly property int percent: kind === "volume"
+        ? (audio && !audio.muted ? Math.max(0, audio.percent) : 0)
+        : Math.round(level * 100)
 
-    // The microphone has no level, so it takes its mark alone.
-    implicitWidth: kind === "microphone" ? pitch : pitch + 34 + 8
+    // The microphone has no level, so it takes its mark alone. The room ends
+    // as far past the number as the weather's does past its temperature, so
+    // the next mark stands the row's own distance away whatever the figures.
+    // They are even in width: only gaining or losing one moves the row, and it
+    // slides.
+    implicitWidth: kind === "microphone" ? pitch
+        : Math.ceil(number.x + number.implicitWidth) + 5
     // The room it takes in the row, opening and closing with it so its
     // neighbours slide rather than jump.
     property real room: showing ? implicitWidth : 0
@@ -57,9 +69,9 @@ Item {
     }
 
     Accessible.role: Accessible.Indicator
-    Accessible.name: kind === "volume" ? i18n("Volume %1%", Math.round(level * 100))
-        : kind === "brightness" ? i18n("Brightness %1%", Math.round(level * 100))
-        : kind === "keyboard" ? i18n("Keyboard light %1%", Math.round(level * 100))
+    Accessible.name: kind === "volume" ? i18n("Volume %1%", percent)
+        : kind === "brightness" ? i18n("Brightness %1%", percent)
+        : kind === "keyboard" ? i18n("Keyboard light %1%", percent)
         : kind === "microphone" ? (microphoneMuted ? i18n("Microphone muted") : i18n("Microphone on"))
         : ""
 
@@ -267,5 +279,22 @@ Item {
                 NumberAnimation { duration: reading.motionEnabled ? 90 : 0 }
             }
         }
+    }
+
+    // Even-width figures, so the number changes in place.
+    Text {
+        id: number
+        objectName: "temperance-level-number"
+        anchors.left: trackBar.right
+        anchors.leftMargin: 5
+        anchors.verticalCenter: parent.verticalCenter
+        visible: reading.kind !== "microphone"
+        textFormat: Text.PlainText
+        text: reading.percent + "%"
+        color: reading.ink
+        font.family: Kirigami.Theme.defaultFont.family
+        font.pixelSize: reading.textSize
+        font.weight: Font.Medium
+        font.features: { "tnum": 1 }
     }
 }

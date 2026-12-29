@@ -73,10 +73,12 @@ A desktop that turns off Plasma's own popups can ask the row to show the
 volume, the screen's brightness, the keyboard's light and the microphone's
 mute instead (`showLevels`, off by default). As one changes, by a key or
 another application, the speaker, the sun or the keyboard comes into the row
-before Control Center's button with a short track showing how full, or the
-microphone alone, struck through while muted, for a second and a half after
-the last change, opening and closing at Plasma's animation speed. It stays hidden for the first reading, while
-Control Center is open (its sliders already show the level), and when the
+before Control Center's button with a short track showing how full and the
+percentage beside it: 0% while muted, and past 100% where the volume may go
+there. The microphone comes alone, struck through while muted. Each stays for
+a second and a half after the last change, opening and closing at Plasma's
+animation speed. It stays hidden for the first reading, while Control Center is
+open (its sliders already show the level), and when the
 setting is off.
 
 ## Edges

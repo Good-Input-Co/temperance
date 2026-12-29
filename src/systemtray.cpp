@@ -25,6 +25,7 @@
 #include "weatherdoor.h"
 #include "corefocus.h"
 #include "keepawake.h"
+#include "noticepicture.h"
 #include "sessionactions.h"
 #include "sharingquiet.h"
 #include "timedquiet.h"
@@ -243,6 +244,12 @@ QString SystemTray::resolveApplicationIcon(const QString &applicationName,
         return service->icon();
     }
     return fallbackIcon.isEmpty() ? u"notifications-symbolic"_s : fallbackIcon;
+}
+
+QVariant SystemTray::readablePicture(const QVariant &source, const QColor &ground,
+                                     const QColor &ink, int pixels) const
+{
+    return NoticePicture::readable(source, ground, ink, pixels);
 }
 
 static bool findWeatherStation(const KConfigGroup &group, QMap<QString, QString> &station)

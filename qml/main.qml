@@ -2034,6 +2034,7 @@ ContainmentItem {
                 track: tone.wash(0.24)
                 pitch: root.statusPitch
                 iconSize: root.statusIconSize
+                textSize: root.statusTextPixelSize
                 motionEnabled: root.motionEnabled
                 Layout.preferredWidth: room
                 Layout.minimumWidth: Layout.preferredWidth
