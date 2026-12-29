@@ -39,6 +39,13 @@ Item {
         + (unlistedModel ? unlistedModel.count : 0)
     required property var clearHistory
     required property var resolveApplicationIcon
+    required property var readablePicture
+    // An application's mark in one colour, such as a phone's black message
+    // icon, is drawn in the ink where a card would hide it.
+    function readable(source, size) {
+        return source ? readablePicture(source, tone.control, tone.text,
+            Math.ceil(size * Screen.devicePixelRatio)) : source;
+    }
     required property var launchApplication
     required property bool demoNotificationVisible
     required property real maximumHeight
@@ -695,10 +702,10 @@ Item {
                                 spacing: 8
 
                                 Kirigami.Icon {
-                                    source: page.resolveApplicationIcon(
+                                    source: page.readable(page.resolveApplicationIcon(
                                         historyItem.applicationName,
                                         historyItem.desktopEntry,
-                                        historyItem.applicationIconName)
+                                        historyItem.applicationIconName), width)
                                     implicitWidth: Kirigami.Units.iconSizes.smallMedium
                                     implicitHeight: implicitWidth
                                 }
@@ -877,10 +884,10 @@ Item {
                                         objectName: "notificationIcon"
                                         anchors.fill: parent
                                         visible: historyItem.showsApplication
-                                        source: visible ? page.resolveApplicationIcon(
+                                        source: visible ? page.readable(page.resolveApplicationIcon(
                                             historyItem.applicationName,
                                             historyItem.desktopEntry,
-                                            historyItem.applicationIconName) : ""
+                                            historyItem.applicationIconName), width) : ""
                                     }
                                 }
 
@@ -1005,7 +1012,8 @@ Item {
                                                 visible: picture.sent
                                                 smooth: true
                                                 fillMode: KQuickAddons.QImageItem.PreserveAspectCrop
-                                                image: historyItem.image
+                                                objectName: "notificationSentPicture"
+                                                image: page.readable(historyItem.image, 48)
                                             }
                                             Image {
                                                 id: fileImage
