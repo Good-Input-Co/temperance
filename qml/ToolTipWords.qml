@@ -16,8 +16,8 @@ Item {
     property string mainText: ""
     property string subText: ""
     property int textFormat: Text.PlainText
-    readonly property int widest: 260
-    readonly property int lineHeight: 16
+    readonly property int widest: Letters.room(260)
+    readonly property int lineHeight: Letters.size(16)
 
     // Text counts one line even with no words in it.
     readonly property int nameLines: mainText !== "" ? name.lineCount : 0
@@ -44,7 +44,7 @@ Item {
         textFormat: Text.PlainText
         color: tone.text
         font.family: Kirigami.Theme.defaultFont.family
-        font.pixelSize: 12
+        font.pixelSize: Letters.size(12)
         font.weight: Font.DemiBold
         lineHeightMode: Text.FixedHeight
         lineHeight: words.lineHeight
@@ -61,7 +61,7 @@ Item {
         textFormat: words.textFormat
         color: words.nameLines > 0 ? tone.secondaryText : tone.text
         font.family: Kirigami.Theme.defaultFont.family
-        font.pixelSize: 12
+        font.pixelSize: Letters.size(12)
         font.weight: words.nameLines > 0 ? Font.Normal : Font.DemiBold
         lineHeightMode: Text.FixedHeight
         lineHeight: words.lineHeight

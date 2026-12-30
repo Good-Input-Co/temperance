@@ -37,6 +37,9 @@ ContainmentItem {
     // gives. The panel's thickness alone decides; no setting chooses it.
     readonly property real rowHeight: vertical || height <= 0 ? 42 : Math.min(42, height)
     readonly property bool slim: rowHeight < 34
+    // How far the row's letters follow the text size: as far as the slim row's
+    // one line, or the full row's two, fit the panel.
+    readonly property real barScale: Math.min(Letters.scale, Math.max(1, rowHeight / (slim ? 18.3 : 35)))
     // The status icons are drawn a third larger than the panel's small icons
     // and set one pitch apart with no gap, so the row reads as one group. The
     // pitch is narrower than a fingertip wants, so each icon also answers a
@@ -67,7 +70,7 @@ ContainmentItem {
     // tinted with it, or, asked not to, a neutral grey.
     readonly property int unreadChipHeight: 18
     readonly property int unreadChipWidth: unreadCount > 99 ? 25 : 18
-    readonly property int unreadChipPixelSize: 10
+    readonly property int unreadChipPixelSize: Math.round(10 * Math.min(1.2, barScale))
     readonly property bool unreadHighlighted: Plasmoid.configuration.unreadInHighlight === true
     readonly property color unreadRing: tone.standsOut(Kirigami.Theme.highlightColor)
     readonly property color unreadChipColor: unreadHighlighted
@@ -81,9 +84,9 @@ ContainmentItem {
     readonly property int symbolicIconSize: slim ? 16 : 21
     readonly property int wiredGlyphSize: slim ? 14 : 18
     // The battery's percentage, and the slim row's line of text.
-    readonly property int statusTextPixelSize: slim ? 12 : 15
-    readonly property font slimFont: Qt.font({ family: Kirigami.Theme.defaultFont.family, pixelSize: 13 })
-    readonly property font slimSmallFont: Qt.font({ family: Kirigami.Theme.defaultFont.family, pixelSize: 11 })
+    readonly property int statusTextPixelSize: Math.round((slim ? 12 : 15) * barScale)
+    readonly property font slimFont: Qt.font({ family: Kirigami.Theme.defaultFont.family, pixelSize: Math.round(13 * barScale) })
+    readonly property font slimSmallFont: Qt.font({ family: Kirigami.Theme.defaultFont.family, pixelSize: Math.round(11 * barScale) })
     // The status control a touch outside every control's own box is on.
     property Item reachedControl: null
     // When a finger last pressed or lifted anywhere on the panel. Its press and
@@ -1921,6 +1924,7 @@ ContainmentItem {
         anchors.centerIn: parent
         textFormat: Text.PlainText
         text: i18nc("@info:status %1 is the widget's name", "%1 needs an update", Plasmoid.title)
+        font.pointSize: 10 * Letters.scale
     }
 
     MouseArea {
@@ -2013,7 +2017,7 @@ ContainmentItem {
                             anchors.centerIn: parent
                             textFormat: Text.PlainText
                             text: weatherReading.text
-                            font.pixelSize: root.slim ? root.statusTextPixelSize : 10
+                            font.pixelSize: root.slim ? root.statusTextPixelSize : Math.round(10 * root.barScale)
                             font.weight: Font.Medium
                             color: tone.text
                         }
@@ -2184,7 +2188,8 @@ ContainmentItem {
                 dateTime: systemClock.dateTime
                 showTime: root.timeEnabled
                 showDate: root.dateEnabled
-                timePixelSize: root.slim ? 13 : 15
+                timePixelSize: Math.round((root.slim ? 13 : 15) * root.barScale)
+                secondaryPixelSize: Math.round(11 * root.barScale)
                 fontFamily: Plasmoid.configuration.clockFontFamily || ""
                 Accessible.role: Accessible.Button
                 Accessible.focusable: true

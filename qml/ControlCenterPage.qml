@@ -36,11 +36,11 @@ Item {
     readonly property int standardSpacing: 12
     readonly property int surfaceSpacing: 24
     // Slim, so the levels read as readings beside the switches below.
-    readonly property int levelHeight: 24
+    readonly property int levelHeight: Letters.room(24)
     readonly property color accentTextColor: (accentColor.r * 0.299 + accentColor.g * 0.587 + accentColor.b * 0.114) > 0.58
         ? "#141414" : "#FFFFFF"
 
-    implicitWidth: 384
+    implicitWidth: Letters.room(384)
     // Match the Tray page's 12 px upper rhythm and 24 px pill-to-edge floor.
     // The bottom edge matches the top (Itasca 2.0 space).
     implicitHeight: contentLayout.implicitHeight + standardSpacing * 2
@@ -151,7 +151,7 @@ Item {
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         Layout.preferredWidth: 0
-        Layout.preferredHeight: 44
+        Layout.preferredHeight: Letters.room(44)
         clip: true
         radius: height / 2
         color: "transparent"
@@ -180,7 +180,7 @@ Item {
                 textFormat: Text.PlainText
                 text: actionTile.tileText
                 color: tone.text
-                font.pixelSize: 13
+                font.pixelSize: Letters.size(13)
                 font.weight: Font.Medium
                 maximumLineCount: 1
                 elide: Text.ElideRight
@@ -204,7 +204,7 @@ Item {
         Layout.fillWidth: true
         Layout.minimumWidth: 0
         Layout.preferredWidth: 0
-        Layout.preferredHeight: 44
+        Layout.preferredHeight: Letters.room(44)
         clip: true
         Repeater {
             id: tileRepeater
@@ -276,7 +276,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 16
         anchors.verticalCenter: parent.verticalCenter
-        font.pixelSize: 12
+        font.pixelSize: Letters.size(12)
         font.features: { "tnum": 1 }
         color: level.fillWidth >= x ? page.accentTextColor : tone.text
     }
@@ -341,6 +341,7 @@ Item {
             Layout.fillWidth: true
             Layout.bottomMargin: visible ? page.standardSpacing : 0
             text: i18n("The session action is unavailable or could not be started. Please try again.")
+            font.pointSize: 10 * Letters.scale
             wrapMode: Text.Wrap
         }
 
@@ -433,7 +434,7 @@ Item {
             readonly property int visibleRows: Math.ceil(
                 (controlRepeater.count + (page.hasPerformanceProfiles ? 1 : 0)
                     + (page.hasKeepAwake ? 1 : 0)) / columns)
-            readonly property real tileHeight: 44
+            readonly property real tileHeight: Letters.room(44)
             implicitHeight: visibleRows > 0
                 ? visibleRows * tileHeight + (visibleRows - 1) * rowSpacing : 0
             Layout.fillWidth: true
@@ -510,7 +511,7 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         color: tone.text
-                        font.pixelSize: 13
+                        font.pixelSize: Letters.size(13)
                         font.weight: Font.Medium
                         textFormat: Text.PlainText
                         text: page.activePerformancePreset || i18n("Performance")
@@ -559,13 +560,14 @@ Item {
                             id: profileOption
                             required property string modelData
                             readonly property bool current: modelData === page.activePerformancePreset
-                            implicitHeight: 36
+                            implicitHeight: Letters.room(36)
                             text: modelData
                             Accessible.checkable: true
                             Accessible.checked: current
                             contentItem: PlasmaComponents.Label {
                                 textFormat: Text.PlainText
                                 text: profileOption.text
+                                font.pointSize: 10 * Letters.scale
                                 color: tone.text
                                 font.weight: profileOption.current ? Font.DemiBold : Font.Normal
                                 horizontalAlignment: Text.AlignHCenter
@@ -645,7 +647,7 @@ Item {
                             Layout.fillWidth: true
                             text: i18n("Keep awake")
                             color: tone.text
-                            font.pixelSize: 13
+                            font.pixelSize: Letters.size(13)
                             font.weight: Font.Medium
                             maximumLineCount: 1
                             elide: Text.ElideRight
@@ -656,7 +658,7 @@ Item {
                             visible: keepAwakeEntry.switchedOn
                             textFormat: Text.PlainText
                             text: keepAwakeEntry.lasts
-                            font.pixelSize: 10
+                            font.pixelSize: Letters.size(10)
                             color: page.accentColor
                             maximumLineCount: 1
                             elide: Text.ElideRight
