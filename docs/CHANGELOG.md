@@ -16,6 +16,8 @@ What changed in each release, newest first.
 - **Changed:** the history shows the newest three from each sender, up to twelve,
   and a line that shows more. One noisy sender no longer fills the top. Important
   notifications don't count toward the twelve.
+- **Changed:** on the Bluetooth page, paired devices that aren't connected stand under
+  Saved. Plasma calls them Available, the word for devices found while pairing.
 - **Changed:** weather goes online only if Plasma's Weather widget has had no
   temperature for a minute, and sends the place rounded to about 11 km (7 miles).
   Before, with a temperature unit set, it asked every hour and sent the exact place.

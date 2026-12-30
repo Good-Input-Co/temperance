@@ -853,6 +853,12 @@ Item {
             Layout.rightMargin: popup.nativePagePadding
             Layout.bottomMargin: popup.nativePagePadding
 
+            // Paired devices that aren't connected stand under Saved.
+            BluetoothWords {
+                page: systemTrayState.activeApplet?.Plasmoid.pluginName === "org.kde.plasma.bluetooth"
+                    ? systemTrayState.activeApplet.fullRepresentationItem : null
+            }
+
             // Plasma's Weather page, when it has no forecast to show, asks
             // for a bug report. Status says what is going on in its own
             // words instead, over that page, until the forecast arrives.
