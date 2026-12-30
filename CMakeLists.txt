@@ -117,7 +117,7 @@ set_source_files_properties(qml/Letters.qml PROPERTIES QT_QML_SINGLETON_TYPE TRU
 plasma_add_applet(co.goodinput.temperance
     CPP_SOURCES src/systemtray.cpp src/audiostatus.cpp src/calendarfeeds.cpp src/clockextent.cpp
         src/performancecontroller.cpp src/screenrefresh.cpp src/sessionactions.cpp src/keepawake.cpp src/corefocus.cpp
-        src/controlcenterdoor.cpp
+        src/controlcenterdoor.cpp src/weatherdoor.cpp
         src/sharingquiet.cpp src/timedquiet.h
     QML_SOURCES
         qml/AbstractItem.qml
@@ -384,6 +384,11 @@ if(BUILD_TESTING)
     target_link_libraries(temperance-control-center-door-test PRIVATE Qt6::DBus Qt6::Test)
     add_test(NAME temperance_control_center_door COMMAND dbus-run-session -- $<TARGET_FILE:temperance-control-center-door-test>)
     set_tests_properties(temperance_control_center_door PROPERTIES TIMEOUT 30)
+    add_executable(temperance-weather-door-test tests/WeatherDoorTest.cpp src/weatherdoor.cpp)
+    target_include_directories(temperance-weather-door-test PRIVATE src)
+    target_link_libraries(temperance-weather-door-test PRIVATE Qt6::DBus Qt6::Test)
+    add_test(NAME temperance_weather_door COMMAND dbus-run-session -- $<TARGET_FILE:temperance-weather-door-test>)
+    set_tests_properties(temperance_weather_door PROPERTIES TIMEOUT 30)
     add_executable(temperance-keep-awake-test tests/KeepAwakeTest.cpp src/keepawake.cpp)
     target_include_directories(temperance-keep-awake-test PRIVATE src)
     target_link_libraries(temperance-keep-awake-test PRIVATE Qt6::DBus Qt6::Gui Qt6::Test KF6::I18n)

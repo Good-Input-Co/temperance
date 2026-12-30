@@ -11,6 +11,8 @@ What changed in each release, newest first.
 - **New:** you can reply from the history if the application allows it. Cards show
   the picture, icon and time, and open web and mail links. Answering or opening a
   card removes it.
+- **New:** other programs on the computer, such as Shuffle's Core, can show the
+  temperature the bar reads, also while the bar hides it.
 - **Changed:** the history shows the newest three from each sender, up to twelve,
   and a line that shows more. One noisy sender no longer fills the top. Important
   notifications don't count toward the twelve.
