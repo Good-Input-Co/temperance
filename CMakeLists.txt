@@ -123,6 +123,7 @@ plasma_add_applet(co.goodinput.temperance
         qml/AbstractItem.qml
         qml/BackgroundAppItem.qml
         qml/BellGlyph.qml
+        qml/BluetoothWords.qml
         qml/BoltGlyph.qml
         qml/CalendarPage.qml
         qml/CompactApplet.qml
