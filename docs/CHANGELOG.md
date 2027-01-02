@@ -60,6 +60,8 @@ What changed in each release, newest first.
   it grows a little, as they do.
 - **Changed:** tooltips are one size. One that would only repeat its button's
   words no longer shows.
+- **Fixed:** the online temperature is for the right town where several share a name,
+  such as Portland in Maine and Portland in Oregon.
 
 ## 1.1.26 to 1.1.46
 

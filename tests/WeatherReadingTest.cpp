@@ -49,6 +49,10 @@ int main(int argc, char **argv)
                 ? QByteArray("{\"current\":{\"temperature_2m\":10.0}}")
                 : asked.last().endsWith(QStringLiteral("name=Minneapolis"))
                     ? QByteArray("{\"results\":[{\"latitude\":44.97997,\"longitude\":-93.26384}]}")
+                : asked.last().endsWith(QStringLiteral("name=Portland%2C%20ME"))
+                    ? QByteArray("{\"results\":[{\"latitude\":43.66147,\"longitude\":-70.25533}]}")
+                : asked.last().endsWith(QStringLiteral("name=Portland"))
+                    ? QByteArray("{\"results\":[{\"latitude\":45.52345,\"longitude\":-122.67621}]}")
                     : QByteArray("{}");
             socket->write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "
                 + QByteArray::number(body.size()) + "\r\n\r\n" + body);
@@ -120,7 +124,7 @@ int main(int argc, char **argv)
     check(asked.isEmpty() && text(lost) == QStringLiteral("—°"), QStringLiteral("asked before the widget had its time"));
     settle(400);
     check(text(lost) == QStringLiteral("50°"), QStringLiteral("the online 10 °C shows as ") + text(lost));
-    check(asked.size() == 3 && asked.last() == QStringLiteral("/forecast?latitude=45.0&longitude=-93.3&current=temperature_2m"),
+    check(asked.size() == 4 && asked.last() == QStringLiteral("/forecast?latitude=45.0&longitude=-93.3&current=temperature_2m"),
         QStringLiteral("sent ") + asked.join(QLatin1Char(' ')));
     asked.clear();
     QMetaObject::invokeMethod(lost.get(), "request");
@@ -133,6 +137,13 @@ int main(int argc, char **argv)
     check(text(lost) == QStringLiteral("61°"), QStringLiteral("the widget's new reading shows as ") + text(lost));
     settle(300);
     check(asked.isEmpty(), QStringLiteral("asked after the reading came back"));
+
+    // Of two towns with one name, the one in the widget's own state.
+    const auto maine = make(QStringLiteral("{ displayTemperatureUnit: 6002, toolTipSubText: '', "
+        "Plasmoid: { configuration: { placeDisplayName: 'Portland, Intl Jetport, ME' } } }"), true, celsius);
+    settle(400);
+    check(asked.contains(QStringLiteral("/forecast?latitude=43.7&longitude=-70.3&current=temperature_2m")),
+        QStringLiteral("for Portland in Maine it sent ") + asked.join(QLatin1Char(' ')));
 
     // A question nobody answers is given up on, and asked again.
     silent = true;
