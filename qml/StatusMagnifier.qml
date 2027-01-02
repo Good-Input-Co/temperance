@@ -40,7 +40,7 @@ Item {
     readonly property int iconSize: 40
     readonly property int padding: 8
     readonly property int iconZone: 60
-    readonly property int labelHeight: 18
+    readonly property int labelHeight: Letters.room(18)
     // The size the bar draws its marks at, which the strip grows from.
     readonly property int barIconSize: 16
     // The bell's chip, twice the bar's.
@@ -87,7 +87,7 @@ Item {
 
     TextMetrics {
         id: clockMetrics
-        font: Qt.font({ family: strip.clockFamily(), pixelSize: 22 })
+        font: Qt.font({ family: strip.clockFamily(), pixelSize: Letters.size(22) })
         text: strip.clockText()
     }
 
@@ -241,7 +241,7 @@ Item {
                 anchors.centerIn: parent
                 text: face.key === "battery" ? strip.status.batteryLabel() || "—" : ""
                 textFormat: Text.PlainText
-                font.pixelSize: 22
+                font.pixelSize: Letters.size(22)
                 color: tone.text
             }
 
@@ -264,7 +264,7 @@ Item {
         readonly property bool shown: strip.selected >= 0 && strip.selected < strip.entries.length
         text: shown ? strip.entries[strip.selected].name : ""
         textFormat: Text.PlainText
-        font.pixelSize: 14
+        font.pixelSize: Letters.size(14)
         font.weight: Font.Medium
         color: tone.text
         height: strip.labelHeight

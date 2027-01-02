@@ -138,6 +138,8 @@ public:
     Q_INVOKABLE void sayVolumePlace(const QRectF &place);
     // This bar's Control Center opened or closed.
     Q_INVOKABLE void setControlCenterOpen(bool open);
+    // The temperature other programs may show, or empty for none.
+    Q_INVOKABLE void shareTemperature(const QString &temperature);
 
     /**
      * @brief isSystemTrayApplet checks if applet is allowed in the System Tray

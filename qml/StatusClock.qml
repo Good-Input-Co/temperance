@@ -34,6 +34,8 @@ Item {
     property string presentation: "bar"
     // The time's size; the bar's is 15.
     property int timePixelSize: 15
+    // The date's, and the day period's in the bar.
+    property int secondaryPixelSize: 11
 
     readonly property bool block: presentation === "block"
     readonly property bool twoLines: showTime && showDate
@@ -44,8 +46,8 @@ Item {
     readonly property font primaryFont: Qt.font({ family: family, pixelSize: timePixelSize,
         weight: block ? Font.Bold : Font.Normal, features: { "tnum": 1 } })
     readonly property font periodFont: Qt.font({ family: family,
-        pixelSize: block ? Math.round(timePixelSize * 0.36) : 11, weight: Font.Light })
-    readonly property font secondaryFont: Qt.font({ family: family, pixelSize: 11,
+        pixelSize: block ? Math.round(timePixelSize * 0.36) : secondaryPixelSize, weight: Font.Light })
+    readonly property font secondaryFont: Qt.font({ family: family, pixelSize: secondaryPixelSize,
         weight: Font.Normal, features: { "tnum": 1 } })
     // White on a dark panel, the theme's text on a light one. The block keeps
     // white, since the lock it is drawn on is dark in either look. The clock

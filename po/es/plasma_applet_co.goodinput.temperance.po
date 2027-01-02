@@ -58,6 +58,11 @@ msgctxt "@action:inmenu"
 msgid "Quit %1"
 msgstr "Salir de %1"
 
+#: qml/BluetoothWords.qml
+msgctxt "@title:column paired Bluetooth devices that aren't connected now"
+msgid "Saved"
+msgstr "Guardados"
+
 #: qml/CalendarPage.qml
 msgctxt "@info an event answered maybe; %1 is its title"
 msgid "%1 (maybe)"
