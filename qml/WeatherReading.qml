@@ -153,7 +153,8 @@ Item {
             // view, so this is the usual way on a second display. The place
             // search knows towns, not the station names the widget saves
             // ("Minneapolis, Crystal Airport, MN"), so when the whole name finds
-            // nothing its first part is tried, then that with the name's last part.
+            // nothing its first part is tried with the name's last part, the
+            // state or country, and only then alone: many towns share a name.
             pending = true;
             find(placeCandidates(place), 0);
         }
@@ -164,8 +165,8 @@ Item {
         const parts = location.split(",").map(part => part.trim()).filter(part => part.length > 0);
         const names = [location];
         if (parts.length > 1) {
-            names.push(parts[0]);
             if (parts.length > 2) names.push(parts[0] + ", " + parts[parts.length - 1]);
+            names.push(parts[0]);
         }
         return names.filter((name, index) => names.indexOf(name) === index);
     }
