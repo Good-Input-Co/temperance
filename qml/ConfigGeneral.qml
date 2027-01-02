@@ -20,7 +20,6 @@ import org.kde.kcmutils as KCMUtils
 import org.kde.kirigami as Kirigami
 import org.kde.kitemmodels as KItemModels
 import org.kde.kquickcontrols as KQC
-import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 
 KCMUtils.ScrollViewKCM {
@@ -29,9 +28,6 @@ KCMUtils.ScrollViewKCM {
     signal configurationChanged
     property bool unsavedChanges: !(changedVisibility.size === 0 && changedShortcuts.size === 0)
 
-    property bool cfg_scaleIconsToFit
-    property int cfg_iconSpacing
-    property bool cfg_reverseIconOrder
     property bool cfg_showAllItems
     property list<string> cfg_shownItems: []
     property list<string> cfg_hiddenItems: []
@@ -196,118 +192,6 @@ KCMUtils.ScrollViewKCM {
             Layout.fillWidth: true
             type: Kirigami.MessageType.Warning
             text: xi18nc("@info:usagetip", "Disabling the Notifications widget is not recommended, as notifications sent by apps will no longer be shown.<nl/><nl/>Only do this if you’ve manually added a standalone Notifications widget somewhere else, or are intentionally using a 3rd-party notification manager to handle notifications.") // qmllint disable unqualified
-        }
-
-        Kirigami.FormLayout {
-            id: formLayout
-
-            readonly property int maxComboboxWidth: Math.max(sizeChooser.implicitWidth, spacingChooser.implicitWidth, layoutChooser.implicitWidth)
-
-            QQC2.ComboBox {
-                id: sizeChooser
-
-                readonly property string scaleString: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
-                    ? i18nc("@item:inlistbox Icon size", "Scale with Panel height")
-                    : i18nc("@item:inlistbox Icon size", "Scale with Panel width")
-
-                Kirigami.FormData.label: i18nc("@label:listbox Whether the system tray icons in the Panel always stay small or scale with the Panel's size", "Panel icon size:")
-                Layout.preferredWidth: formLayout.maxComboboxWidth
-                model: [
-                    {
-                        "label": i18nc("@item:inlistbox Icon size", "Small"),
-                        "size": "small"
-                    },
-                    {
-                        "label": scaleString,
-                        "size": "scale"
-                    }
-                ]
-                textRole: "label"
-
-                currentIndex: iconsPage.cfg_scaleIconsToFit ? 1 : 0
-
-                onActivated: index => {
-                    iconsPage.cfg_scaleIconsToFit = model[currentIndex]["size"] == "scale";
-                }
-            }
-
-            QQC2.ComboBox {
-                id: spacingChooser
-
-                Kirigami.FormData.label: i18nc("@label:listbox The spacing between system tray icons in the Panel", "Spacing:")
-                Layout.preferredWidth: formLayout.maxComboboxWidth
-                model: [
-                    {
-                        "label": i18nc("@item:inlistbox Icon spacing", "Small"),
-                        "spacing": 1
-                    },
-                    {
-                        "label": i18nc("@item:inlistbox Icon spacing", "Normal"),
-                        "spacing": 2
-                    },
-                    {
-                        "label": i18nc("@item:inlistbox Icon spacing", "Large"),
-                        "spacing": 6
-                    }
-                ]
-                textRole: "label"
-
-                currentIndex: switch (iconsPage.cfg_iconSpacing) {
-                    case 1: return 0; // Small
-                    case 2: return 1; // Normal
-                    case 6: return 2; // Large
-                }
-
-                onActivated: index => {
-                    iconsPage.cfg_iconSpacing = model[currentIndex]["spacing"];
-                }
-            }
-
-            QQC2.ComboBox {
-                id: layoutChooser
-
-                Kirigami.FormData.label: i18nc("@label:listbox Which direction system tray icons in the Panel emerge from the expander arrow", "Direction:")
-                Layout.preferredWidth: formLayout.maxComboboxWidth
-
-                textRole: "text"
-                valueRole: "value"
-
-                // Evaluate current system state for dynamic labels
-                readonly property bool isRtl: Qt.application.layoutDirection === Qt.RightToLeft
-                readonly property bool isVertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
-
-                model: {
-                    if (isVertical) {
-                        // Vertical default is arrow at bottom, expanding upwards
-                        return [
-                            { "text": i18n("Bottom-to-top"), "value": false },
-                            { "text": i18n("Top-to-bottom"), "value": true }
-                        ];
-                    } else if (isRtl) {
-                        // RTL default is arrow on left, expanding to the right
-                        return [
-                            { "text": i18n("Left-to-right"), "value": false },
-                            { "text": i18n("Right-to-left"), "value": true }
-                        ];
-                    } else {
-                        // Standard LTR default is arrow on right, expanding to the left
-                        return [
-                            { "text": i18n("Right-to-left"), "value": false },
-                            { "text": i18n("Left-to-right"), "value": true }
-                        ];
-                    }
-                }
-
-                currentIndex: iconsPage.cfg_reverseIconOrder ? 1 : 0
-                onActivated: iconsPage.cfg_reverseIconOrder = currentValue;
-            }
-
-            QQC2.Label {
-                visible: Kirigami.Settings.tabletMode
-                text: i18nc("@info:usagetip under a combobox when Touch Mode is on", "Automatically set to Large when in Touch Mode")
-                textFormat: Text.PlainText
-                font: Kirigami.Theme.smallFont
-            }
         }
     }
 

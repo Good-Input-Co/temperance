@@ -52,7 +52,7 @@ same 1bb9e3f4f88ab27c64e6385420e9a118e449c86e93e591c45393e48ec72346c5 libdbusmen
 changed - qml/AbstractItem.qml applets/systemtray/qml/AbstractItem.qml
 changed - qml/BackgroundAppItem.qml applets/systemtray/qml/BackgroundAppItem.qml
 changed - qml/CompactApplet.qml applets/systemtray/qml/CompactApplet.qml
-same 2752da642d5ddaa2045a647d3ae119d5329bb9bd6897bf0b988afed8f53cb1b0 qml/ConfigGeneral.qml applets/systemtray/qml/ConfigGeneral.qml
+changed - qml/ConfigGeneral.qml applets/systemtray/qml/ConfigGeneral.qml
 same 85e43b4d7e146e7cc9de07eb86b6a32f8dc08578211f819b5f2bbe972d65adbe qml/CurrentItemHighLight.qml applets/systemtray/qml/CurrentItemHighLight.qml
 changed - qml/ExpandedRepresentation.qml applets/systemtray/qml/ExpandedRepresentation.qml
 same d8fe2b824cc37f614c02e737b5decfcf3b4ffa870821539004b16cb4aedaa7eb qml/ExpanderArrow.qml applets/systemtray/qml/ExpanderArrow.qml
