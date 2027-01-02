@@ -216,7 +216,16 @@ Item {
         return width;
     }
 
+    // Japanese, Chinese and Korean write the month, the day with its own mark,
+    // then the weekday.
+    readonly property string dayMark: ({ "ja": "\u65e5", "zh": "\u65e5", "ko": "\uc77c" })[clockLocale.name.slice(0, 2)] || ""
+    function markedDate(month, day) {
+        return month + (dayMark === "\uc77c" ? " " : "") + day + dayMark;
+    }
+
     function dateParts(weekday, month, day) {
+        if (dayMark.length > 0)
+            return markedDate(month, day) + " " + weekday;
         return dayFirst ? weekday + " " + day + " " + month
                         : weekday + ", " + month + " " + day;
     }
@@ -233,6 +242,8 @@ Item {
     readonly property string blockDate: {
         const month = clockLocale.monthName(dateTime.getMonth(), Locale.LongFormat);
         const day = dateTime.toLocaleDateString(clockLocale, "d");
+        if (dayMark.length > 0)
+            return markedDate(month, day);
         return dayFirst ? day + " " + month : month + " " + day;
     }
     // Measured at 100 px, and the date set at the size that makes it as wide as

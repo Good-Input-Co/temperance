@@ -389,7 +389,7 @@ Item {
             Text {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
-                text: page.selectedDate.toLocaleDateString(Qt.locale(), "dddd, MMMM d")
+                text: page.selectedDate.toLocaleDateString(Qt.locale(), i18nc("@label the format of a day, as Qt spells it", "dddd, MMMM d"))
                 font.family: Kirigami.Theme.defaultFont.family
                 font.pixelSize: Letters.size(14)
                 font.weight: Font.Medium
@@ -512,7 +512,7 @@ Item {
                         Layout.fillWidth: true
                         font.pointSize: 13.5 * Letters.scale
                         textFormat: Text.PlainText
-                        text: dayGroup.modelData.date.toLocaleDateString(Qt.locale(), "dddd, MMMM d")
+                        text: dayGroup.modelData.date.toLocaleDateString(Qt.locale(), i18nc("@label the format of a day, as Qt spells it", "dddd, MMMM d"))
                         maximumLineCount: 1
                         elide: Text.ElideRight
                     }
@@ -553,7 +553,7 @@ Item {
                     visible: dayGroup.index > 0
                     Layout.fillWidth: true
                     textFormat: Text.PlainText
-                    text: dayGroup.modelData.date.toLocaleDateString(Qt.locale(), "dddd, MMMM d")
+                    text: dayGroup.modelData.date.toLocaleDateString(Qt.locale(), i18nc("@label the format of a day, as Qt spells it", "dddd, MMMM d"))
                     font.family: Kirigami.Theme.defaultFont.family
                     font.pixelSize: Letters.size(14)
                     font.weight: Font.Medium

@@ -26,6 +26,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# The languages people see. Another joins them once someone who speaks it has
+# read its words; until then its translations stay out of here.
+LANGUAGES = {"de", "es", "fr", "pt_BR"}
+
 REPO = "temperance"
 
 # Each catalog, and the sources that ask it for words. A Plasma applet's QML
@@ -40,13 +44,11 @@ SHIPPED_QML = ["qml/*.qml"]
 # Tests, bake-offs and vendored code, which no one reads on screen.
 NOT_SHIPPED = ["tests/*", "tools/*", "libdbusmenuqt/*"]
 
+# Not i18nd: that asks another catalog, KDE's or Cards', which has the words.
 KEYWORDS = [
     "i18n:1", "i18nc:1c,2", "i18np:1,2", "i18ncp:1c,2,3",
-    "i18nd:2", "i18ndc:2c,3", "i18ndp:2,3", "i18ndcp:2c,3,4",
     "xi18n:1", "xi18nc:1c,2", "xi18np:1,2", "xi18ncp:1c,2,3",
-    "xi18nd:2", "xi18ndc:2c,3", "xi18ndp:2,3", "xi18ndcp:2c,3,4",
     "ki18n:1", "ki18nc:1c,2", "ki18np:1,2", "ki18ncp:1c,2,3",
-    "ki18nd:2", "ki18ndc:2c,3", "ki18ndp:2,3", "ki18ndcp:2c,3,4",
     "kxi18n:1", "kxi18nc:1c,2", "kxi18np:1,2", "kxi18ncp:1c,2,3",
     "kli18n:1", "kli18nc:1c,2", "kli18np:1,2", "kli18ncp:1c,2,3",
     "I18N_NOOP:1", "I18NC_NOOP:1c,2",
@@ -165,6 +167,23 @@ def unlisted():
     return problems
 
 
+def unread():
+    """Translations and names in a language that isn't to show yet: whatever is
+    here is built and installed, and Plasma picks it by itself."""
+    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, check=True,
+                             capture_output=True, text=True).stdout.splitlines()
+    found = []
+    for name in tracked:
+        language = re.search(r"(?:^|/)po/([^/]+)/", name)
+        if language and language.group(1) not in LANGUAGES and (ROOT / name).exists():
+            found.append(name)
+        if name.endswith((".desktop", ".desktop.in", ".json")) and (ROOT / name).is_file():
+            text = (ROOT / name).read_text(encoding="utf-8")
+            others = set(re.findall(r'(?m)^\s*"?[A-Za-z-]+\[([A-Za-z_@]+)\]"?\s*[=:]', text)) - LANGUAGES
+            found += [f"{name}: a name in {language}" for language in sorted(others)]
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--templates", metavar="DIR", type=Path,
@@ -174,6 +193,10 @@ def main():
         sys.exit("messages: xgettext is missing (install gettext)")
 
     problems = unlisted()
+    waiting = unread()
+    if waiting:
+        problems.append("these are in a language that isn't in LANGUAGES:")
+        problems += ["  " + p for p in waiting]
     loose = loose_words()
     if loose:
         problems.append("these show words without asking KI18n; wrap them in i18n(), "
